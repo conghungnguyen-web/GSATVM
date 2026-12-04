@@ -688,6 +688,7 @@
       SBV_TCNH: "https://tapchinganhang.gov.vn",
       VNBA_BULLETIN: "https://vnba.org.vn/vi/ban-tin-kinh-te-tai-chinh-tien-te-tuan-4-thang-11-2026-24466.htm",
       SBV_Q3_2026_BRIEF: "https://thitruongtaichinhtiente.vn/print/86122.html",
+      QD1123_TEXT: "https://luatvietnam.vn/tai-chinh/quyet-dinh-1123-qd-nhnn-2023-lai-suat-cho-vay-qua-dem-va-cho-vay-bu-dap-thieu-hut-von-255980-d1.html",
       SBV_Q3_2026_RATES: "https://tapchicongthuong.vn/ngan-hang-nha-nuoc-viet-nam--tin-dung-tang-toc--lai-suat-cham-lai-giu-the-can-bang-cho-tang-truong-556187.htm",
       SBV_TA_30_9_2026: "https://thitruongtaichinhtiente.vn/he-thong-to-chuc-tin-dung-cham-moc-30-89-trieu-ty-dong-tai-san-86950.html",
       SBV_CREDIT_26_10: "https://vietbao.vn/huy-dong-von-tich-cuc-lai-suat-se-giam-them-616063.html",
@@ -698,9 +699,6 @@
       SBV_NPL_5_2026: "https://vcci.com.vn/news/ngoi-no-no-xau-co-nguy-co-bi-kich-hoat",
       SBV_RE_CREDIT: "https://vneconomy.vn/tin-dung-bat-dong-san-chiem-2573-du-no-nen-kinh-te.htm",
       INTERBANK_27_11: "https://nguoiquansat.vn/ngan-hang-nha-nuoc-bom-rong-muc-cao-nhat-ke-tu-nam-2017-330853.html",
-      QD1123_NEWS: "https://thoibaotaichinhvietnam.vn/lai-suat-qua-dem-lien-ngan-hang-lai-quay-dau-giam-xuong-duoi-1-138651.html",
-      SBV_H1_2026_RATES: "https://sbv.gov.vn/en/w/t%C3%ADn-d%E1%BB%A5ng-ng%C3%A2n-h%C3%A0ng-ti%E1%BA%BFp-t%E1%BB%A5c-h%E1%BB%97-tr%E1%BB%A3-t%C4%83ng-tr%C6%B0%E1%BB%9Fng-kinh-t%E1%BA%BF",
-      OMO_DEC_2025: "https://diendandoanhnghiep.vn/nhnn-se-giu-nguyen-lai-suat-dieu-hanh-neu-lam-phat-trong-muc-tieu-10167285.html",
       // Văn bản quy phạm: bản gốc trên Hệ thống văn bản Chính phủ / Công báo
       TT50_2026: "https://vanban.chinhphu.vn/?pageid=27160&docid=219710",
       TT50_2026_CB: "https://congbao.chinhphu.vn/van-ban/thong-tu-so-50-2026-tt-nhnn-470632.htm",
@@ -978,14 +976,24 @@
       { title: "Tín dụng bất động sản", value: "25,73%", period: "Tỷ trọng trong tổng dư nợ, 31/05/2026", sub: "Nợ xấu tín dụng BĐS 2,3%; nhu cầu tự sử dụng chiếm 51,97%", src: "VnEconomy (dẫn NHNN)", url: URLS.SBV_RE_CREDIT, accent: "border-t-cyan-700", status: "Nguồn thứ cấp đối chiếu" }
     ];
 
-    const BANK_RATES = [
-      { name: "Lãi suất tái cấp vốn", value: "4,50", note: "QĐ 1123/QĐ-NHNN (16/06/2023); NHNN giữ nguyên lãi suất điều hành trong 2026", url: URLS.SBV_H1_2026_RATES },
-      { name: "Lãi suất tái chiết khấu", value: "3,00", note: "QĐ 1123/QĐ-NHNN (16/06/2023)", url: URLS.SBV_H1_2026_RATES },
-      { name: "Cho vay qua đêm TTĐT liên NH", value: "5,00", note: "Trần theo QĐ 1123/QĐ-NHNN", url: URLS.QD1123_NEWS },
-      { name: "OMO (cho vay cầm cố)", value: "4,50", note: "Tăng từ 4,0% đầu 12/2025; áp dụng theo từng phiên — cần đối chiếu thông báo đấu thầu", url: URLS.OMO_DEC_2025 },
-      { name: "Liên NH qua đêm", value: "6,10", note: "27/11/2026; 1 tuần 6,20%, 1 tháng 5,50%", url: URLS.INTERBANK_27_11 },
-      { name: "Tiền gửi bình quân (giao dịch mới)", value: "6,38", note: "20/09/2026", url: URLS.SBV_Q3_2026_RATES }
-    ];
+    // Lãi suất điều hành: căn cứ là văn bản quy định mức lãi suất + xác nhận gần nhất rằng NHNN còn giữ nguyên.
+    // Lãi suất thị trường: dẫn nguồn của đúng phiên/kỳ số liệu.
+    const BANK_RATES = {
+      policy: {
+        basis: { doc: "Quyết định 1123/QĐ-NHNN ngày 16/06/2023, hiệu lực 19/06/2023", src: "qd1123" },
+        confirm: { text: "NHNN tiếp tục giữ nguyên các mức lãi suất điều hành (họp báo quý III/2026, 07/10/2026)", src: "sbvQ3rates" },
+        rows: [
+          { name: "Lãi suất tái cấp vốn", value: "4,5" },
+          { name: "Lãi suất tái chiết khấu", value: "3,0" },
+          { name: "Cho vay qua đêm trong TTĐT liên NH và bù đắp thiếu hụt vốn trong TTBT", value: "5,0" }
+        ]
+      },
+      market: [
+        { name: "OMO kênh cầm cố", value: "4,5", note: "Tuần 23–27/11/2026, kỳ hạn 7–91 ngày", src: "interbank" },
+        { name: "Liên ngân hàng qua đêm", value: "6,1", note: "27/11/2026; 1 tuần 6,20%, 1 tháng 5,5%", src: "interbank" },
+        { name: "Tiền gửi bình quân, giao dịch mới", value: "6,38", note: "20/09/2026; tăng 1,15 điểm % so cuối 2025", src: "sbvQ3rates" }
+      ]
+    };
 
     const BANK_RATIOS = [
       { name: "Tỷ lệ dư nợ cho vay / tổng tiền gửi (LDR)", value: 76.07, limit: 85, limitLabel: "Trần 85% (TT 22/2019); 95% khi chuyển sang TT 50/2026", url: URLS.SBV_TA_30_9_2026 },
@@ -1383,6 +1391,8 @@
       credit2011: { short: "Báo Đấu thầu, dẫn NHNN", date: "02/12/2026", type: "thucap", label: "Báo Đấu thầu: tín dụng đến 20/11/2026", url: URLS.BAODAUTHAU_CREDIT },
       sbvQ3: { short: "TTTCTT, dẫn NHNN", date: "07/10/2026", type: "thucap", label: "Thị trường Tài chính Tiền tệ: họp báo quý III/2026 của NHNN", url: URLS.SBV_Q3_2026_BRIEF },
       dep2610: { short: "Vietbao, dẫn NHNN", date: "11/2026", type: "thucap", label: "Vietbao: tín dụng và huy động đến 26/10/2026", url: URLS.SBV_CREDIT_26_10 },
+      qd1123: { short: "QĐ 1123/QĐ-NHNN", date: "16/06/2023", type: "thucap", label: "Toàn văn Quyết định 1123/QĐ-NHNN ngày 16/06/2023 (hiệu lực 19/06/2023), tra trên LuatVietnam", url: URLS.QD1123_TEXT },
+      sbvQ3rates: { short: "Tạp chí Công Thương, dẫn NHNN", date: "08/10/2026", type: "thucap", label: "Tạp chí Công Thương: họp báo quý III/2026 của NHNN (07/10/2026) — giữ nguyên lãi suất điều hành; lãi suất tiền gửi bình quân", url: URLS.SBV_Q3_2026_RATES },
       interbank: { short: "Người Quan sát", date: "30/11/2026", type: "thucap", label: "Người Quan sát: OMO và lãi suất liên ngân hàng tuần 23–27/11/2026", url: URLS.INTERBANK_27_11 },
       npl8: { short: "Báo Đấu thầu, dẫn NHNN", date: "09/2026", type: "thucap", label: "Báo Đấu thầu: nợ xấu đến 31/08/2026", url: URLS.SBV_NPL_8_2026 },
       npl6: { short: "Người Quan sát, dẫn NHNN", date: "14/08/2026", type: "thucap", label: "Người Quan sát: nợ xấu đến 30/06/2026", url: URLS.SBV_NPL_6_2026 },
@@ -2330,14 +2340,21 @@
       });
 
       // Rates
-      document.getElementById("bankRatesBody").innerHTML = BANK_RATES.map(r => `
+      const P = BANK_RATES.policy;
+      const rateRow = (name, value, sub) => `
         <tr>
-          <td class="py-2 pr-2">
-            <div class="font-medium text-slate-900">${r.name}</div>
-            <div class="text-[11px] text-slate-500">${r.note} <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline">&#8599;</a></div>
-          </td>
-          <td class="py-2 text-right text-base font-bold tabular-nums text-slate-900 whitespace-nowrap">${r.value}</td>
-        </tr>`).join("");
+          <td class="py-2 pr-2"><div class="font-medium text-slate-900">${name}</div>${sub || ""}</td>
+          <td class="py-2 text-right text-base font-bold tabular-nums text-slate-900 whitespace-nowrap align-top">${value}</td>
+        </tr>`;
+      document.getElementById("bankRatesBody").innerHTML =
+        `<tr><td colspan="2" class="pt-1 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Lãi suất điều hành</td></tr>` +
+        P.rows.map(r => rateRow(r.name, r.value)).join("") +
+        `<tr><td colspan="2" class="pb-3 pt-1.5 text-[11px] text-slate-600 leading-relaxed">
+          <div>Căn cứ: ${P.basis.doc} ${cite(P.basis.src)}</div>
+          <div class="mt-1">${P.confirm.text} ${cite(P.confirm.src)}</div>
+        </td></tr>` +
+        `<tr><td colspan="2" class="pt-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Lãi suất thị trường</td></tr>` +
+        BANK_RATES.market.map(r => rateRow(r.name, r.value, `<div class="text-[11px] text-slate-500 mt-0.5">${r.note} ${cite(r.src)}</div>`)).join("");
 
       // Ratio bars
       document.getElementById("bankRatioBars").innerHTML = BANK_RATIOS.map(r => {
