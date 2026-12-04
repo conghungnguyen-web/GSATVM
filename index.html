@@ -81,6 +81,9 @@
         <button type="button" data-tab="overview" class="tab-btn active px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-white/20 whitespace-nowrap">
           Tổng quan
         </button>
+        <button type="button" data-tab="banking" class="tab-btn px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-white/15 text-slate-200 hover:bg-white/10 whitespace-nowrap">
+          Ngân hàng
+        </button>
         <button type="button" data-tab="intl" class="tab-btn px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-white/15 text-slate-200 hover:bg-white/10 whitespace-nowrap">
           Tổ chức quốc tế (IMF, WB…)
         </button>
@@ -168,6 +171,84 @@
           </button>
         </div>
         <div id="macroCommentaryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: BANKING SECTOR ==================== -->
+    <section id="view-banking" class="hidden space-y-6">
+      <div class="bg-sky-50 border border-sky-200 rounded-xl px-4 py-3 text-xs text-sky-900 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+        <span><strong>Nguồn:</strong> số liệu do NHNN công bố (họp báo, báo cáo sơ kết, thống kê định kỳ), phần lớn được trích qua báo chí ngành. Mỗi chỉ tiêu có nhãn nguồn và liên kết để đối chiếu với sbv.gov.vn.</span>
+        <span class="shrink-0 tabular-nums">Số liệu đến 01/12/2026</span>
+      </div>
+
+      <!-- Banking KPI cards -->
+      <div>
+        <h2 class="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wide mb-3">Chỉ tiêu hệ thống tổ chức tín dụng</h2>
+        <div id="bankKpiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900">Tăng trưởng tín dụng 2026 so với cuối năm 2025 (%)</h3>
+          <p class="text-xs text-slate-500 mb-3">Các mốc NHNN công bố • Đường đứt nét: định hướng khoảng 15% cả năm</p>
+          <div class="relative h-64"><canvas id="bankCreditChart"></canvas></div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900">Tỷ lệ nợ xấu nội bảng (%)</h3>
+          <p class="text-xs text-slate-500 mb-3">Toàn hệ thống và loại trừ 5 ngân hàng kiểm soát đặc biệt / chuyển giao bắt buộc</p>
+          <div class="relative h-64"><canvas id="bankNplChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+        <!-- Policy & market rates -->
+        <div class="lg:col-span-2 bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900">Lãi suất điều hành &amp; thị trường</h3>
+          <p class="text-xs text-slate-500 mb-3">%/năm</p>
+          <table class="w-full text-left border-collapse text-xs">
+            <tbody id="bankRatesBody" class="divide-y divide-slate-100 align-top"></tbody>
+          </table>
+        </div>
+        <!-- Prudential ratios vs limits -->
+        <div class="lg:col-span-3 bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+          <h3 class="text-sm font-bold text-slate-900">Tỷ lệ an toàn hệ thống so với giới hạn quy định</h3>
+          <p class="text-xs text-slate-500 mb-3">Số liệu toàn hệ thống tại 30/09/2026; giới hạn áp dụng cho từng ngân hàng</p>
+          <div id="bankRatioBars" class="space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- Regulatory timeline -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+        <div class="mb-3">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">Văn bản &amp; biện pháp điều hành đáng chú ý năm 2026</h2>
+          <p class="text-xs text-slate-500">Khung an toàn, thanh khoản, xử lý nợ xấu và tái cơ cấu; sắp theo thời gian mới nhất.</p>
+        </div>
+        <ol id="bankRegTimeline" class="relative border-l-2 border-slate-200 ml-2 space-y-4"></ol>
+      </div>
+
+      <!-- Basel III liquidity roadmap -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+        <div class="mb-3">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">Lộ trình áp dụng LCR &amp; NSFR theo Thông tư 50/2026/TT-NHNN</h2>
+          <p class="text-xs text-slate-500">Tỷ lệ tối thiểu theo mốc thời gian; trong thời gian chuyển tiếp, ngân hàng chưa đạt 100% cả LCR và NSFR vẫn chịu trần LDR.</p>
+        </div>
+        <div class="overflow-x-auto table-scroll">
+          <table class="w-full min-w-[640px] text-center border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-y border-slate-200 text-slate-600" id="baselHead"></tr>
+            </thead>
+            <tbody id="baselBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SBV sources -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+        <div class="mb-3">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">Nguồn số liệu chính thức của NHNN</h2>
+          <p class="text-xs text-slate-500">Các trang này không cho truy cập tự động, nên số liệu chi tiết theo loại hình TCTD (CAR, ROA, ROE) cần cập nhật thủ công theo lịch phổ biến thông tin thống kê.</p>
+        </div>
+        <div id="bankLinks" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
       </div>
     </section>
 
@@ -438,6 +519,7 @@
               <option value="inflation">Lạm phát</option>
               <option value="trade">Thương mại &amp; Đầu tư</option>
               <option value="monetary">Tiền tệ</option>
+              <option value="banking">Ngân hàng</option>
             </select>
           </div>
           <div>
@@ -609,6 +691,37 @@
       BAODAUTHAU_CREDIT: "https://baodauthau.vn/den-20112026-tang-truong-tin-dung-dat-1363-post214392.html",
       VIETNAMBIZ_CREDIT: "https://vietnambiz.vn/nhnn-tang-truong-tin-dung-den-cuoi-thang-11-dat-144-2026122214133130.htm",
       VNFINANCE_FX: "https://vietnamfinance.vn/ty-gia-tiep-tuc-len-muc-cao-ky-luc-nhnn-phat-tin-hieu-san-sang-can-thiep-d154631.html",
+      // SBV / banking (official SBV releases, mostly via sector press)
+      SBV_HOME: "https://sbv.gov.vn",
+      SBV_STAT_CALENDAR: "https://www.sbv.gov.vn/documents/20117/4181165/Lich_pho_bien_thong_tin_thong_ke_2026_gui_VP-4DA2_c664e5d7%20(7).pdf.pdf/1f6b7cf3-8723-928d-4fba-a4410ebb505f",
+      SBV_KEY_RATIOS: "https://www.sbv.gov.vn/vi/web/sbv_portal/w/sbv621813",
+      SBV_VBPL: "https://vbpl.vn/nganhangnhanuoc/Pages/home.aspx",
+      SBV_TCNH: "https://tapchinganhang.gov.vn",
+      VNBA_BULLETIN: "https://vnba.org.vn/vi/ban-tin-kinh-te-tai-chinh-tien-te-tuan-4-thang-11-2026-24466.htm",
+      SBV_Q3_2026_BRIEF: "https://thitruongtaichinhtiente.vn/print/86122.html",
+      SBV_Q3_2026_RATES: "https://tapchicongthuong.vn/ngan-hang-nha-nuoc-viet-nam--tin-dung-tang-toc--lai-suat-cham-lai-giu-the-can-bang-cho-tang-truong-556187.htm",
+      SBV_TA_30_9_2026: "https://thitruongtaichinhtiente.vn/he-thong-to-chuc-tin-dung-cham-moc-30-89-trieu-ty-dong-tai-san-86950.html",
+      SBV_CREDIT_26_10: "https://vietbao.vn/huy-dong-von-tich-cuc-lai-suat-se-giam-them-616063.html",
+      SBV_CREDIT_29_6: "https://nghiencuu.tapchikinhtetaichinh.vn/giai-phap-nang-cao-chat-luong-quan-tri-rui-ro-tin-dung-cua-ngan-hang-thuong-mai-164935.html",
+      SBV_CREDIT_29_7: "https://diendandoanhnghiep.vn/print/10182828.html",
+      SBV_NPL_8_2026: "https://baodauthau.vn/chu-trong-kiem-soat-truoc-ap-luc-no-xau-lan-rong-post212126.html",
+      SBV_NPL_6_2026: "https://nguoiquansat.vn/ngan-hang-xu-ly-hon-141-000-ty-dong-no-xau-trong-nua-dau-nam-310407.html",
+      SBV_NPL_5_2026: "https://vcci.com.vn/news/ngoi-no-no-xau-co-nguy-co-bi-kich-hoat",
+      SBV_RE_CREDIT: "https://vneconomy.vn/tin-dung-bat-dong-san-chiem-2573-du-no-nen-kinh-te.htm",
+      INTERBANK_27_11: "https://nguoiquansat.vn/ngan-hang-nha-nuoc-bom-rong-muc-cao-nhat-ke-tu-nam-2017-330853.html",
+      DEPOSIT_RATE_1_12: "https://bbw.vn/tran-ldr-95-va-bai-toan-giam-lai-suat-cua-ngan-hang-viet-nam-61910.html",
+      QD1123_NEWS: "https://thoibaotaichinhvietnam.vn/lai-suat-qua-dem-lien-ngan-hang-lai-quay-dau-giam-xuong-duoi-1-138651.html",
+      SBV_H1_2026_RATES: "https://sbv.gov.vn/en/w/t%C3%ADn-d%E1%BB%A5ng-ng%C3%A2n-h%C3%A0ng-ti%E1%BA%BFp-t%E1%BB%A5c-h%E1%BB%97-tr%E1%BB%A3-t%C4%83ng-tr%C6%B0%E1%BB%9Fng-kinh-t%E1%BA%BF",
+      OMO_DEC_2025: "https://diendandoanhnghiep.vn/nhnn-se-giu-nguyen-lai-suat-dieu-hanh-neu-lam-phat-trong-muc-tieu-10167285.html",
+      TT50_2026: "https://theleader.vn/ngan-hang-nha-nuoc-mo-lo-trinh-noi-tran-ldr-len-95-d47888.html",
+      TT50_2026_B: "https://thitruongtaichinhtiente.vn/print/85975.html",
+      TT25_2026: "https://thoibaotaichinhvietnam.vn/chinh-thuc-nang-ty-le-von-ngan-han-cho-vay-trung-dai-han-len-40-sau-nhieu-nam-siet-chat-199482.html",
+      TT40_2026: "https://thitruongtaichinhtiente.vn/No-xau-ptag.html",
+      ND359_2026: "https://vnbusiness.vn/no-xau-gia-tang-nhnn-yeu-cau-khong-ha-chuan-tin-dung.html",
+      QD1890_2026: "https://tapchicongthuong.vn/ngan-hang-nha-nuoc-viet-nam--tin-dung-tang-toc--lai-suat-cham-lai-giu-the-can-bang-cho-tang-truong-556187.htm",
+      FX_SWAP_6M: "https://24hmoney.vn/posts/-c55a2854475.html",
+      ND05_2026: "https://vbpl.vn/nganhangnhanuoc/Pages/home.aspx",
+      CV2342_2026: "https://sbv.gov.vn/en/w/c%C3%A1c-t%E1%BB%95-ch%E1%BB%A9c-t%C3%ADn-d%E1%BB%A5ng-c%E1%BA%A7n-th%E1%BB%B1c-hi%E1%BB%87n-nghi%C3%AAm-c%C3%A1c-bi%E1%BB%87n-ph%C3%A1p-nh%E1%BA%B1m-%E1%BB%95n-%C4%91%E1%BB%8Bnh-m%E1%BA%B7t-b%E1%BA%B1ng-l%C3%A3i-su%E1%BA%A5t-1",
       // International organisations
       IMF_COUNTRY: "https://www.imf.org/en/countries/VNM",
       IMF_PR_26_361: "https://www.imf.org/en/news/articles/2026/11/13/pr26361-vietnam-imf-staff-completes-2026-article-iv-mission",
@@ -652,6 +765,12 @@
       FDI_REG_CUM: { code: "FDI_REG_CUM", name: "Vốn FDI đăng ký (lũy kế)", group: "trade", unit: "tỷ USD", method: "Cấp mới + điều chỉnh + góp vốn mua cổ phần", freq: "Lũy kế / Năm", desc: "Tổng vốn đầu tư nước ngoài đăng ký vào Việt Nam (không gộp với vốn thực hiện)." },
       FDI_DISB_CUM: { code: "FDI_DISB_CUM", name: "Vốn FDI thực hiện (lũy kế)", group: "trade", unit: "tỷ USD", method: "Vốn giải ngân thực tế lũy kế", freq: "Lũy kế / Năm", desc: "Vốn đầu tư trực tiếp nước ngoài thực hiện tại Việt Nam (không gộp với vốn đăng ký)." },
       CREDIT_YTD: { code: "CREDIT_YTD", name: "Tăng trưởng tín dụng (so với cuối năm trước)", group: "monetary", unit: "%", method: "So với cuối năm liền trước (YTD)", freq: "Đột xuất / Tháng", desc: "Tốc độ tăng dư nợ tín dụng toàn nền kinh tế so với cuối năm 2025 theo thông tin từ NHNN." },
+      DEPOSIT_YTD: { code: "DEPOSIT_YTD", name: "Tăng trưởng huy động vốn (so với cuối năm trước)", group: "banking", unit: "%", method: "So với cuối năm liền trước (YTD)", freq: "Đột xuất / Tháng", desc: "Tốc độ tăng tổng huy động vốn của hệ thống TCTD so với cuối năm 2025 theo thông tin từ NHNN." },
+      NPL_ONBS: { code: "NPL_ONBS", name: "Tỷ lệ nợ xấu nội bảng — toàn hệ thống", group: "banking", unit: "%", method: "Nợ nhóm 3–5 / tổng dư nợ, tại thời điểm", freq: "Tháng", desc: "Tỷ lệ nợ xấu nội bảng của toàn hệ thống TCTD, bao gồm các ngân hàng kiểm soát đặc biệt." },
+      NPL_EX5: { code: "NPL_EX5", name: "Tỷ lệ nợ xấu nội bảng — loại trừ 5 NH đặc biệt", group: "banking", unit: "%", method: "Nợ nhóm 3–5 / tổng dư nợ, tại thời điểm", freq: "Tháng", desc: "Tỷ lệ nợ xấu nội bảng không bao gồm 5 ngân hàng kiểm soát đặc biệt / chuyển giao bắt buộc (VCBNeo, MBV, GPBank, Vikki Bank, SCB)." },
+      LDR_SYS: { code: "LDR_SYS", name: "Tỷ lệ dư nợ cho vay so với tổng tiền gửi (toàn hệ thống)", group: "banking", unit: "%", method: "Theo Thông tư 22/2019/TT-NHNN", freq: "Tháng", desc: "Chỉ tiêu thanh khoản do Cục An toàn hệ thống các TCTD công bố." },
+      SMLR_SYS: { code: "SMLR_SYS", name: "Tỷ lệ vốn ngắn hạn cho vay trung, dài hạn (toàn hệ thống)", group: "banking", unit: "%", method: "Theo Thông tư 22/2019/TT-NHNN", freq: "Tháng", desc: "Rủi ro kỳ hạn; giới hạn tối đa 40% từ 01/07/2026 (Thông tư 25/2026/TT-NHNN)." },
+      TA_SYS: { code: "TA_SYS", name: "Tổng tài sản hệ thống TCTD", group: "banking", unit: "nghìn tỷ đồng", method: "Số dư tại thời điểm", freq: "Tháng", desc: "Tổng tài sản có của các tổ chức tín dụng." },
       FX_CENTRAL: { code: "FX_CENTRAL", name: "Tỷ giá trung tâm VND/USD", group: "monetary", unit: "VND/USD", method: "Mức niêm yết công bố theo ngày", freq: "Ngày", desc: "Tỷ giá trung tâm giữa đồng Việt Nam và đô la Mỹ do Ngân hàng Nhà nước công bố." }
     };
 
@@ -786,6 +905,20 @@
       rec("FDI_DISB_CUM", "11T/2026", 2026, 26.80, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/12/2026", URLS.NSO_T11_2026, "+13,6% YoY"),
 
       // Monetary (Secondary verified sources citing SBV)
+      rec("CREDIT_YTD", "29/06/2026", 2026, 7.73, "Nguồn thứ cấp đối chiếu", "v1", "Tạp chí KTTC (dẫn NHNN)", "07/2026", URLS.SBV_CREDIT_29_6, "Dư nợ khoảng 20,03 triệu tỷ đồng"),
+      rec("CREDIT_YTD", "29/07/2026", 2026, 8.38, "Nguồn thứ cấp đối chiếu", "v1", "Diễn đàn Doanh nghiệp (dẫn NHNN)", "08/2026", URLS.SBV_CREDIT_29_7, "Dư nợ trên 20,15 triệu tỷ đồng"),
+      rec("CREDIT_YTD", "30/09/2026", 2026, 11.59, "Nguồn thứ cấp đối chiếu", "v1", "NHNN (họp báo quý III/2026)", "07/10/2026", URLS.SBV_Q3_2026_BRIEF, "Dư nợ 20,75 triệu tỷ đồng; +16,69% so cùng kỳ"),
+      rec("CREDIT_YTD", "26/10/2026", 2026, 11.94, "Nguồn thứ cấp đối chiếu", "v1", "Vietbao (dẫn NHNN)", "11/2026", URLS.SBV_CREDIT_26_10, "Dư nợ hơn 20,81 triệu tỷ đồng; +16,25% so cùng kỳ"),
+      rec("DEPOSIT_YTD", "26/10/2026", 2026, 11.7, "Nguồn thứ cấp đối chiếu", "v1", "Vietbao (dẫn NHNN)", "11/2026", URLS.SBV_CREDIT_26_10, "Huy động gần 19,73 triệu tỷ đồng"),
+      rec("NPL_ONBS", "31/12/2025", 2025, 3.44, "Nguồn thứ cấp đối chiếu", "v1", "Người Quan sát (dẫn NHNN)", "14/08/2026", URLS.SBV_NPL_6_2026),
+      rec("NPL_ONBS", "31/05/2026", 2026, 3.43, "Nguồn thứ cấp đối chiếu", "v1", "VCCI (dẫn NHNN)", "06/2026", URLS.SBV_NPL_5_2026),
+      rec("NPL_ONBS", "30/06/2026", 2026, 3.31, "Nguồn thứ cấp đối chiếu", "v1", "Người Quan sát (dẫn NHNN)", "14/08/2026", URLS.SBV_NPL_6_2026),
+      rec("NPL_EX5", "31/05/2026", 2026, 1.55, "Nguồn thứ cấp đối chiếu", "v1", "VCCI (dẫn NHNN)", "06/2026", URLS.SBV_NPL_5_2026),
+      rec("NPL_EX5", "31/07/2026", 2026, 1.58, "Nguồn thứ cấp đối chiếu", "v1", "Báo Đấu thầu (dẫn NHNN)", "09/2026", URLS.SBV_NPL_8_2026),
+      rec("NPL_EX5", "31/08/2026", 2026, 1.66, "Nguồn thứ cấp đối chiếu", "v1", "Báo Đấu thầu (dẫn NHNN)", "09/2026", URLS.SBV_NPL_8_2026, "Nợ xấu gộp toàn hệ thống 3,9%"),
+      rec("LDR_SYS", "30/09/2026", 2026, 76.07, "Nguồn thứ cấp đối chiếu", "v1", "Thị trường Tài chính Tiền tệ (dẫn NHNN)", "11/2026", URLS.SBV_TA_30_9_2026),
+      rec("SMLR_SYS", "30/09/2026", 2026, 28.25, "Nguồn thứ cấp đối chiếu", "v1", "Thị trường Tài chính Tiền tệ (dẫn NHNN)", "11/2026", URLS.SBV_TA_30_9_2026),
+      rec("TA_SYS", "30/09/2026", 2026, 30892.302, "Nguồn thứ cấp đối chiếu", "v1", "Thị trường Tài chính Tiền tệ (dẫn NHNN)", "11/2026", URLS.SBV_TA_30_9_2026, "+10,06% so với cuối 2025; vốn điều lệ 1.372.904 tỷ đồng (+7,47%)"),
       rec("CREDIT_YTD", "20/11/2026", 2026, 13.63, "Nguồn thứ cấp đối chiếu", "v1", "Báo Đấu thầu (dẫn NHNN)", "02/12/2026", URLS.BAODAUTHAU_CREDIT, "Dư nợ toàn nền kinh tế đạt 21,1 triệu tỷ đồng"),
       rec("CREDIT_YTD", "30/11/2026", 2026, 14.40, "Nguồn thứ cấp đối chiếu", "v1", "VietnamBiz (dẫn NHNN)", "03/12/2026", URLS.VIETNAMBIZ_CREDIT, "Phát biểu Phó Vụ trưởng Vụ Tín dụng các ngành kinh tế NHNN"),
       rec("FX_CENTRAL", "03/12/2026", 2026, 25700, "Nguồn thứ cấp đối chiếu", "v1", "VietnamFinance (dẫn NHNN)", "04/12/2026", URLS.VNFINANCE_FX, "Giữ nguyên so với phiên liền trước; vùng cao nhất từ trước đến nay")
@@ -831,6 +964,7 @@
     ];
 
     const SOURCES = [
+      { name: "Ngân hàng Nhà nước Việt Nam (sbv.gov.vn)", scope: "Tín dụng, huy động, nợ xấu, tỷ lệ an toàn hệ thống TCTD, lãi suất, văn bản", type: "Ngân hàng trung ương (chính thức; nhiều số liệu trích qua báo chí ngành)", lastChecked: COLLECTION_TIME, url: URLS.SBV_HOME },
       { name: "Cục Thống kê — Bộ Tài chính (nso.gov.vn)", scope: "GDP, CPI, lạm phát cơ bản, IIP, bán lẻ, XNK, FDI", type: "Cơ quan thống kê quốc gia (chính thức)", lastChecked: COLLECTION_TIME, url: URLS.NSO_T11_2026 },
       { name: "Quỹ Tiền tệ Quốc tế (IMF)", scope: "Article IV 2026, WEO 10/2026, dữ liệu DataMapper", type: "Tổ chức quốc tế (chính thức)", lastChecked: COLLECTION_TIME, url: URLS.IMF_COUNTRY },
       { name: "Ngân hàng Thế giới (World Bank)", scope: "Taking Stock 05/2026, EAP Update 10/2026, WDI", type: "Tổ chức quốc tế (chính thức)", lastChecked: COLLECTION_TIME, url: URLS.WB_COUNTRY },
@@ -839,6 +973,66 @@
       { name: "Moody's / S&P / Fitch (qua báo chí)", scope: "Xếp hạng tín nhiệm quốc gia", type: "Hãng xếp hạng (thứ cấp đối chiếu)", lastChecked: COLLECTION_TIME, url: URLS.MOODYS_NOV26 },
       { name: "Báo Nhân Dân / VnEconomy / Tạp chí KTTC", scope: "Đối chiếu GDP 9T/2026, CPI MoM T10/2026, lạm phát cơ bản T11/2026", type: "Báo chí chính thống (thứ cấp đối chiếu)", lastChecked: COLLECTION_TIME, url: URLS.NHANDAN_CPI_T11_2026 },
       { name: "Báo Đấu thầu / VietnamBiz / VietnamFinance", scope: "Tăng trưởng tín dụng T11/2026 & tỷ giá trung tâm 03/12/2026", type: "Báo chí chuyên ngành (thứ cấp đối chiếu NHNN)", lastChecked: COLLECTION_TIME, url: URLS.VIETNAMBIZ_CREDIT }
+    ];
+
+
+    // =========================================================================
+    // 1C. BANKING SECTOR (SBV releases)
+    // =========================================================================
+    const BANK_KPIS = [
+      { title: "Tăng trưởng tín dụng", value: "+14,40%", period: "Đến 30/11/2026, so với cuối 2025", sub: "30/09: +11,59% (20,75 triệu tỷ) • 26/10: +11,94%", src: "VietnamBiz (dẫn NHNN)", url: URLS.VIETNAMBIZ_CREDIT, accent: "border-t-blue-900", status: "Nguồn thứ cấp đối chiếu" },
+      { title: "Tăng trưởng huy động vốn", value: "+11,7%", period: "Đến 26/10/2026, so với cuối 2025", sub: "Gần 19,73 triệu tỷ đồng; tín dụng cùng kỳ +11,94%", src: "Vietbao (dẫn NHNN)", url: URLS.SBV_CREDIT_26_10, accent: "border-t-sky-700", status: "Nguồn thứ cấp đối chiếu" },
+      { title: "Tổng tài sản hệ thống TCTD", value: "30,89 triệu tỷ", period: "Tại 30/09/2026", sub: "+10,06% so cuối 2025 • Vốn điều lệ 1,37 triệu tỷ (+7,47%)", src: "TTTCTT (dẫn NHNN)", url: URLS.SBV_TA_30_9_2026, accent: "border-t-indigo-800", status: "Nguồn thứ cấp đối chiếu" },
+      { title: "Nợ xấu nội bảng", value: "1,66%", period: "31/08/2026, loại trừ 5 NH đặc biệt", sub: "Toàn hệ thống 3,31% (30/06) • Nợ xấu gộp 3,9% (08/2026)", src: "Báo Đấu thầu (dẫn NHNN)", url: URLS.SBV_NPL_8_2026, accent: "border-t-rose-700", status: "Nguồn thứ cấp đối chiếu" },
+      { title: "LDR toàn hệ thống", value: "76,07%", period: "Tại 30/09/2026", sub: "Vốn ngắn hạn cho vay trung, dài hạn: 28,25% (trần 40%)", src: "TTTCTT (dẫn NHNN)", url: URLS.SBV_TA_30_9_2026, accent: "border-t-teal-700", status: "Nguồn thứ cấp đối chiếu" },
+      { title: "Lãi suất tiền gửi bình quân (mới)", value: "6,38%", period: "Giao dịch phát sinh mới, 20/09/2026", sub: "+1,15 đpt so cuối 2025 • 12 tháng nhóm Big4: 5,4% (01/12)", src: "NHNN (họp báo Q3/2026)", url: URLS.SBV_Q3_2026_RATES, accent: "border-t-amber-600", status: "Nguồn thứ cấp đối chiếu" },
+      { title: "Liên ngân hàng & OMO", value: "6,1%", period: "Lãi suất qua đêm, 27/11/2026", sub: "Bơm ròng OMO 120.228 tỷ tuần 23–27/11; phiên 27/11 cao nhất từ 2017", src: "Người Quan sát", url: URLS.INTERBANK_27_11, accent: "border-t-slate-700", status: "Nguồn thứ cấp đối chiếu" },
+      { title: "Tín dụng bất động sản", value: "25,73%", period: "Tỷ trọng trong tổng dư nợ, 31/05/2026", sub: "Nợ xấu tín dụng BĐS 2,3%; nhu cầu tự sử dụng chiếm 51,97%", src: "VnEconomy (dẫn NHNN)", url: URLS.SBV_RE_CREDIT, accent: "border-t-cyan-700", status: "Nguồn thứ cấp đối chiếu" }
+    ];
+
+    const BANK_RATES = [
+      { name: "Lãi suất tái cấp vốn", value: "4,50", note: "QĐ 1123/QĐ-NHNN (16/06/2023); NHNN giữ nguyên lãi suất điều hành trong 2026", url: URLS.SBV_H1_2026_RATES },
+      { name: "Lãi suất tái chiết khấu", value: "3,00", note: "QĐ 1123/QĐ-NHNN (16/06/2023)", url: URLS.SBV_H1_2026_RATES },
+      { name: "Cho vay qua đêm TTĐT liên NH", value: "5,00", note: "Trần theo QĐ 1123/QĐ-NHNN", url: URLS.QD1123_NEWS },
+      { name: "OMO (cho vay cầm cố)", value: "4,50", note: "Tăng từ 4,0% đầu 12/2025; áp dụng theo từng phiên — cần đối chiếu thông báo đấu thầu", url: URLS.OMO_DEC_2025 },
+      { name: "Liên NH qua đêm", value: "6,10", note: "27/11/2026; 1 tuần 6,20%, 1 tháng 5,50%", url: URLS.INTERBANK_27_11 },
+      { name: "Tiền gửi bình quân (giao dịch mới)", value: "6,38", note: "20/09/2026", url: URLS.SBV_Q3_2026_RATES }
+    ];
+
+    const BANK_RATIOS = [
+      { name: "Tỷ lệ dư nợ cho vay / tổng tiền gửi (LDR)", value: 76.07, limit: 85, limitLabel: "Trần 85% (TT 22/2019); 95% khi chuyển sang TT 50/2026", url: URLS.SBV_TA_30_9_2026 },
+      { name: "Vốn ngắn hạn cho vay trung, dài hạn", value: 28.25, limit: 40, limitLabel: "Trần 40% từ 01/07/2026 (TT 25/2026)", url: URLS.TT25_2026 },
+      { name: "Nợ xấu nội bảng (loại trừ 5 NH đặc biệt)", value: 1.66, limit: 3, limitLabel: "Ngưỡng tham chiếu 3%", url: URLS.SBV_NPL_8_2026 }
+    ];
+
+    const BANK_REGS = [
+      { date: "06/11/2026", title: "Nghị định 359/2026/NĐ-CP có hiệu lực", body: "Hành lang pháp lý mới cho hoạt động của VAMC, phát triển thị trường mua bán nợ.", tag: "Nợ xấu", url: URLS.ND359_2026 },
+      { date: "03/11/2026", title: "Kích hoạt công cụ hoán đổi ngoại tệ sang VND kỳ hạn 6 tháng", body: "Bổ sung nguồn vốn kỳ hạn dài, bên cạnh OMO và tái cấp vốn.", tag: "Thanh khoản", url: URLS.FX_SWAP_6M },
+      { date: "01/11/2026", title: "Thông tư 40/2026/TT-NHNN có hiệu lực", body: "Khung an toàn mới cho hơn 1.100 quỹ tín dụng nhân dân, trong đó CAR tối thiểu 8%.", tag: "Tỷ lệ an toàn", url: URLS.TT40_2026 },
+      { date: "18/10/2026", title: "Văn bản 9608/NHNN-CSTT", body: "Yêu cầu TCTD giảm lãi suất nhưng không hạ chuẩn tín dụng, không đánh đổi an toàn lấy tăng trưởng quy mô.", tag: "Chất lượng tín dụng", url: URLS.ND359_2026 },
+      { date: "~30/09/2026", title: "Ban hành Thông tư 50/2026/TT-NHNN (hiệu lực 01/12/2026)", body: "Bổ sung tỷ lệ an toàn tiệm cận Basel III: trần LDR 95%, lộ trình LCR và NSFR từ 01/10/2028.", tag: "Basel III", url: URLS.TT50_2026 },
+      { date: "18/09/2026", title: "Quyết định 1890/QĐ-TTg", body: "Đề án tiếp tục hiện đại hóa hệ thống ngân hàng, xử lý TCTD yếu kém, tăng tiếp cận vốn của doanh nghiệp.", tag: "Tái cơ cấu", url: URLS.QD1890_2026 },
+      { date: "01/07/2026", title: "Thông tư 25/2026/TT-NHNN có hiệu lực", body: "Nâng trần vốn ngắn hạn cho vay trung, dài hạn từ 30% lên 40%; sửa cách tính tổng tiền gửi trong LDR.", tag: "Tỷ lệ an toàn", url: URLS.TT25_2026 },
+      { date: "30/03/2026", title: "Công văn 2342/NHNN-CSTT", body: "Yêu cầu TCTD ổn định mặt bằng lãi suất, cân đối nguồn vốn – sử dụng vốn bảo đảm thanh khoản.", tag: "Lãi suất", url: URLS.CV2342_2026 },
+      { date: "15/01/2026", title: "Nghị định 05/2026/NĐ-CP có hiệu lực", body: "Tổ chức và hoạt động của Thanh tra ngành Ngân hàng.", tag: "Thanh tra, giám sát", url: URLS.ND05_2026 }
+    ];
+
+    const BASEL_ROADMAP = {
+      dates: ["01/10/2028", "01/10/2029", "01/10/2030", "01/10/2031", "01/10/2032", "01/10/2033"],
+      rows: [
+        { name: "LCR tối thiểu", values: ["50%", "60%", "70%", "80%", "90%", "100%"] },
+        { name: "NSFR tối thiểu", values: ["90%", "95%", "100%", "100%", "100%", "100%"] }
+      ],
+      url: URLS.TT50_2026
+    };
+
+    const BANK_LINKS = [
+      { label: "Cổng thông tin NHNN (sbv.gov.vn)", desc: "Thông cáo, họp báo, số liệu thống kê", url: URLS.SBV_HOME },
+      { label: "Lịch phổ biến thông tin thống kê ngành Ngân hàng 2026 (PDF)", desc: "Kỳ công bố LDR, ROA, ROE, CAR theo loại hình TCTD", url: URLS.SBV_STAT_CALENDAR },
+      { label: "Thống kê một số chỉ tiêu cơ bản (CAR, ROA, ROE)", desc: "Theo loại hình TCTD, công bố theo quý", url: URLS.SBV_KEY_RATIOS },
+      { label: "Cơ sở dữ liệu văn bản pháp luật NHNN", desc: "Thông tư, nghị định mới ban hành", url: URLS.SBV_VBPL },
+      { label: "Tạp chí Ngân hàng", desc: "Cơ quan ngôn luận của NHNN", url: URLS.SBV_TCNH },
+      { label: "Bản tin Kinh tế – Tài chính – Tiền tệ (VNBA)", desc: "Tổng hợp hằng tuần", url: URLS.VNBA_BULLETIN }
     ];
 
     // =========================================================================
@@ -1451,7 +1645,7 @@
         container.innerHTML = `
           <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
             <h3 class="text-sm font-bold text-slate-900">Tăng trưởng tín dụng so với cuối năm 2025 (%)</h3>
-            <p class="text-xs text-slate-500 mb-3">Nguồn thứ cấp đối chiếu phát biểu NHNN (2 điểm xác minh mới nhất)</p>
+            <p class="text-xs text-slate-500 mb-3">Các mốc NHNN công bố năm 2026 (qua báo chí ngành)</p>
             <div class="relative h-72"><canvas id="detailChart1"></canvas></div>
           </div>
           <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-col justify-between">
@@ -1614,7 +1808,7 @@
     // =========================================================================
     // 8. TAB SWITCHING & INTERACTIVE EVENTS
     // =========================================================================
-    const TAB_IDS = ["overview", "intl", "details", "analytics", "table", "methodology"];
+    const TAB_IDS = ["overview", "banking", "intl", "details", "analytics", "table", "methodology"];
 
     function switchTab(tabName) {
       if (!TAB_IDS.includes(tabName)) tabName = "overview";
@@ -1630,6 +1824,7 @@
       if (location.hash !== "#" + tabName) history.replaceState(null, "", "#" + tabName);
       window.scrollTo({ top: 0 });
       if (tabName === "overview") renderOverviewCharts();
+      if (tabName === "banking") renderBankingView();
       if (tabName === "intl") renderIntlView();
       if (tabName === "details") renderDetailView();
       if (tabName === "analytics") renderAnalyticsView();
@@ -1918,9 +2113,12 @@
         "- Cán cân thương mại T11/2026 xuất siêu +4,24 tỷ USD (tháng thứ 3 liên tiếp xuất siêu); lũy kế 11T/2026 nhập siêu -7,81 tỷ USD (tổng XNK đạt 1.137,17 tỷ USD).",
         "- Vốn FDI 11T/2026: Đăng ký đạt 58,11 tỷ USD (+72,5% YoY); Thực hiện đạt 26,80 tỷ USD (+13,6% YoY).",
         "",
-        "4. TIỀN TỆ (Nguồn thứ cấp đối chiếu NHNN):",
+        "4. TIỀN TỆ & NGÂN HÀNG (NHNN, trích qua báo chí ngành):",
         "- Tăng trưởng tín dụng đến cuối T11/2026 đạt +14,40% so với cuối năm 2025.",
         "- Tỷ giá trung tâm VND/USD ngày 03/12/2026: 25.700 VND/USD.",
+        "- Nợ xấu nội bảng (loại trừ 5 NH đặc biệt) 31/08/2026: 1,66%; toàn hệ thống 30/06/2026: 3,31%.",
+        "- LDR toàn hệ thống 30/09/2026: 76,07%; vốn ngắn hạn cho vay trung, dài hạn: 28,25%.",
+        "- Thông tư 50/2026/TT-NHNN có hiệu lực 01/12/2026: trần LDR 95%, lộ trình LCR/NSFR từ 01/10/2028.",
         "",
         "5. GÓC NHÌN TỔ CHỨC QUỐC TẾ:",
         "- Dự báo GDP 2026: IMF 9,2% (Article IV, 13/11/2026); ADB 7,8% (09/2026); AMRO ~7,5% (09/2026); WB 7,4% (10/2026).",
@@ -2128,6 +2326,114 @@
             ${g.items.map(i => `<li><a href="${i.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline">${i.label} &#8599;</a></li>`).join("")}
           </ul>
         </div>`).join("");
+    }
+
+    // =========================================================================
+    // 11. BANKING VIEW
+    // =========================================================================
+    function renderBankingView() {
+      document.getElementById("bankKpiGrid").innerHTML = BANK_KPIS.map(c => `
+        <div class="bg-white border border-slate-200 border-t-4 ${c.accent} rounded-xl p-4 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold text-slate-600 leading-snug">${c.title}</span>
+              <span class="text-[10px] font-medium px-1.5 py-0.5 rounded border shrink-0 ${statusBadgeClass(c.status)}">${c.status === "Nguồn thứ cấp đối chiếu" ? "Qua báo chí" : c.status}</span>
+            </div>
+            <div class="text-2xl font-bold text-slate-900 tabular-nums tracking-tight">${c.value}</div>
+            <div class="text-xs font-medium text-slate-700 mt-0.5">${c.period}</div>
+            <div class="text-[11px] text-slate-500 mt-1.5">${c.sub}</div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px]">
+            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline font-medium">${c.src} &#8599;</a>
+          </div>
+        </div>`).join("");
+
+      // Credit chart
+      destroyChart("bankCreditChart");
+      const cr = getSeries("CREDIT_YTD", "1y");
+      state.charts.bankCreditChart = new Chart(document.getElementById("bankCreditChart"), {
+        type: "line",
+        data: {
+          labels: cr.map(d => d.period.slice(0, 5)),
+          datasets: [
+            { label: "Tín dụng (% so cuối 2025)", data: cr.map(d => d.value), borderColor: "#0F2544", backgroundColor: "rgba(15,37,68,0.08)", fill: true, tension: 0.2, pointRadius: 4 },
+            { label: "Định hướng ~15%", data: cr.map(() => 15), borderColor: "#B91C1C", borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } }, tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${formatNum(ctx.parsed.y, 2)}%` } } }, scales: { y: { beginAtZero: true, suggestedMax: 16, ticks: { callback: v => v + "%" } }, x: { grid: { display: false } } } }
+      });
+
+      // NPL chart
+      destroyChart("bankNplChart");
+      const all = getSeries("NPL_ONBS", "all"), ex5 = getSeries("NPL_EX5", "all");
+      const labels = Array.from(new Set([...all, ...ex5].map(d => d.period))).sort((a, b) => a.split("/").reverse().join("").localeCompare(b.split("/").reverse().join("")));
+      const mA = new Map(all.map(d => [d.period, d.value])), mE = new Map(ex5.map(d => [d.period, d.value]));
+      state.charts.bankNplChart = new Chart(document.getElementById("bankNplChart"), {
+        type: "bar",
+        data: {
+          labels: labels.map(l => l.slice(3)),
+          datasets: [
+            { label: "Toàn hệ thống", data: labels.map(l => mA.get(l) ?? null), backgroundColor: "#B91C1C", borderRadius: 4, maxBarThickness: 34 },
+            { label: "Loại trừ 5 NH đặc biệt", data: labels.map(l => mE.get(l) ?? null), backgroundColor: "#F59E0B", borderRadius: 4, maxBarThickness: 34 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } }, scales: { y: { beginAtZero: true, suggestedMax: 4, ticks: { callback: v => v + "%" } }, x: { grid: { display: false } } } }
+      });
+
+      // Rates
+      document.getElementById("bankRatesBody").innerHTML = BANK_RATES.map(r => `
+        <tr>
+          <td class="py-2 pr-2">
+            <div class="font-medium text-slate-900">${r.name}</div>
+            <div class="text-[11px] text-slate-500">${r.note} <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline">&#8599;</a></div>
+          </td>
+          <td class="py-2 text-right text-base font-bold tabular-nums text-slate-900 whitespace-nowrap">${r.value}</td>
+        </tr>`).join("");
+
+      // Ratio bars
+      document.getElementById("bankRatioBars").innerHTML = BANK_RATIOS.map(r => {
+        const max = r.limit * 1.15;
+        const pct = Math.min(100, r.value / max * 100), lim = r.limit / max * 100;
+        const usage = r.value / r.limit;
+        const color = usage >= 0.9 ? "bg-rose-600" : usage >= 0.75 ? "bg-amber-500" : "bg-emerald-600";
+        return `
+        <div class="text-xs">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-medium text-slate-800">${r.name}</span>
+            <span class="font-bold tabular-nums text-slate-900">${formatNum(r.value, 2)}%</span>
+          </div>
+          <div class="relative h-3 rounded bg-slate-100">
+            <div class="absolute inset-y-0 left-0 rounded ${color}" style="width:${pct}%"></div>
+            <div class="absolute -top-1 -bottom-1 w-0.5 bg-slate-900" style="left:${lim}%" title="${r.limitLabel}"></div>
+          </div>
+          <div class="text-[11px] text-slate-500 mt-1">${r.limitLabel} • Đã dùng ${formatNum(usage * 100, 0)}% giới hạn <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline">&#8599;</a></div>
+        </div>`;
+      }).join("");
+
+      // Timeline
+      const tagColor = t => ({ "Basel III": "bg-blue-50 text-blue-900 border-blue-200", "Tỷ lệ an toàn": "bg-indigo-50 text-indigo-900 border-indigo-200", "Thanh khoản": "bg-sky-50 text-sky-900 border-sky-200", "Nợ xấu": "bg-rose-50 text-rose-900 border-rose-200", "Chất lượng tín dụng": "bg-rose-50 text-rose-900 border-rose-200", "Tái cơ cấu": "bg-amber-50 text-amber-900 border-amber-200" }[t] || "bg-slate-50 text-slate-700 border-slate-200");
+      document.getElementById("bankRegTimeline").innerHTML = BANK_REGS.map(r => `
+        <li class="ml-4">
+          <span class="absolute -left-[7px] mt-1.5 w-3 h-3 rounded-full bg-white border-2 border-blue-900"></span>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-semibold tabular-nums text-slate-500">${r.date}</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded border ${tagColor(r.tag)}">${r.tag}</span>
+          </div>
+          <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="block text-sm font-semibold text-slate-900 hover:text-blue-800 mt-0.5">${r.title} &#8599;</a>
+          <p class="text-xs text-slate-600">${r.body}</p>
+        </li>`).join("");
+
+      // Basel roadmap
+      document.getElementById("baselHead").innerHTML = `<th class="py-2 px-3 text-left font-semibold">Chỉ tiêu</th>` + BASEL_ROADMAP.dates.map(d => `<th class="py-2 px-2 font-semibold tabular-nums">${d}</th>`).join("");
+      document.getElementById("baselBody").innerHTML = BASEL_ROADMAP.rows.map(r => `<tr><td class="py-2 px-3 text-left font-semibold text-slate-900">${r.name}</td>${r.values.map(v => `<td class="py-2 px-2 tabular-nums ${v === "100%" ? "bg-emerald-50 text-emerald-900 font-semibold" : "text-slate-700"}">${v}</td>`).join("")}</tr>`).join("") +
+        `<tr><td colspan="${BASEL_ROADMAP.dates.length + 1}" class="py-2 px-3 text-left text-[11px] text-slate-500">LCR: tối thiểu 50% từ 01/10/2028, tăng 10 đpt mỗi năm. NSFR: 90% → 95% → 100%. Ngân hàng đủ điều kiện có thể đăng ký áp dụng sớm. <a href="${BASEL_ROADMAP.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline">Nguồn &#8599;</a></td></tr>`;
+
+      // Links
+      document.getElementById("bankLinks").innerHTML = BANK_LINKS.map(l => `
+        <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-lg border border-slate-200 bg-slate-50 hover:border-blue-800">
+          <div class="text-xs font-semibold text-blue-800">${l.label} &#8599;</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">${l.desc}</div>
+        </a>`).join("");
     }
 
     function fallbackCopy(text) {
