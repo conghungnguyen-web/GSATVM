@@ -90,14 +90,8 @@
         <button type="button" data-tab="intl" class="tab-btn px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-white/15 text-slate-200 hover:bg-white/10 whitespace-nowrap">
           Tổ chức quốc tế (IMF, WB…)
         </button>
-        <button type="button" data-tab="analytics" class="tab-btn px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-white/15 text-slate-200 hover:bg-white/10 whitespace-nowrap">
-          Công cụ phân tích
-        </button>
         <button type="button" data-tab="table" class="tab-btn px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-white/15 text-slate-200 hover:bg-white/10 whitespace-nowrap">
-          Bảng dữ liệu &amp; CSV
-        </button>
-        <button type="button" data-tab="methodology" class="tab-btn px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-white/15 text-slate-200 hover:bg-white/10 whitespace-nowrap">
-          Nguồn &amp; Phương pháp
+          Dữ liệu &amp; Nguồn
         </button>
       </nav>
     </div>
@@ -116,7 +110,8 @@
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-2 mb-4">
           <div>
             <h2 class="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wide">Bảng tín hiệu an toàn vĩ mô</h2>
-            <p class="text-xs text-slate-500">Tổng hợp từ ba mảng của trang: kinh tế vĩ mô, hệ thống ngân hàng và đánh giá quốc tế. Mức tín hiệu do người biên soạn xếp theo căn cứ ghi kèm từng ô, chỉ để tham khảo.</p>
+            <p class="text-xs text-slate-500">Tổng hợp từ ba mảng của trang: kinh tế vĩ mô, hệ thống ngân hàng và đánh giá quốc tế. Mức tín hiệu xếp theo tiêu chí tại mục Nguồn &amp; phương pháp, căn cứ ghi kèm từng ô; chỉ để tham khảo.</p>
+            <div class="flex flex-wrap items-center gap-1.5 text-[10px] mt-1.5"><span class="text-slate-500">Nhãn nguồn:</span><span class="px-1.5 py-0.5 rounded border bg-emerald-50 text-emerald-800 border-emerald-200">Gốc</span><span class="px-1.5 py-0.5 rounded border bg-amber-50 text-amber-800 border-amber-200">Thứ cấp</span><span class="px-1.5 py-0.5 rounded border bg-indigo-50 text-indigo-800 border-indigo-200">Đánh giá</span><button type="button" data-jump-tab="methodology" class="text-blue-800 hover:underline ml-1">Nguyên tắc ghi nguồn &rarr;</button></div>
           </div>
           <div id="riskSummary" class="flex flex-wrap gap-1.5 shrink-0"></div>
         </div>
@@ -132,9 +127,9 @@
           <div class="flex items-start justify-between gap-2 mb-2">
             <div>
               <h3 class="text-sm font-bold text-slate-900">GDP thực theo quý (YoY, %)</h3>
-              <p class="text-[11px] text-slate-500">Cục Thống kê</p>
+              <p class="text-[11px] text-slate-500">Cục Thống kê, mỗi quý một báo cáo • <button type="button" data-jump-table="GDP_YOY_Q" class="text-blue-800 hover:underline">Nguồn từng kỳ &rarr;</button></p>
             </div>
-            <button type="button" data-jump-group="growth" class="text-xs font-medium text-blue-800 hover:underline shrink-0">Chi tiết &rarr;</button>
+            <button type="button" data-jump-group="growth" class="text-[11px] text-slate-500 hover:text-blue-800 shrink-0">Phân tích &rarr;</button>
           </div>
           <div class="relative h-60"><canvas id="overviewGdpChart"></canvas></div>
         </div>
@@ -142,9 +137,9 @@
           <div class="flex items-start justify-between gap-2 mb-2">
             <div>
               <h3 class="text-sm font-bold text-slate-900">CPI theo tháng (YoY, %)</h3>
-              <p class="text-[11px] text-slate-500">Cục Thống kê • Đường đứt nét: 4,5%</p>
+              <p class="text-[11px] text-slate-500">Cục Thống kê, mỗi tháng một báo cáo • Đứt nét: 4,5% • <button type="button" data-jump-table="CPI_YOY_M" class="text-blue-800 hover:underline">Nguồn từng kỳ &rarr;</button></p>
             </div>
-            <button type="button" data-jump-group="inflation" class="text-xs font-medium text-blue-800 hover:underline shrink-0">Chi tiết &rarr;</button>
+            <button type="button" data-jump-group="inflation" class="text-[11px] text-slate-500 hover:text-blue-800 shrink-0">Phân tích &rarr;</button>
           </div>
           <div class="relative h-60"><canvas id="overviewCpiChart"></canvas></div>
         </div>
@@ -152,9 +147,9 @@
           <div class="flex items-start justify-between gap-2 mb-2">
             <div>
               <h3 class="text-sm font-bold text-slate-900">Tín dụng 2026 so cuối 2025 (%)</h3>
-              <p class="text-[11px] text-slate-500">NHNN • Đường đứt nét: định hướng ~15%</p>
+              <p class="text-[11px] text-slate-500">NHNN (qua báo chí ngành) • Đứt nét: ~15% • <button type="button" data-jump-table="CREDIT_YTD" class="text-blue-800 hover:underline">Nguồn từng kỳ &rarr;</button></p>
             </div>
-            <button type="button" data-jump-tab="banking" class="text-xs font-medium text-blue-800 hover:underline shrink-0">Chi tiết &rarr;</button>
+            <button type="button" data-jump-tab="banking" class="text-[11px] text-slate-500 hover:text-blue-800 shrink-0">Phân tích &rarr;</button>
           </div>
           <div class="relative h-60"><canvas id="overviewCreditChart"></canvas></div>
         </div>
@@ -165,7 +160,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
           <div>
             <h3 class="text-sm sm:text-base font-bold text-slate-900">Nhận định tổng hợp</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Tách bạch <strong>Dữ kiện</strong> (số liệu công bố) và <strong>Đánh giá &amp; rủi ro</strong> (nhận định của người biên soạn và các tổ chức quốc tế).</p>
+            <p class="text-xs text-slate-500 mt-0.5">Tách bạch <strong>Dữ kiện</strong> (số liệu công bố) và <strong>Đánh giá &amp; rủi ro</strong> (nhận định của NHNN, tổ chức quốc tế và hãng xếp hạng).</p>
           </div>
           <button type="button" id="copyBriefBtn" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium shrink-0 self-start sm:self-center">
             Sao chép bản tin (Docs/Email)
@@ -222,7 +217,7 @@
       <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
         <div class="mb-3">
           <h2 class="text-sm sm:text-base font-bold text-slate-900">Văn bản &amp; biện pháp điều hành đáng chú ý năm 2026</h2>
-          <p class="text-xs text-slate-500">Khung an toàn, thanh khoản, xử lý nợ xấu và tái cơ cấu; sắp theo thời gian mới nhất.</p>
+          <p class="text-xs text-slate-500">Văn bản ban hành trong 12 tháng gần nhất, sắp theo ngày ban hành, mới nhất lên đầu. Văn bản quy phạm dẫn bản gốc (Gốc); văn bản điều hành không công bố toàn văn dẫn tin NHNN (Gốc) hoặc báo chí dẫn NHNN (Thứ cấp).</p>
         </div>
         <ol id="bankRegTimeline" class="relative border-l-2 border-slate-200 ml-2 space-y-4"></ol>
       </div>
@@ -255,18 +250,18 @@
 
     <!-- ==================== VIEW: INTERNATIONAL ORGANISATIONS ==================== -->
     <section id="view-intl" class="hidden space-y-6">
-      <!-- Forecast comparison -->
+      <!-- Khối 1: Dự báo & xếp hạng tín nhiệm -->
       <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-4">
           <div>
-            <h2 class="text-sm sm:text-base font-bold text-slate-900">Dự báo của các tổ chức quốc tế cho Việt Nam</h2>
-            <p class="text-xs text-slate-500">Bản công bố mới nhất của từng tổ chức, so với số thực hiện 9T/2026 (+9,01%, Cục Thống kê) • Đơn vị: % thay đổi so với năm trước</p>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Dự báo &amp; xếp hạng tín nhiệm</h2>
+            <p class="text-xs text-slate-500">Mỗi tổ chức một bản dự báo mới nhất, so với số thực hiện 9T/2026 (+9,01%, Cục Thống kê) • Đơn vị: % thay đổi so với năm trước</p>
           </div>
           <span class="text-[11px] text-slate-500">Cập nhật đến 04/12/2026</span>
         </div>
         <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
           <div class="xl:col-span-2">
-            <div class="relative h-72"><canvas id="intlForecastChart"></canvas></div>
+            <div class="relative h-64"><canvas id="intlForecastChart"></canvas></div>
             <p class="text-[11px] text-slate-500 mt-2">Thanh: dự báo GDP 2026. Đường đứt nét: tăng trưởng thực tế 9 tháng 2026.</p>
           </div>
           <div class="xl:col-span-3 overflow-x-auto table-scroll">
@@ -284,12 +279,19 @@
               </thead>
               <tbody id="intlForecastBody" class="divide-y divide-slate-100"></tbody>
             </table>
-            <p class="text-[11px] text-slate-500 mt-2">“—”: ấn phẩm không công bố con số định lượng. Dự báo cũ hơn cùng tổ chức được giữ để theo dõi xu hướng điều chỉnh.</p>
+            <p class="text-[11px] text-slate-500 mt-2">“—”: ấn phẩm không công bố con số định lượng.</p>
           </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-slate-100">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-1 mb-2.5">
+            <h3 class="text-sm font-bold text-slate-900">Xếp hạng tín nhiệm quốc gia</h3>
+            <p class="text-[11px] text-slate-500">Hạng dài hạn ngoại tệ của Chính phủ; ngưỡng đầu tư là BBB- / Baa3.</p>
+          </div>
+          <div id="intlRatings" class="grid grid-cols-1 lg:grid-cols-3 gap-3"></div>
         </div>
       </div>
 
-      <!-- Policy messages matrix -->
+      <!-- Khối 2: Khuyến nghị chính sách theo chủ đề -->
       <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
         <div class="mb-3">
           <h2 class="text-sm sm:text-base font-bold text-slate-900">Khuyến nghị chính sách theo chủ đề giám sát an toàn vĩ mô</h2>
@@ -312,81 +314,13 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <!-- Ratings -->
-        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-          <div class="mb-3">
-            <h2 class="text-sm sm:text-base font-bold text-slate-900">Xếp hạng tín nhiệm quốc gia</h2>
-            <p class="text-xs text-slate-500">Hạng tín nhiệm dài hạn ngoại tệ của Chính phủ; ngưỡng đầu tư là BBB- / Baa3.</p>
-          </div>
-          <div id="intlRatings" class="space-y-2.5"></div>
-        </div>
-
-        <!-- Upcoming releases -->
-        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-          <div class="mb-3">
-            <h2 class="text-sm sm:text-base font-bold text-slate-900">Ấn phẩm cần theo dõi tiếp</h2>
-            <p class="text-xs text-slate-500">Mốc thời gian theo chu kỳ công bố thường lệ — là dự kiến, chưa phải lịch chính thức.</p>
-          </div>
-          <ul id="intlWatchlist" class="space-y-2 text-xs"></ul>
-        </div>
-      </div>
-
-      <!-- Publications library -->
-      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-3">
-          <div>
-            <h2 class="text-sm sm:text-base font-bold text-slate-900">Thư viện ấn phẩm của tổ chức quốc tế về Việt Nam</h2>
-            <p class="text-xs text-slate-500">Báo cáo tham vấn, dự báo, hỗ trợ kỹ thuật và nghiên cứu chuyên đề (2024–2026), sắp theo ngày công bố mới nhất. Liên kết dẫn tới bản gốc.</p>
-          </div>
-          <span id="pubCount" class="text-xs text-slate-500 shrink-0"></span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 mb-4">
-          <div>
-            <label for="pubOrg" class="block text-[11px] font-semibold text-slate-600 mb-1">Tổ chức</label>
-            <select id="pubOrg" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"></select>
-          </div>
-          <div>
-            <label for="pubType" class="block text-[11px] font-semibold text-slate-600 mb-1">Loại ấn phẩm</label>
-            <select id="pubType" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"></select>
-          </div>
-          <div>
-            <label for="pubTopic" class="block text-[11px] font-semibold text-slate-600 mb-1">Chủ đề</label>
-            <select id="pubTopic" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"></select>
-          </div>
-          <div>
-            <label for="pubSearch" class="block text-[11px] font-semibold text-slate-600 mb-1">Tìm kiếm</label>
-            <input id="pubSearch" type="text" placeholder="Basel, tín dụng, FSI..." class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg" />
-          </div>
-          <label class="flex items-end gap-1.5 text-xs text-slate-700 cursor-pointer pb-1.5">
-            <input type="checkbox" id="pubCoreOnly" class="rounded" />
-            <span>Chỉ ấn phẩm trọng tâm GSATVM ★</span>
-          </label>
-        </div>
-        <div class="overflow-x-auto table-scroll max-h-[620px]">
-          <table class="w-full min-w-[760px] text-left border-collapse text-xs">
-            <thead class="sticky top-0 bg-slate-50 z-10">
-              <tr class="border-y border-slate-200 text-slate-600">
-                <th class="py-2 px-3 font-semibold whitespace-nowrap w-24">Công bố</th>
-                <th class="py-2 px-3 font-semibold w-24">Tổ chức</th>
-                <th class="py-2 px-3 font-semibold">Ấn phẩm &amp; nội dung chính</th>
-                <th class="py-2 px-3 font-semibold w-36">Loại</th>
-                <th class="py-2 px-3 font-semibold w-44">Chủ đề</th>
-              </tr>
-            </thead>
-            <tbody id="pubTableBody" class="divide-y divide-slate-100 align-top"></tbody>
-          </table>
-        </div>
-        <p class="text-[11px] text-slate-500 mt-2">★ Ấn phẩm có nội dung trực tiếp về khu vực ngân hàng, tín dụng, chính sách tiền tệ hoặc an toàn vĩ mô. Nhãn “Mới”: công bố trong 60 ngày gần nhất.</p>
-      </div>
-
-      <!-- Country pages & databases -->
+      <!-- Khối 3: Ấn phẩm đánh giá mới nhất & trang Việt Nam của từng tổ chức -->
       <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
         <div class="mb-3">
-          <h2 class="text-sm sm:text-base font-bold text-slate-900">Trang quốc gia &amp; cơ sở dữ liệu</h2>
-          <p class="text-xs text-slate-500">Điểm truy cập để kiểm tra ấn phẩm mới và tải số liệu.</p>
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">Ấn phẩm đánh giá mới nhất &amp; trang Việt Nam của từng tổ chức</h2>
+          <p class="text-xs text-slate-500">Mỗi tổ chức một ấn phẩm đánh giá Việt Nam mới nhất. Ấn phẩm cũ hơn và nghiên cứu chuyên đề: tra tại trang Việt Nam của tổ chức.</p>
         </div>
-        <div id="intlLinks" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+        <div id="intlOrgCards" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"></div>
       </div>
     </section>
 
@@ -408,17 +342,18 @@
         </div>
 
         <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-lg self-start md:self-auto" id="rangeFilterBar">
-          <button type="button" data-range="1y" class="range-btn px-3 py-1 rounded-md text-xs font-medium text-slate-700">Năm 2026</button>
-          <button type="button" data-range="3y" class="range-btn active px-3 py-1 rounded-md text-xs font-medium">2024–2026</button>
+          <button type="button" data-range="ytd" class="range-btn px-3 py-1 rounded-md text-xs font-medium text-slate-700">Từ đầu năm</button>
+          <button type="button" data-range="24m" class="range-btn active px-3 py-1 rounded-md text-xs font-medium">24 tháng</button>
         </div>
       </div>
 
       <!-- Dynamic Charts Area -->
       <div id="detailChartsContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
-    </section>
 
-    <!-- ==================== VIEW 2B: ADVANCED ANALYTICS ==================== -->
-    <section id="view-analytics" class="hidden space-y-6">
+      <div id="analyticsBlock" class="pt-2 scroll-mt-32">
+        <div class="flex items-center gap-3 mb-1"><h2 class="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wide whitespace-nowrap">Công cụ phân tích</h2><div class="flex-1 border-t border-slate-200"></div></div>
+        <p class="text-xs text-slate-500 mb-4">Biểu đồ đối chiếu 2 trục, bảng nhiệt CPI và so sánh hai kỳ.</p>
+        <div class="space-y-6">
       <!-- Dual-Axis Overlay Chart + Benchmark Target Line -->
       <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
@@ -496,6 +431,8 @@
           <div id="compResultBox" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs"></div>
         </div>
       </div>
+</div>
+      </div>
     </section>
 
     <!-- ==================== VIEW 3: DATA TABLE & CSV ==================== -->
@@ -569,10 +506,11 @@
           </table>
         </div>
       </div>
-    </section>
 
-    <!-- ==================== VIEW: SOURCES & METHODOLOGY ==================== -->
-    <section id="view-methodology" class="hidden space-y-6">
+      <div id="methodologyBlock" class="pt-2 scroll-mt-32">
+        <div class="flex items-center gap-3 mb-1"><h2 class="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wide whitespace-nowrap">Nguồn &amp; phương pháp</h2><div class="flex-1 border-t border-slate-200"></div></div>
+        <p class="text-xs text-slate-500 mb-4">Danh mục nguồn, nguyên tắc ghi nguồn, lịch sử điều chỉnh và định nghĩa chỉ tiêu.</p>
+        <div class="space-y-6">
       <!-- Source Status Table -->
       <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
         <div class="mb-3">
@@ -617,6 +555,27 @@
         </div>
       </div>
 
+      <!-- Citation principles -->
+      <div id="citationPrinciples" class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+        <h2 class="text-sm sm:text-base font-bold text-slate-900 mb-3">Nguyên tắc ghi nguồn</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+          <div class="space-y-2">
+            <div class="flex gap-2"><span class="shrink-0 h-fit px-1.5 py-0.5 rounded border text-[10px] bg-emerald-50 text-emerald-800 border-emerald-200">Gốc</span><p class="text-slate-700">Văn bản do chính cơ quan công bố số liệu hoặc nhận định phát hành: Cục Thống kê, NHNN, thông cáo và báo cáo của IMF, WB, ADB, AMRO, văn bản quy phạm pháp luật. <strong>Luôn ưu tiên.</strong></p></div>
+            <div class="flex gap-2"><span class="shrink-0 h-fit px-1.5 py-0.5 rounded border text-[10px] bg-amber-50 text-amber-800 border-amber-200">Thứ cấp</span><p class="text-slate-700">Báo chí đưa lại số liệu của cơ quan chính thức. Chỉ dùng khi không truy cập được bản gốc (ví dụ sbv.gov.vn chặn truy cập tự động); nhãn ghi rõ “dẫn NHNN”, “dẫn WB”…</p></div>
+            <div class="flex gap-2"><span class="shrink-0 h-fit px-1.5 py-0.5 rounded border text-[10px] bg-indigo-50 text-indigo-800 border-indigo-200">Đánh giá</span><p class="text-slate-700">Nhận định, khuyến nghị của tổ chức quốc tế hoặc hãng xếp hạng. Chỉ gắn cho phần đánh giá, không dùng để chứng minh số liệu.</p></div>
+          </div>
+          <ul class="space-y-1.5 text-slate-700 list-decimal pl-4">
+            <li><strong>Một con số – một nguồn:</strong> dùng nguồn có thứ bậc cao nhất truy cập được; không thêm nguồn thứ cấp khi nguồn gốc đã có cùng số liệu.</li>
+            <li><strong>Diễn giải bám con số chính:</strong> phần diễn giải trên Bảng tín hiệu nói về chính chỉ tiêu được nêu (diễn biến qua các kỳ, so với ngưỡng); chỉ tiêu khác để ở tab chi tiết.</li>
+            <li><strong>Gắn nguồn ngay tại chỗ:</strong> nhãn nguồn đặt ngay sau con số hoặc nhận định mà nó chứng minh, không gom thành danh sách chung.</li>
+            <li><strong>Ghi ngày công bố</strong> của văn bản nguồn trên mỗi nhãn; di chuột vào nhãn để xem tên đầy đủ của văn bản.</li>
+            <li><strong>Ghi đúng như nguồn:</strong> giữ nguyên độ chính xác và cách diễn đạt của nguồn (ví dụ nguồn ghi 14,4% thì không ghi 14,40%).</li>
+            <li><strong>Chuỗi số liệu nhiều kỳ:</strong> mỗi kỳ có nguồn riêng, tra trong tab Dữ liệu &amp; Nguồn (nút “Nguồn từng kỳ” dưới mỗi biểu đồ).</li>
+            <li><strong>Đối chiếu trước khi đăng:</strong> mọi số liệu trên trang Tổng quan được đối chiếu với nội dung nguồn tại ngày cập nhật.</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- Site structure, signal method & update cadence -->
       <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
         <h2 class="text-sm sm:text-base font-bold text-slate-900 mb-3">Cấu trúc trang, cách xếp mức tín hiệu &amp; tần suất cập nhật</h2>
@@ -625,11 +584,11 @@
             <div class="font-bold text-slate-900 mb-1.5">Cấu trúc các tab</div>
             <ul class="space-y-1 text-slate-600 list-disc pl-4">
               <li><strong>Tổng quan:</strong> tổng hợp tín hiệu và nhận định từ ba mảng.</li>
-              <li><strong>Kinh tế vĩ mô:</strong> tăng trưởng &amp; cầu nội địa, lạm phát, đối ngoại &amp; tỷ giá (Cục Thống kê).</li>
-              <li><strong>Ngân hàng:</strong> tín dụng, huy động, nợ xấu, thanh khoản, lãi suất, văn bản (NHNN).</li>
-              <li><strong>Tổ chức quốc tế:</strong> dự báo, khuyến nghị, xếp hạng, thư viện ấn phẩm.</li>
-              <li><strong>Công cụ phân tích:</strong> đối chiếu hai chuỗi, bảng nhiệt CPI, so sánh hai kỳ.</li>
-              <li><strong>Bảng dữ liệu:</strong> toàn bộ bản ghi kèm nguồn, xuất CSV.</li>
+              <li><strong>Kinh tế vĩ mô:</strong> tăng trưởng &amp; cầu nội địa, lạm phát, đối ngoại &amp; tỷ giá (Cục Thống kê); kèm công cụ phân tích.</li>
+              <li><strong>Ngân hàng:</strong> tín dụng, huy động, nợ xấu, thanh khoản, lãi suất; văn bản điều hành 12 tháng gần nhất (NHNN).</li>
+              <li><strong>Tổ chức quốc tế:</strong> dự báo &amp; xếp hạng; khuyến nghị theo chủ đề; ấn phẩm mới nhất mỗi tổ chức.</li>
+              <li><strong>Dữ liệu &amp; Nguồn:</strong> toàn bộ bản ghi kèm nguồn, xuất CSV; nguồn &amp; phương pháp.</li>
+              <li><strong>Phạm vi thời gian:</strong> biểu đồ 24 tháng gần nhất; số liệu cũ hơn chỉ lưu trong bảng dữ liệu.</li>
             </ul>
           </div>
           <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
@@ -639,14 +598,14 @@
               <li><span class="inline-block w-2 h-2 rounded-full bg-amber-500 mr-1.5"></span><strong>Cần theo dõi:</strong> xu hướng xấu đi hoặc áp sát ngưỡng tham chiếu, chưa vượt.</li>
               <li><span class="inline-block w-2 h-2 rounded-full bg-emerald-600 mr-1.5"></span><strong>Thuận lợi:</strong> diễn biến cải thiện được xác nhận bởi nguồn bên ngoài.</li>
             </ul>
-            <p class="text-[11px] text-slate-500 mt-2">Mức tín hiệu do người biên soạn xếp, căn cứ ghi trong từng ô; chưa dùng bộ ngưỡng định lượng chính thức.</p>
+            <p class="text-[11px] text-slate-500 mt-2">Căn cứ xếp mức ghi trong từng ô; chưa dùng bộ ngưỡng định lượng chính thức.</p>
           </div>
           <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
             <div class="font-bold text-slate-900 mb-1.5">Tần suất cập nhật dự kiến</div>
             <ul class="space-y-1 text-slate-600 list-disc pl-4">
               <li><strong>Cục Thống kê:</strong> đầu mỗi tháng (CPI, IIP, XNK, bán lẻ); GDP theo quý.</li>
               <li><strong>NHNN:</strong> theo họp báo quý, báo cáo sơ kết và lịch phổ biến thông tin thống kê ngành Ngân hàng.</li>
-              <li><strong>Tổ chức quốc tế:</strong> khi có ấn phẩm mới (WEO, ADO, Taking Stock, Article IV, AMRO).</li>
+              <li><strong>Tổ chức quốc tế:</strong> khi có ấn phẩm mới (Article IV, Taking Stock, ADO, báo cáo tham vấn AMRO).</li>
               <li><strong>Xếp hạng tín nhiệm:</strong> khi có quyết định của hãng xếp hạng.</li>
             </ul>
           </div>
@@ -667,11 +626,13 @@
           <span><strong>WB</strong>: Ngân hàng Thế giới</span>
           <span><strong>ADB</strong>: Ngân hàng Phát triển Châu Á</span>
           <span><strong>AMRO</strong>: Văn phòng Nghiên cứu Kinh tế vĩ mô ASEAN+3</span>
-          <span><strong>WEO</strong>: Triển vọng Kinh tế Thế giới (IMF)</span>
           <span><strong>ADO</strong>: Triển vọng Phát triển Châu Á (ADB)</span>
         </div>
       </div>
+</div>
+      </div>
     </section>
+
   </main>
 
   <footer class="bg-white border-t border-slate-200 py-5 mt-8">
@@ -680,7 +641,7 @@
         <span class="font-semibold text-slate-700">© 2026 Nguyễn Công Hùng. Bảo lưu mọi quyền đối với phần biên soạn, tổng hợp, nhận định và thiết kế trang.</span>
         <span class="tabular-nums">Cập nhật: 04/12/2026</span>
       </div>
-      <p class="text-[11px] leading-relaxed">Số liệu, báo cáo và ấn phẩm được dẫn thuộc quyền của các cơ quan, tổ chức công bố (Cục Thống kê, NHNN, IMF, World Bank, ADB, AMRO, OECD và các hãng xếp hạng); trang chỉ tóm lược, ghi nguồn và liên kết tới bản gốc. Đây là trang thông tin cá nhân, không phản ánh quan điểm chính thức của bất kỳ cơ quan, tổ chức nào và không phải khuyến nghị đầu tư. Thư viện mã nguồn mở sử dụng: Tailwind CSS, Chart.js (giấy phép MIT).</p>
+      <p class="text-[11px] leading-relaxed">Số liệu, báo cáo và ấn phẩm được dẫn thuộc quyền của các cơ quan, tổ chức công bố (Cục Thống kê, NHNN, IMF, World Bank, ADB, AMRO và các hãng xếp hạng); trang chỉ tóm lược, ghi nguồn và liên kết tới bản gốc. Đây là trang thông tin cá nhân, không phản ánh quan điểm chính thức của bất kỳ cơ quan, tổ chức nào và không phải khuyến nghị đầu tư. Thư viện mã nguồn mở sử dụng: Tailwind CSS, Chart.js (giấy phép MIT).</p>
     </div>
   </footer>
 
@@ -691,10 +652,8 @@
     const COLLECTION_TIME = "04/12/2026 09:10 ICT";
 
     const URLS = {
-      NSO_Q1_2024: "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2024/03/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-i-nam-2024/",
       NSO_Q4_2024_REP: "https://www.nso.gov.vn/bai-top/2025/01/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2024/",
       NSO_Q4_2024_PR: "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2025/01/thong-cao-bao-chi-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2024/",
-      NSO_TRADE_2024: "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2025/01/buc-tranh-xuat-nhap-khau-hang-hoa-cua-viet-nam-nam-2024-phuc-hoi-phat-trien-va-nhung-ky-luc-moi/",
       NSO_Q2_2025: "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2025/07/thong-cao-bao-chi-ve-tinh-hinh-kinh-te-xa-hoi-quy-ii-va-sau-thang-dau-nam-2025/",
       NSO_T10_2025: "https://www.nso.gov.vn/wp-content/uploads/2025/11/01-Loi-van-T10.2025-final-3.docx",
       NSO_Q4_2025_PR: "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/01/thong-cao-bao-chi-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2025/",
@@ -739,39 +698,38 @@
       SBV_NPL_5_2026: "https://vcci.com.vn/news/ngoi-no-no-xau-co-nguy-co-bi-kich-hoat",
       SBV_RE_CREDIT: "https://vneconomy.vn/tin-dung-bat-dong-san-chiem-2573-du-no-nen-kinh-te.htm",
       INTERBANK_27_11: "https://nguoiquansat.vn/ngan-hang-nha-nuoc-bom-rong-muc-cao-nhat-ke-tu-nam-2017-330853.html",
-      DEPOSIT_RATE_1_12: "https://bbw.vn/tran-ldr-95-va-bai-toan-giam-lai-suat-cua-ngan-hang-viet-nam-61910.html",
       QD1123_NEWS: "https://thoibaotaichinhvietnam.vn/lai-suat-qua-dem-lien-ngan-hang-lai-quay-dau-giam-xuong-duoi-1-138651.html",
       SBV_H1_2026_RATES: "https://sbv.gov.vn/en/w/t%C3%ADn-d%E1%BB%A5ng-ng%C3%A2n-h%C3%A0ng-ti%E1%BA%BFp-t%E1%BB%A5c-h%E1%BB%97-tr%E1%BB%A3-t%C4%83ng-tr%C6%B0%E1%BB%9Fng-kinh-t%E1%BA%BF",
       OMO_DEC_2025: "https://diendandoanhnghiep.vn/nhnn-se-giu-nguyen-lai-suat-dieu-hanh-neu-lam-phat-trong-muc-tieu-10167285.html",
-      TT50_2026: "https://theleader.vn/ngan-hang-nha-nuoc-mo-lo-trinh-noi-tran-ldr-len-95-d47888.html",
-      TT50_2026_B: "https://thitruongtaichinhtiente.vn/print/85975.html",
-      TT25_2026: "https://thoibaotaichinhvietnam.vn/chinh-thuc-nang-ty-le-von-ngan-han-cho-vay-trung-dai-han-len-40-sau-nhieu-nam-siet-chat-199482.html",
-      TT40_2026: "https://thitruongtaichinhtiente.vn/No-xau-ptag.html",
-      ND359_2026: "https://vnbusiness.vn/no-xau-gia-tang-nhnn-yeu-cau-khong-ha-chuan-tin-dung.html",
-      QD1890_2026: "https://tapchicongthuong.vn/ngan-hang-nha-nuoc-viet-nam--tin-dung-tang-toc--lai-suat-cham-lai-giu-the-can-bang-cho-tang-truong-556187.htm",
-      FX_SWAP_6M: "https://24hmoney.vn/posts/-c55a2854475.html",
-      ND05_2026: "https://vbpl.vn/nganhangnhanuoc/Pages/home.aspx",
+      // Văn bản quy phạm: bản gốc trên Hệ thống văn bản Chính phủ / Công báo
+      TT50_2026: "https://vanban.chinhphu.vn/?pageid=27160&docid=219710",
+      TT50_2026_CB: "https://congbao.chinhphu.vn/van-ban/thong-tu-so-50-2026-tt-nhnn-470632.htm",
+      TT25_2026: "https://vanban.chinhphu.vn/?pageid=27160&docid=218533",
+      TT25_2026_CB: "https://congbao.chinhphu.vn/van-ban/thong-tu-so-25-2026-tt-nhnn-469825.htm",
+      TT40_2026: "https://vanban.chinhphu.vn/?docid=219165&pageid=27160",
+      TT40_2026_CB: "https://congbao.chinhphu.vn/van-ban/thong-tu-so-40-2026-tt-nhnn-470265.htm",
+      ND359_2026: "https://vanban.chinhphu.vn/?docid=219532&pageid=27160",
+      ND359_2026_CB: "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-359-2026-nd-cp-470495.htm",
+      ND05_2026: "https://vanban.chinhphu.vn/?docid=216608&pageid=27160",
+      QD1809_2026_CB: "https://congbao.chinhphu.vn/cong-bao/cong-bao-so-527-ngay-29-09-2026-47490.htm",
+      // Văn bản điều hành / biện pháp không công bố toàn văn: tin chính thức NHNN hoặc báo chí dẫn NHNN
       CV2342_2026: "https://sbv.gov.vn/en/w/c%C3%A1c-t%E1%BB%95-ch%E1%BB%A9c-t%C3%ADn-d%E1%BB%A5ng-c%E1%BA%A7n-th%E1%BB%B1c-hi%E1%BB%87n-nghi%C3%AAm-c%C3%A1c-bi%E1%BB%87n-ph%C3%A1p-nh%E1%BA%B1m-%E1%BB%95n-%C4%91%E1%BB%8Bnh-m%E1%BA%B7t-b%E1%BA%B1ng-l%C3%A3i-su%E1%BA%A5t-1",
+      VB9608_2026: "https://thitruongtaichinhtiente.vn/print/86370.html",
+      VB9608_VNBUSINESS: "https://vnbusiness.vn/no-xau-gia-tang-nhnn-yeu-cau-khong-ha-chuan-tin-dung.html",
+      FX_SWAP_6M: "https://thitruongtaichinhtiente.vn/print/86833.html",
       // International organisations
       IMF_COUNTRY: "https://www.imf.org/en/countries/VNM",
       IMF_PR_26_361: "https://www.imf.org/en/news/articles/2026/11/13/pr26361-vietnam-imf-staff-completes-2026-article-iv-mission",
-      IMF_CR_2025: "https://www.imf.org/en/publications/cr/issues/2025/10/03/vietnam-2025-article-iv-consultation-press-release-staff-report-and-statement-by-the-570895",
       IMF_DATAMAPPER: "https://www.imf.org/external/datamapper/profile/VNM",
-      IMF_WEO_OCT26_NEWS: "https://technode.global/2026/10/13/global-economy-can-grow-3-1-in-2026-vietnam-malaysia-can-lead-southeast-asia/",
       WB_COUNTRY: "https://www.worldbank.org/en/country/vietnam",
-      WB_VEU_MAY26_PR: "https://www.worldbank.org/en/news/press-release/2026/05/15/viet-nam-s-economy-remains-resilient-but-sustained-reforms-are-key-to-navigating-heightened-uncertainty-wb",
       WB_VEU_MAY26_PDF: "https://documents1.worldbank.org/curated/en/099740005122628080/pdf/IDU-2ee874ce-e0c0-462b-9571-99e553ef83c9.pdf",
-      WB_VEU_MAY26_NEWS: "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/05/16/world-bank-forecasts-vietnam-2026-economic-growth-to-slow-to-68",
       WB_EAP_OCT26_NEWS: "https://vietnamnews.vn/economy/1801368/wb-raises-viet-nam-s-2026-growth-forecast-to-7-4-per-cent-on-strong-ai-related-exports.html",
       WB_DATA: "https://data.worldbank.org/country/VN",
       ADB_COUNTRY: "https://www.adb.org/where-we-work/viet-nam/economy",
       ADB_ADO_SEP26_NEWS: "https://vietnamnet.vn/en/adb-raises-vietnam-s-2026-growth-forecast-to-7-8-2558665.html",
       ADB_ADO_SEP26_SEA_PDF: "https://www.adb.org/sites/default/files/publication/1174871/developing-southeast-asia-ado-september-2026.pdf",
       AMRO_ACR_2026: "https://www.amro-asia.org/amros-2026-annual-consultation-report-on-vietnam",
-      AMRO_ACR_2026_PDF: "https://www.amro-asia.org/wp-content/uploads/2026/09/AMRO-ACR-on-Vietnam-2026_final_for-publication.pdf",
-      AMRO_ACR_2026_SUM: "https://www.amro-asia.org/wp-content/uploads/2026/09/AMRO-ACR-on-Vietnam-2026_Executive-Summary.pdf",
       AMRO_BLOG_2026: "https://www.amro-asia.org/?p=49058",
-      OECD_SNAPSHOT: "https://www.oecd.org/economy/viet-nam-economic-snapshot/",
       MOODYS_NOV26: "https://theedgemalaysia.com/node/827690",
       SP_NEWS: "https://www.hl.co.uk/news/vietnams-infrastructure-push-to-boost-growth-and-deficit-sp-ratings-says",
       FITCH_JAN26: "https://en.baochinhphu.vn/fitch-ratings-lifts-viet-nams-credit-rating-to-bbb-111260123092954463.htm"
@@ -876,7 +834,7 @@
       rec("CPI_YTD_AVG", "7T/2026", 2026, 4.39, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/08/2026", URLS.NSO_CPI_TAG),
       rec("CPI_YTD_AVG", "8T/2026", 2026, 4.45, "Ước tính", "v1", "Cục Thống kê (NSO)", "28/08/2026", URLS.NSO_CPI_T8_2026),
       rec("CPI_YTD_AVG", "9T/2026", 2026, 4.52, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/10/2026", URLS.NSO_CPI_T9_2026),
-      rec("CPI_YTD_AVG", "10T/2026", 2026, 4.57, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/11/2026", URLS.NSO_CPI_TAG),
+      rec("CPI_YTD_AVG", "10T/2026", 2026, 4.57, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/11/2026", URLS.NSO_T10_2026),
       rec("CPI_YTD_AVG", "11T/2026", 2026, 4.44, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/12/2026", URLS.NSO_T11_2026),
 
       // Core Inflation YTD & Monthly YoY
@@ -889,7 +847,7 @@
       rec("CORE_INF_YTD", "7T/2026", 2026, 4.19, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/08/2026", URLS.NSO_CPI_TAG),
       rec("CORE_INF_YTD", "8T/2026", 2026, 4.24, "Ước tính", "v1", "Cục Thống kê (NSO)", "28/08/2026", URLS.NSO_CPI_T8_2026),
       rec("CORE_INF_YTD", "9T/2026", 2026, 4.26, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/10/2026", URLS.NSO_CPI_T9_2026),
-      rec("CORE_INF_YTD", "10T/2026", 2026, 4.24, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/11/2026", URLS.NSO_CPI_TAG),
+      rec("CORE_INF_YTD", "10T/2026", 2026, 4.24, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/11/2026", URLS.NSO_T10_2026),
       rec("CORE_INF_YTD", "11T/2026", 2026, 4.19, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/12/2026", URLS.NSO_T11_2026),
       rec("CORE_INF_YOY_M", "12/2024", 2024, 2.85, "Ước tính", "v1", "Cục Thống kê (NSO)", "06/01/2025", URLS.NSO_Q4_2024_PR),
       rec("CORE_INF_YOY_M", "11/2026", 2026, 3.68, "Nguồn thứ cấp đối chiếu", "v1", "Báo Nhân Dân (dẫn NSO)", "03/12/2026", URLS.NHANDAN_CPI_T11_2026, "MoM giảm 0,11%"),
@@ -950,7 +908,7 @@
       rec("SMLR_SYS", "30/09/2026", 2026, 28.25, "Nguồn thứ cấp đối chiếu", "v1", "Thị trường Tài chính Tiền tệ (dẫn NHNN)", "11/2026", URLS.SBV_TA_30_9_2026),
       rec("TA_SYS", "30/09/2026", 2026, 30892.302, "Nguồn thứ cấp đối chiếu", "v1", "Thị trường Tài chính Tiền tệ (dẫn NHNN)", "11/2026", URLS.SBV_TA_30_9_2026, "+10,06% so với cuối 2025; vốn điều lệ 1.372.904 tỷ đồng (+7,47%)"),
       rec("CREDIT_YTD", "20/11/2026", 2026, 13.63, "Nguồn thứ cấp đối chiếu", "v1", "Báo Đấu thầu (dẫn NHNN)", "02/12/2026", URLS.BAODAUTHAU_CREDIT, "Dư nợ toàn nền kinh tế đạt 21,1 triệu tỷ đồng"),
-      rec("CREDIT_YTD", "30/11/2026", 2026, 14.40, "Nguồn thứ cấp đối chiếu", "v1", "VietnamBiz (dẫn NHNN)", "03/12/2026", URLS.VIETNAMBIZ_CREDIT, "Phát biểu Phó Vụ trưởng Vụ Tín dụng các ngành kinh tế NHNN"),
+      rec("CREDIT_YTD", "30/11/2026", 2026, 14.4, "Nguồn thứ cấp đối chiếu", "v1", "VietnamBiz (dẫn NHNN)", "03/12/2026", URLS.VIETNAMBIZ_CREDIT, "Nguồn ghi 14,4% (\"cuối tháng 11\"); phát biểu của Phó Vụ trưởng Vụ Tín dụng các ngành kinh tế NHNN ngày 02/12/2026"),
       rec("FX_CENTRAL", "03/12/2026", 2026, 25700, "Nguồn thứ cấp đối chiếu", "v1", "VietnamFinance (dẫn NHNN)", "04/12/2026", URLS.VNFINANCE_FX, "Giữ nguyên so với phiên liền trước; vùng cao nhất từ trước đến nay")
     ];
 
@@ -996,7 +954,7 @@
     const SOURCES = [
       { name: "Ngân hàng Nhà nước Việt Nam (sbv.gov.vn)", scope: "Tín dụng, huy động, nợ xấu, tỷ lệ an toàn hệ thống TCTD, lãi suất, văn bản", type: "Ngân hàng trung ương (chính thức; nhiều số liệu trích qua báo chí ngành)", lastChecked: COLLECTION_TIME, url: URLS.SBV_HOME },
       { name: "Cục Thống kê — Bộ Tài chính (nso.gov.vn)", scope: "GDP, CPI, lạm phát cơ bản, IIP, bán lẻ, XNK, FDI", type: "Cơ quan thống kê quốc gia (chính thức)", lastChecked: COLLECTION_TIME, url: URLS.NSO_T11_2026 },
-      { name: "Quỹ Tiền tệ Quốc tế (IMF)", scope: "Article IV 2026, WEO 10/2026, dữ liệu DataMapper", type: "Tổ chức quốc tế (chính thức)", lastChecked: COLLECTION_TIME, url: URLS.IMF_COUNTRY },
+      { name: "Quỹ Tiền tệ Quốc tế (IMF)", scope: "Article IV 2026, dữ liệu DataMapper", type: "Tổ chức quốc tế (chính thức)", lastChecked: COLLECTION_TIME, url: URLS.IMF_COUNTRY },
       { name: "Ngân hàng Thế giới (World Bank)", scope: "Taking Stock 05/2026, EAP Update 10/2026, WDI", type: "Tổ chức quốc tế (chính thức)", lastChecked: COLLECTION_TIME, url: URLS.WB_COUNTRY },
       { name: "Ngân hàng Phát triển Châu Á (ADB)", scope: "Asian Development Outlook 09/2026", type: "Tổ chức quốc tế (chính thức)", lastChecked: COLLECTION_TIME, url: URLS.ADB_COUNTRY },
       { name: "AMRO (ASEAN+3)", scope: "Báo cáo tham vấn thường niên Việt Nam 2026", type: "Tổ chức khu vực (chính thức)", lastChecked: COLLECTION_TIME, url: URLS.AMRO_ACR_2026 },
@@ -1010,7 +968,7 @@
     // 1C. BANKING SECTOR (SBV releases)
     // =========================================================================
     const BANK_KPIS = [
-      { title: "Tăng trưởng tín dụng", value: "+14,40%", period: "Đến 30/11/2026, so với cuối 2025", sub: "30/09: +11,59% (20,75 triệu tỷ) • 26/10: +11,94%", src: "VietnamBiz (dẫn NHNN)", url: URLS.VIETNAMBIZ_CREDIT, accent: "border-t-blue-900", status: "Nguồn thứ cấp đối chiếu" },
+      { title: "Tăng trưởng tín dụng", value: "+14,4%", period: "Đến cuối tháng 11/2026, so với cuối 2025", sub: "30/09: +11,59% (20,75 triệu tỷ) • 26/10: +11,94%", src: "VietnamBiz (dẫn NHNN)", url: URLS.VIETNAMBIZ_CREDIT, accent: "border-t-blue-900", status: "Nguồn thứ cấp đối chiếu" },
       { title: "Tăng trưởng huy động vốn", value: "+11,7%", period: "Đến 26/10/2026, so với cuối 2025", sub: "Gần 19,73 triệu tỷ đồng; tín dụng cùng kỳ +11,94%", src: "Vietbao (dẫn NHNN)", url: URLS.SBV_CREDIT_26_10, accent: "border-t-sky-700", status: "Nguồn thứ cấp đối chiếu" },
       { title: "Tổng tài sản hệ thống TCTD", value: "30,89 triệu tỷ", period: "Tại 30/09/2026", sub: "+10,06% so cuối 2025 • Vốn điều lệ 1,37 triệu tỷ (+7,47%)", src: "TTTCTT (dẫn NHNN)", url: URLS.SBV_TA_30_9_2026, accent: "border-t-indigo-800", status: "Nguồn thứ cấp đối chiếu" },
       { title: "Nợ xấu nội bảng", value: "1,66%", period: "31/08/2026, loại trừ 5 NH đặc biệt", sub: "Toàn hệ thống 3,31% (30/06) • Nợ xấu gộp 3,9% (08/2026)", src: "Báo Đấu thầu (dẫn NHNN)", url: URLS.SBV_NPL_8_2026, accent: "border-t-rose-700", status: "Nguồn thứ cấp đối chiếu" },
@@ -1035,16 +993,49 @@
       { name: "Nợ xấu nội bảng (loại trừ 5 NH đặc biệt)", value: 1.66, limit: 3, limitLabel: "Ngưỡng tham chiếu 3%", url: URLS.SBV_NPL_8_2026 }
     ];
 
+    // Nguyên tắc: (1) sắp theo NGÀY BAN HÀNH, mới nhất lên đầu; (2) ghi đủ ngày ban hành và ngày hiệu lực (nếu có);
+    // (3) văn bản quy phạm dẫn bản gốc (Hệ thống văn bản Chính phủ/Công báo) = "Gốc";
+    // (4) văn bản điều hành/biện pháp không công bố toàn văn dẫn tin NHNN = "Gốc", hoặc báo chí dẫn NHNN = "Thứ cấp".
     const BANK_REGS = [
-      { date: "06/11/2026", title: "Nghị định 359/2026/NĐ-CP có hiệu lực", body: "Hành lang pháp lý mới cho hoạt động của VAMC, phát triển thị trường mua bán nợ.", tag: "Nợ xấu", url: URLS.ND359_2026 },
-      { date: "03/11/2026", title: "Kích hoạt công cụ hoán đổi ngoại tệ sang VND kỳ hạn 6 tháng", body: "Bổ sung nguồn vốn kỳ hạn dài, bên cạnh OMO và tái cấp vốn.", tag: "Thanh khoản", url: URLS.FX_SWAP_6M },
-      { date: "01/11/2026", title: "Thông tư 40/2026/TT-NHNN có hiệu lực", body: "Khung an toàn mới cho hơn 1.100 quỹ tín dụng nhân dân, trong đó CAR tối thiểu 8%.", tag: "Tỷ lệ an toàn", url: URLS.TT40_2026 },
-      { date: "18/10/2026", title: "Văn bản 9608/NHNN-CSTT", body: "Yêu cầu TCTD giảm lãi suất nhưng không hạ chuẩn tín dụng, không đánh đổi an toàn lấy tăng trưởng quy mô.", tag: "Chất lượng tín dụng", url: URLS.ND359_2026 },
-      { date: "~30/09/2026", title: "Ban hành Thông tư 50/2026/TT-NHNN (hiệu lực 01/12/2026)", body: "Bổ sung tỷ lệ an toàn tiệm cận Basel III: trần LDR 95%, lộ trình LCR và NSFR từ 01/10/2028.", tag: "Basel III", url: URLS.TT50_2026 },
-      { date: "18/09/2026", title: "Quyết định 1890/QĐ-TTg", body: "Đề án tiếp tục hiện đại hóa hệ thống ngân hàng, xử lý TCTD yếu kém, tăng tiếp cận vốn của doanh nghiệp.", tag: "Tái cơ cấu", url: URLS.QD1890_2026 },
-      { date: "01/07/2026", title: "Thông tư 25/2026/TT-NHNN có hiệu lực", body: "Nâng trần vốn ngắn hạn cho vay trung, dài hạn từ 30% lên 40%; sửa cách tính tổng tiền gửi trong LDR.", tag: "Tỷ lệ an toàn", url: URLS.TT25_2026 },
-      { date: "30/03/2026", title: "Công văn 2342/NHNN-CSTT", body: "Yêu cầu TCTD ổn định mặt bằng lãi suất, cân đối nguồn vốn – sử dụng vốn bảo đảm thanh khoản.", tag: "Lãi suất", url: URLS.CV2342_2026 },
-      { date: "15/01/2026", title: "Nghị định 05/2026/NĐ-CP có hiệu lực", body: "Tổ chức và hoạt động của Thanh tra ngành Ngân hàng.", tag: "Thanh tra, giám sát", url: URLS.ND05_2026 }
+      { issued: "03/11/2026", effective: null, effNote: "Ngày giá trị 09/11/2026",
+        title: "NHNN chào hoán đổi ngoại tệ sang VND kỳ hạn 182 ngày",
+        body: "Quy mô tối đa 2 tỷ USD (khoảng 50.000 tỷ đồng); bổ sung nguồn vốn kỳ hạn dài, bên cạnh OMO và tái cấp vốn.",
+        tag: "Thanh khoản", src: { type: "thucap", name: "Thị trường Tài chính Tiền tệ, dẫn NHNN", url: URLS.FX_SWAP_6M },
+        note: "NHNN chưa đăng toàn văn thông báo; dẫn báo chí." },
+      { issued: "18/10/2026", effective: null,
+        title: "Văn bản 9608/NHNN-CSTT",
+        body: "Yêu cầu TCTD giảm lãi suất nhưng không hạ chuẩn tín dụng, không đánh đổi an toàn lấy tăng trưởng quy mô.",
+        tag: "Chất lượng tín dụng", src: { type: "thucap", name: "Thị trường Tài chính Tiền tệ, dẫn NHNN", url: URLS.VB9608_2026 },
+        note: "Văn bản chỉ đạo nội ngành, không công bố toàn văn." },
+      { issued: "30/09/2026", effective: "01/12/2026",
+        title: "Thông tư 50/2026/TT-NHNN",
+        body: "Bổ sung tỷ lệ an toàn tiệm cận Basel III: trần LDR 95%, lộ trình LCR và NSFR từ 01/10/2028.",
+        tag: "Basel III", src: { type: "goc", name: "Hệ thống văn bản Chính phủ", url: URLS.TT50_2026 }, alt: { name: "Công báo", url: URLS.TT50_2026_CB } },
+      { issued: "18/09/2026", effective: null,
+        title: "Quyết định 1809/QĐ-TTg",
+        body: "Đề án tiếp tục hiện đại hóa hệ thống ngân hàng, xử lý TCTD yếu kém, tăng tiếp cận vốn của doanh nghiệp. NHNN ban hành kế hoạch hành động tại Quyết định 2409/QĐ-NHNN ngày 01/11/2026.",
+        tag: "Tái cơ cấu", src: { type: "goc", name: "Công báo số 527 (29/09/2026)", url: URLS.QD1809_2026_CB } },
+      { issued: "17/09/2026", effective: "06/11/2026",
+        title: "Nghị định 359/2026/NĐ-CP",
+        body: "Hành lang pháp lý mới cho hoạt động của VAMC, phát triển thị trường mua bán nợ.",
+        tag: "Nợ xấu", src: { type: "goc", name: "Hệ thống văn bản Chính phủ", url: URLS.ND359_2026 }, alt: { name: "Công báo", url: URLS.ND359_2026_CB } },
+      { issued: "10/08/2026", effective: "01/11/2026",
+        title: "Thông tư 40/2026/TT-NHNN",
+        body: "Khung an toàn mới cho hơn 1.100 quỹ tín dụng nhân dân, trong đó CAR tối thiểu 8%.",
+        tag: "Tỷ lệ an toàn", src: { type: "goc", name: "Hệ thống văn bản Chính phủ", url: URLS.TT40_2026 }, alt: { name: "Công báo", url: URLS.TT40_2026_CB } },
+      { issued: "22/06/2026", effective: "01/07/2026",
+        title: "Thông tư 25/2026/TT-NHNN",
+        body: "Nâng trần vốn ngắn hạn cho vay trung, dài hạn từ 30% lên 40%; sửa cách tính tổng tiền gửi trong LDR.",
+        tag: "Tỷ lệ an toàn", src: { type: "goc", name: "Hệ thống văn bản Chính phủ", url: URLS.TT25_2026 }, alt: { name: "Công báo", url: URLS.TT25_2026_CB } },
+      { issued: "30/03/2026", effective: null,
+        title: "Công văn 2342/NHNN-CSTT",
+        body: "Yêu cầu TCTD ổn định mặt bằng lãi suất, cân đối nguồn vốn – sử dụng vốn bảo đảm thanh khoản.",
+        tag: "Lãi suất", src: { type: "goc", name: "Cổng thông tin NHNN (tin điều hành)", url: URLS.CV2342_2026 },
+        note: "Tin chính thức của NHNN; toàn văn công văn không công bố." },
+      { issued: "10/01/2026", effective: "15/01/2026",
+        title: "Nghị định 05/2026/NĐ-CP",
+        body: "Tổ chức và hoạt động của Thanh tra ngành Ngân hàng.",
+        tag: "Thanh tra, giám sát", src: { type: "goc", name: "Hệ thống văn bản Chính phủ", url: URLS.ND05_2026 } }
     ];
 
     const BASEL_ROADMAP = {
@@ -1070,11 +1061,9 @@
     // =========================================================================
     const INTL_FORECASTS = [
       { org: "IMF", short: "IMF Art.IV 11/26", pub: "Tuyên bố kết thúc đoàn tham vấn Article IV 2026", date: "13/11/2026", gdp26: 9.2, gdp27: 8.9, cpi26: "Trên mục tiêu", cpi27: "Trên mục tiêu", status: "Chính thức", url: URLS.IMF_PR_26_361, latest: true },
-      { org: "IMF", short: "IMF WEO 10/26", pub: "Triển vọng Kinh tế Thế giới (WEO) 10/2026", date: "14/10/2026", gdp26: 8.4, gdp27: 7.5, cpi26: null, cpi27: null, status: "Nguồn thứ cấp đối chiếu", url: URLS.IMF_WEO_OCT26_NEWS, latest: false },
       { org: "ADB", short: "ADB 09/26", pub: "Asian Development Outlook 09/2026", date: "23/09/2026", gdp26: 7.8, gdp27: 7.6, cpi26: 4.3, cpi27: 4.0, status: "Nguồn thứ cấp đối chiếu", url: URLS.ADB_ADO_SEP26_NEWS, latest: true },
       { org: "AMRO", short: "AMRO 09/26", pub: "Báo cáo tham vấn thường niên 2026 (khoảng 7,5%)", date: "23/09/2026", gdp26: 7.5, gdp27: null, cpi26: null, cpi27: null, status: "Chính thức", url: URLS.AMRO_BLOG_2026, latest: true },
-      { org: "World Bank", short: "WB 10/26", pub: "Cập nhật kinh tế Đông Á – Thái Bình Dương 10/2026", date: "06/10/2026", gdp26: 7.4, gdp27: 7.3, cpi26: 4.2, cpi27: null, status: "Nguồn thứ cấp đối chiếu", url: URLS.WB_EAP_OCT26_NEWS, latest: true },
-      { org: "World Bank", short: "WB 05/26", pub: "Taking Stock – Viet Nam Economic Update 05/2026", date: "15/05/2026", gdp26: 6.8, gdp27: null, cpi26: 4.2, cpi27: null, status: "Chính thức", url: URLS.WB_VEU_MAY26_PR, latest: false }
+      { org: "World Bank", short: "WB 10/26", pub: "Cập nhật kinh tế Đông Á – Thái Bình Dương 10/2026", date: "06/10/2026", gdp26: 7.4, gdp27: 7.3, cpi26: 4.2, cpi27: null, status: "Nguồn thứ cấp đối chiếu", url: URLS.WB_EAP_OCT26_NEWS, latest: true }
     ];
 
     const INTL_TOPICS = [
@@ -1093,7 +1082,7 @@
     const INTL_MATRIX = {
       monetary: {
         imf: "Ưu tiên ổn định giá; cần thắt chặt nếu lạm phát cơ bản gia tăng. Lạm phát dự báo vượt mục tiêu cả 2026 và 2027.",
-        amro: "Rút dần trạng thái nới lỏng, chuyển về chính sách trung tính để xử lý mất cân đối tài chính; theo dõi sát thanh khoản.",
+        amro: "Bình thường hóa chính sách tiền tệ, đồng thời duy trì thanh khoản phù hợp; tín dụng tăng kéo dài đã làm căng thanh khoản và đẩy chi phí vốn.",
         wb: "CPI 2026 dự báo 4,2%, với giả định hiệu ứng vòng hai được kiểm soát; tăng cường điều hành kinh tế vĩ mô.",
         adb: "Duy trì chính sách vĩ mô và tài chính thận trọng, kiềm chế áp lực lạm phát (CPI 2026: 4,3%)."
       },
@@ -1148,76 +1137,29 @@
     };
 
     const INTL_RATINGS = [
-      { agency: "Moody's", rating: "Ba1", outlook: "Ổn định", notches: 1, date: "27/11/2026", note: "Nâng từ Ba2 nhờ cải thiện thể chế và chuyển dịch sang ngành giá trị gia tăng cao; vẫn lưu ý tín dụng tăng nhanh, đòn bẩy cao và điểm yếu khu vực ngân hàng.", url: URLS.MOODYS_NOV26, change: "up" },
-      { agency: "S&P Global", rating: "BB+", outlook: "Ổn định", notches: 1, date: "Khẳng định 08/2025", note: "Có thể hạ nếu nợ ròng Chính phủ vượt 30% GDP kéo dài; chi đầu tư hạ tầng lớn có thể nới rộng thâm hụt.", url: URLS.SP_NEWS, change: "flat" },
+      { agency: "Moody's", rating: "Ba1", outlook: "Ổn định", notches: 1, date: "27/11/2026", note: "Nâng từ Ba2 nhờ cải thiện quản trị và chuyển dịch sang tăng trưởng giá trị cao hơn; hạng vẫn dưới mức đầu tư do điểm yếu khu vực ngân hàng.", url: URLS.MOODYS_NOV26, change: "up" },
+      { agency: "S&P Global", rating: "BB+", outlook: "Triển vọng: chưa xác minh", notches: 1, date: "Khẳng định 08/2025 (theo Reuters, 02/04/2026)", note: "Có thể hạ nếu nợ ròng Chính phủ vượt 30% GDP kéo dài; S&P cũng nêu căng thẳng khu vực ngân hàng là rủi ro giảm hạng.", url: URLS.SP_NEWS, change: "flat" },
       { agency: "Fitch", rating: "BB+", outlook: "Ổn định", notches: 1, date: "Nợ có bảo đảm: BBB- (23/01/2026)", note: "Hạng nợ có bảo đảm dài hạn được nâng lên BBB- theo tiêu chí xếp hạng quốc gia mới; hạng tổng thể không đổi.", url: URLS.FITCH_JAN26, change: "flat" }
     ];
 
-    const INTL_WATCHLIST = [
-      { org: "ADB", item: "Asian Development Outlook tháng 12/2026", when: "Giữa tháng 12/2026" },
-      { org: "IMF", item: "Báo cáo nhân viên Article IV 2026 (sau khi Ban Giám đốc điều hành thảo luận)", when: "Dự kiến đầu 2027" },
-      { org: "IMF", item: "Cập nhật Triển vọng Kinh tế Thế giới (WEO Update)", when: "Tháng 1/2027" },
-      { org: "World Bank", item: "Global Economic Prospects", when: "Tháng 1/2027" },
-      { org: "AMRO", item: "ASEAN+3 Regional Economic Outlook (AREO) 2027", when: "Khoảng tháng 4/2027" },
-      { org: "World Bank", item: "Taking Stock – Viet Nam Economic Update (2 kỳ/năm)", when: "Kỳ tiếp theo" }
-    ];
-
-    const INTL_LINKS = [
-      { org: "IMF", color: "border-t-blue-900", items: [
-        { label: "Trang Việt Nam & IMF", url: URLS.IMF_COUNTRY },
-        { label: "IMF DataMapper — Việt Nam", url: URLS.IMF_DATAMAPPER },
-        { label: "IMF CDOT — Hỗ trợ kỹ thuật cho Việt Nam 2026", url: "https://cdot.imf.org/content/CDOT/Home/Capacity-Development/Vietnam/2026.html" }
-      ]},
-      { org: "World Bank", color: "border-t-sky-700", items: [
-        { label: "Trang Việt Nam — World Bank", url: URLS.WB_COUNTRY },
-        { label: "Dữ liệu WB — Việt Nam", url: URLS.WB_DATA },
-        { label: "Finances One — Việt Nam", url: "https://financesone.worldbank.org/countries/vietnam" }
-      ]},
-      { org: "ADB", color: "border-t-teal-700", items: [
-        { label: "Việt Nam & ADB — dự báo kinh tế", url: URLS.ADB_COUNTRY }
-      ]},
-      { org: "AMRO & OECD", color: "border-t-amber-600", items: [
-        { label: "AMRO — Danh mục báo cáo tham vấn", url: "https://amro-asia.org/annual-consultation-reports/" },
-        { label: "AMRO — Chuỗi AREO", url: "https://www.amro-asia.org/category/publications/asean3-regional-economic-outlook/" },
-        { label: "OECD — Viet Nam Economic Snapshot", url: URLS.OECD_SNAPSHOT }
-      ]}
-    ];
-
-    // Publications library (date = ISO yyyy-mm or yyyy-mm-dd; summaries are paraphrased)
-    const PUB_TYPES = ["Tham vấn quốc gia", "Dự báo định kỳ", "Hỗ trợ kỹ thuật", "Nghiên cứu chuyên đề", "Báo cáo khu vực", "Bài viết / thông cáo"];
-    const PUB_TOPICS = ["Ngân hàng & tài chính", "Tiền tệ & tỷ giá", "Thị trường vốn", "Tài khóa", "Tăng trưởng & cơ cấu", "Thống kê", "Khí hậu"];
-    const INTL_PUBS = [
-      { date: "2026-11-13", org: "IMF", title: "Vietnam: Staff Completes 2026 Article IV Mission (PR 26/361)", desc: "Dự báo GDP 9,2% (2026), 8,9% (2027); tín dụng khoảng 15%, đẩy nhanh Basel III, hướng tới khung an toàn vĩ mô hiện đại.", type: "Tham vấn quốc gia", topics: ["Ngân hàng & tài chính", "Tiền tệ & tỷ giá", "Tài khóa"], core: true, url: URLS.IMF_PR_26_361 },
-      { date: "2026-10-09", org: "World Bank", title: "Viet Nam Equity Upgrade Takes Off", desc: "Nâng hạng thị trường chứng khoán và vai trò hỗ trợ của chương trình J-CAP với UBCKNN.", type: "Bài viết / thông cáo", topics: ["Thị trường vốn"], core: false, url: "https://www.worldbank.org/en/news/feature/2026/10/09/viet-nam-equity-upgrade-takes-off" },
-      { date: "2026-10-05", org: "AMRO", title: "ASEAN+3 Financial Stability Report 2026 & AREO October Update (slides)", desc: "Bản đồ rủi ro ổn định tài chính khu vực, kịch bản bất lợi cho tăng trưởng và lạm phát 2027.", type: "Báo cáo khu vực", topics: ["Ngân hàng & tài chính", "Tiền tệ & tỷ giá"], core: true, url: "https://www.amro-asia.org/wp-content/uploads/2026/10/AMRO-AREO_AFSR-05-Oct-2026_launch-slides.pdf" },
-      { date: "2026-10-05", org: "AMRO", title: "Quarterly Update of the AREO — October 2026", desc: "Dự báo tăng trưởng ASEAN+3 4,1% cho 2026–2027.", type: "Dự báo định kỳ", topics: ["Tăng trưởng & cơ cấu"], core: false, url: "https://www.amro-asia.org/quarterly-update-of-the-asean3-regional-economic-outlook-areo-october-2026" },
-      { date: "2026-09-23", org: "AMRO", title: "AMRO's 2026 Annual Consultation Report on Vietnam", desc: "Khuyến nghị chuyển dần về chính sách trung tính; tăng cường giám sát an toàn vĩ mô với BĐS và cho vay hộ gia đình. Có bản PDF đầy đủ và tóm tắt.", type: "Tham vấn quốc gia", topics: ["Ngân hàng & tài chính", "Tiền tệ & tỷ giá", "Tài khóa"], core: true, url: URLS.AMRO_ACR_2026 },
-      { date: "2026-09-23", org: "ADB", title: "Asian Development Outlook September 2026 — Developing Southeast Asia", desc: "Nâng dự báo GDP Việt Nam lên 7,8% (2026); cảnh báo rủi ro thanh khoản, kỳ hạn và tập trung khi dựa vào tín dụng cho dự án lớn.", type: "Dự báo định kỳ", topics: ["Tăng trưởng & cơ cấu", "Ngân hàng & tài chính"], core: false, url: URLS.ADB_ADO_SEP26_SEA_PDF },
-      { date: "2026-07-27", org: "AMRO", title: "Quarterly Update of the AREO — July 2026", desc: "Nhu cầu AI hỗ trợ triển vọng khu vực; bất định vẫn ở mức cao.", type: "Dự báo định kỳ", topics: ["Tăng trưởng & cơ cấu"], core: false, url: "https://amro-asia.org/wp-content/uploads/2026/07/AREO2026_July-Update_Clean.pdf" },
-      { date: "2026-06-02", org: "AMRO", title: "AREO Interim Update — June 2026", desc: "Kịch bản giá năng lượng cao kéo dài: tăng trưởng khu vực có thể còn 2,5%, lạm phát 3,5%.", type: "Dự báo định kỳ", topics: ["Tăng trưởng & cơ cấu", "Tiền tệ & tỷ giá"], core: false, url: "https://amro-asia.org/wp-content/uploads/2026/06/AREO2026_Interim-Update_Final_20260602.pdf" },
-      { date: "2026-05-15", org: "World Bank", title: "Viet Nam Economic Update, May 2026 — Sustaining Reforms, Navigating Uncertainty", desc: "Dự báo GDP 6,8%, CPI 4,2%; có chương chính sách tiền tệ & khu vực tài chính, nêu căng thẳng nguồn vốn do tín dụng tăng nhanh hơn huy động.", type: "Dự báo định kỳ", topics: ["Ngân hàng & tài chính", "Tiền tệ & tỷ giá", "Tài khóa"], core: true, url: URLS.WB_VEU_MAY26_PDF },
-      { date: "2026-05", org: "IMF", title: "Technical Assistance Report — Building Capacity in Macroeconomic Analysis and Forecasting", desc: "Hỗ trợ nhóm công tác liên ngành (có NHNN) vận hành công cụ khung vĩ mô và động thái nợ công.", type: "Hỗ trợ kỹ thuật", topics: ["Thống kê", "Tài khóa"], core: false, url: "https://www.imf.org/-/media/files/publications/tar/2026/english/tarea2026065.pdf" },
-      { date: "2026-04-24", org: "AMRO", title: "Vietnam's Economy Maintains Strong Momentum (đánh giá sơ bộ sau đoàn tham vấn)", desc: "Kết quả đoàn tham vấn 23/3–3/4/2026: chính sách cần thận trọng, giám sát chặt BĐS và cho vay hộ gia đình.", type: "Bài viết / thông cáo", topics: ["Ngân hàng & tài chính", "Tiền tệ & tỷ giá"], core: true, url: "https://amro-asia.org/vietnams-economy-maintains-strong-momentum-amid-global-uncertainties" },
-      { date: "2026-04-22", org: "World Bank", title: "A Turning Point for Viet Nam's Capital Markets", desc: "Tổng kết hơn một thập kỷ hỗ trợ phát triển thị trường trái phiếu, cổ phiếu và hạ tầng thị trường.", type: "Bài viết / thông cáo", topics: ["Thị trường vốn"], core: false, url: "https://www.worldbank.org/en/news/feature/2026/04/22/a-turning-point-for-viet-nam-s-capital-markets" },
-      { date: "2026-04-10", org: "ADB", title: "Asian Development Outlook April 2026 — Viet Nam", desc: "Dự báo GDP 7,2% (2026), 7,0% (2027).", type: "Dự báo định kỳ", topics: ["Tăng trưởng & cơ cấu"], core: false, url: "https://www.adb.org/news/viet-nam-economic-growth-remains-resilient-amid-global-challenges" },
-      { date: "2026-04-06", org: "AMRO", title: "ASEAN+3 Regional Economic Outlook (AREO) 2026 — Full Report", desc: "Báo cáo thường niên khu vực; chuyên đề thời điểm hành động của chính sách tiền tệ.", type: "Báo cáo khu vực", topics: ["Tăng trưởng & cơ cấu", "Tiền tệ & tỷ giá"], core: false, url: "https://amro-asia.org/wp-content/uploads/2026/04/AMRO-AREO-2026-Full-Report-.pdf" },
-      { date: "2026", org: "OECD", title: "OECD Capital Market Review of Viet Nam 2026", desc: "Đánh giá cấu trúc tài chính dựa vào ngân hàng và khuyến nghị phát triển thị trường vốn, xây dựng niềm tin nhà đầu tư.", type: "Nghiên cứu chuyên đề", topics: ["Thị trường vốn", "Ngân hàng & tài chính"], core: false, url: "https://www.oecd.org/en/publications/oecd-capital-market-review-of-viet-nam-2026_7a3aeb01-en.html" },
-      { date: "2025-12-17", org: "World Bank", title: "Mekong Delta report (thông cáo)", desc: "Áp lực môi trường – kinh tế ở Đồng bằng sông Cửu Long và chiến lược lấy con người làm trung tâm.", type: "Nghiên cứu chuyên đề", topics: ["Khí hậu"], core: false, url: "https://www.worldbank.org/en/news/press-release/2025/12/17/world-bank-report-charts-a-sustainable-pathway-for-viet-nam-s-mekong-delta" },
-      { date: "2025-10-09", org: "IMF", title: "High-Level Summary TA Report — Forecasting and Policy Analysis System (FPAS) at the SBV", desc: "Hỗ trợ NHNN xây dựng hệ thống dự báo và phân tích chính sách, mô hình dự báo theo quý và cơ chế truyền dẫn.", type: "Hỗ trợ kỹ thuật", topics: ["Tiền tệ & tỷ giá"], core: true, url: "https://www.imf.org/en/publications/high-level-summary-technical-assistance-reports/issues/2025/10/09/vietnam-technical-assistance-ta-on-developing-the-forecasting-and-policy-analysis-system-571110" },
-      { date: "2025-10-03", org: "IMF", title: "Vietnam: 2025 Article IV Consultation — Staff Report (CR 25/283)", desc: "Báo cáo đầy đủ: ưu tiên bộ đệm vốn, thanh khoản và cải thiện khung an toàn vĩ mô; tỷ giá linh hoạt hơn.", type: "Tham vấn quốc gia", topics: ["Ngân hàng & tài chính", "Tiền tệ & tỷ giá", "Tài khóa"], core: true, url: URLS.IMF_CR_2025 },
-      { date: "2025-10-03", org: "IMF", title: "Vietnam: Selected Issues (CR 25/284)", desc: "Năng suất, phân bổ nguồn lực kém hiệu quả, hiệu chỉnh trần nợ và thị trường trái phiếu Chính phủ.", type: "Nghiên cứu chuyên đề", topics: ["Tăng trưởng & cơ cấu", "Tài khóa", "Thị trường vốn"], core: false, url: "https://www.imf.org/en/publications/cr/issues/2025/10/03/vietnam-selected-issues-570900" },
-      { date: "2025-09-30", org: "ADB", title: "Asian Development Outlook September 2025 — Viet Nam", desc: "Dự báo GDP 6,7% (2025), 6,0% (2026).", type: "Dự báo định kỳ", topics: ["Tăng trưởng & cơ cấu"], core: false, url: "https://www.adb.org/news/viet-nam-economy-gathers-momentum-despite-global-challenges" },
-      { date: "2025-09-15", org: "IMF", title: "Executive Board Concludes 2025 Article IV Consultation (PR 25/296)", desc: "Kết luận của Ban Giám đốc điều hành và bảng chỉ tiêu kinh tế chọn lọc 2021–2026.", type: "Tham vấn quốc gia", topics: ["Ngân hàng & tài chính", "Tiền tệ & tỷ giá"], core: true, url: "https://www.imf.org/en/news/articles/2025/09/15/pr-25296-vietnam-imf-executive-board-concludes-2025-article-iv-consultation" },
-      { date: "2025-09-08", org: "World Bank", title: "Taking Stock — Viet Nam Economic Update, September 2025", desc: "Dự báo GDP 6,6% (2025); chuyên đề nhân lực công nghệ cao.", type: "Dự báo định kỳ", topics: ["Tăng trưởng & cơ cấu", "Tài khóa"], core: false, url: "https://www.worldbank.org/en/news/press-release/2025/09/08/growth-to-remain-resilient-in-2025-world-bank-says-investing-in-high-tech-talent-is-viet-nam-s-next-step-to-high-income-" },
-      { date: "2025-07-22", org: "World Bank", title: "Viet Nam 2045 — Growing Greener: Pathways to a Resilient and Sustainable Future", desc: "Tác động khí hậu tới tăng trưởng và các khuyến nghị thích ứng giai đoạn 2026–2030.", type: "Nghiên cứu chuyên đề", topics: ["Khí hậu"], core: false, url: "https://www.worldbank.org/en/country/vietnam/publication/viet-nam-2045-growing-greener-pathways-to-a-resilient-and-sustainable-future" },
-      { date: "2025-07-17", org: "World Bank", title: "Viet Nam 2045 — Breaking Through: Institutions for a High-Income Future", desc: "Vai trò thể chế, khung pháp lý và hiệu quả đầu tư công.", type: "Nghiên cứu chuyên đề", topics: ["Tăng trưởng & cơ cấu", "Tài khóa"], core: false, url: "https://www.worldbank.org/en/country/vietnam/publication/viet-nam-2045-breaking-through-institutions-for-a-high-income-future" },
-      { date: "2025", org: "AMRO", title: "AMRO Country Fiscal Review on Vietnam", desc: "Đánh giá tài khóa chuyên sâu đầu tiên của AMRO cho Việt Nam.", type: "Nghiên cứu chuyên đề", topics: ["Tài khóa"], core: false, url: "https://amro-asia.org/amro-country-fiscal-review-on-vietnam" },
-      { date: "2025-03-27", org: "World Bank", title: "Taking Stock — Viet Nam Economic Update, March 2025", desc: "Dự báo GDP 6,8% (2025), 6,5% (2026).", type: "Dự báo định kỳ", topics: ["Tăng trưởng & cơ cấu"], core: false, url: "https://www.worldbank.org/en/country/vietnam/publication/taking-stock-viet-nam-economic-update-march-2025" },
-      { date: "2024-12", org: "AMRO", title: "AMRO's 2024 Annual Consultation Report on Vietnam", desc: "Dựa trên đoàn tham vấn tháng 9/2024; khuyến nghị chính sách có mục tiêu để vừa hỗ trợ tăng trưởng vừa giữ ổn định tài chính.", type: "Tham vấn quốc gia", topics: ["Ngân hàng & tài chính", "Tiền tệ & tỷ giá"], core: true, url: "https://amro-asia.org/amros-2024-annual-consultation-report-on-vietnam" },
-      { date: "2024-11-17", org: "World Bank", title: "Viet Nam 2045 — Trading Up in a Changing World", desc: "Nâng cấp vị trí trong chuỗi giá trị toàn cầu để đạt thu nhập cao.", type: "Nghiên cứu chuyên đề", topics: ["Tăng trưởng & cơ cấu"], core: false, url: "https://www.worldbank.org/en/country/vietnam/publication/viet-nam-2045-trading-up-in-a-changing-world" },
-      { date: "2024-09", org: "IMF", title: "Vietnam: 2024 Article IV Consultation — Staff Report", desc: "Đánh giá nợ doanh nghiệp, phục hồi thị trường BĐS và sức chống chịu khu vực ngân hàng.", type: "Tham vấn quốc gia", topics: ["Ngân hàng & tài chính", "Tiền tệ & tỷ giá"], core: true, url: "https://imf.org/-/media/Files/Publications/CR/2024/English/1vnmea2024001-print-pdf.ashx" },
-      { date: "2024-08", org: "IMF", title: "Technical Assistance Report — Financial Soundness Indicators Mission", desc: "Đánh giá và khuyến nghị biên soạn bộ chỉ tiêu lành mạnh tài chính (FSI) kèm bảng siêu dữ liệu.", type: "Hỗ trợ kỹ thuật", topics: ["Ngân hàng & tài chính", "Thống kê"], core: true, url: "https://imf.org/-/media/Files/Publications/TAR/2024/English/tarea2024092-print-pdf.ashx" },
-      { date: "2024-04", org: "AMRO", title: "AMRO Annual Consultation Report — Vietnam 2023 (PDF)", desc: "Báo cáo tham vấn thường niên kỳ 2023.", type: "Tham vấn quốc gia", topics: ["Ngân hàng & tài chính", "Tiền tệ & tỷ giá"], core: true, url: "https://amro-asia.org/wp-content/uploads/2024/04/Vietnam_2023-Annual-Consultation-Report_Publication.pdf" }
+    // Khối 3 tab quốc tế: mỗi tổ chức MỘT ấn phẩm đánh giá Việt Nam mới nhất + trang Việt Nam + nguồn dữ liệu
+    const INTL_ORGS = [
+      { org: "IMF", color: "border-t-blue-900",
+        latest: { date: "13/11/2026", title: "Tuyên bố kết thúc đoàn tham vấn Article IV 2026 (PR 26/361)", desc: "Dự báo GDP 9,2% (2026), 8,9% (2027); tín dụng khoảng 15%, đẩy nhanh Basel III, hướng tới khung an toàn vĩ mô hiện đại.", url: URLS.IMF_PR_26_361 },
+        next: "Báo cáo nhân viên Article IV 2026: dự kiến đầu 2027",
+        links: [{ label: "Trang Việt Nam & IMF", url: URLS.IMF_COUNTRY }, { label: "IMF DataMapper — Việt Nam", url: URLS.IMF_DATAMAPPER }] },
+      { org: "World Bank", color: "border-t-sky-700",
+        latest: { date: "15/05/2026", title: "Taking Stock — Viet Nam Economic Update, 05/2026", desc: "Dự báo GDP 6,8%, CPI 4,2%; có chương chính sách tiền tệ & khu vực tài chính, nêu căng thẳng nguồn vốn do tín dụng tăng nhanh hơn huy động.", url: URLS.WB_VEU_MAY26_PDF },
+        next: "Taking Stock: kỳ tiếp theo (2 kỳ/năm)",
+        links: [{ label: "Trang Việt Nam — World Bank", url: URLS.WB_COUNTRY }, { label: "Dữ liệu WB — Việt Nam", url: URLS.WB_DATA }] },
+      { org: "ADB", color: "border-t-teal-700",
+        latest: { date: "23/09/2026", title: "Asian Development Outlook 09/2026 — Developing Southeast Asia", desc: "Nâng dự báo GDP Việt Nam lên 7,8% (2026); cảnh báo rủi ro thanh khoản, kỳ hạn và tập trung khi dựa vào tín dụng cho dự án lớn.", url: URLS.ADB_ADO_SEP26_SEA_PDF },
+        next: "ADO tháng 12/2026: dự kiến giữa tháng 12",
+        links: [{ label: "Việt Nam & ADB — dự báo kinh tế", url: URLS.ADB_COUNTRY }] },
+      { org: "AMRO", color: "border-t-amber-600",
+        latest: { date: "23/09/2026", title: "Báo cáo tham vấn thường niên 2026 về Việt Nam", desc: "Khuyến nghị bình thường hóa chính sách tiền tệ, duy trì thanh khoản phù hợp; tăng cường giám sát an toàn vĩ mô với BĐS và cho vay hộ gia đình.", url: URLS.AMRO_ACR_2026 },
+        next: "Báo cáo tham vấn 2027: theo chu kỳ năm",
+        links: [{ label: "AMRO — Danh mục báo cáo tham vấn", url: "https://amro-asia.org/annual-consultation-reports/" }] }
     ];
 
     // =========================================================================
@@ -1226,7 +1168,7 @@
     const state = {
       activeTab: "overview",
       activeGroup: "growth",
-      timeRange: "3y",
+      timeRange: "24m",
       intlTopic: "all",
       charts: {}
     };
@@ -1255,12 +1197,28 @@
       return "bg-rose-50 text-rose-800 border-rose-200";
     }
 
+    // Ngày kết thúc kỳ báo cáo: "Q3/2026", "11/2026", "9T/2026", "30/09/2026", "Năm 2025"
+    function periodEnd(p) {
+      let m;
+      if ((m = p.match(/^Q([1-4])\/(\d{4})$/))) return new Date(+m[2], +m[1] * 3 - 1, 1);
+      if ((m = p.match(/^(\d{1,2})T\/(\d{4})$/))) return new Date(+m[2], +m[1] - 1, 1);
+      if ((m = p.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))) return new Date(+m[3], +m[2] - 1, +m[1]);
+      if ((m = p.match(/^(\d{1,2})\/(\d{4})$/))) return new Date(+m[2], +m[1] - 1, 1);
+      if ((m = p.match(/(\d{4})$/))) return new Date(+m[1], 11, 1);
+      return null;
+    }
+    // Phạm vi hiển thị trên biểu đồ: "24m" = 24 tháng gần nhất (cuốn chiếu theo ngày xem), "ytd" = từ đầu năm hiện tại.
+    // Bảng dữ liệu luôn giữ toàn bộ bản ghi.
+    const CHART_WINDOW_MONTHS = 24;
     function getSeries(code, range = "all") {
+      const now = new Date();
+      const from = range === "24m" ? new Date(now.getFullYear(), now.getMonth() - (CHART_WINDOW_MONTHS - 1), 1)
+                 : range === "ytd" ? new Date(now.getFullYear(), 0, 1) : null;
       return RECORDS.filter(r => {
         if (r.code !== code) return false;
-        if (range === "1y") return r.year >= 2026;
-        if (range === "3y") return r.year >= 2024;
-        return true;
+        if (!from) return true;
+        const d = periodEnd(r.period);
+        return d ? d >= from : r.year >= from.getFullYear();
       });
     }
 
@@ -1402,22 +1360,89 @@
     }
 
     // ---- Overview: risk signals ----
+    // =========================================================================
+    // SOURCE REGISTRY FOR OVERVIEW — citation principle:
+    //  Gốc      = văn bản của chính cơ quan công bố số liệu/nhận định
+    //  Thứ cấp  = báo chí đưa lại số liệu của cơ quan chính thức (chỉ dùng khi không truy cập được bản gốc)
+    //  Đánh giá = nhận định/dự báo của tổ chức quốc tế, hãng xếp hạng (chỉ dùng cho phần đánh giá)
+    // Each figure carries exactly one source, placed right after it.
+    // =========================================================================
+    const SRC = {
+      nsoQ3: { short: "Cục Thống kê", date: "03/10/2026", type: "goc", label: "Báo cáo tình hình KT-XH quý III và 9 tháng năm 2026", url: URLS.NSO_Q3_2026 },
+      nsoQ4_25: { short: "Cục Thống kê", date: "06/01/2026", type: "goc", label: "Báo cáo tình hình KT-XH quý IV và năm 2025", url: URLS.NSO_Q4_2025_REP },
+      nsoT10: { short: "Cục Thống kê", date: "03/11/2026", type: "goc", label: "Báo cáo tình hình KT-XH tháng 10 và 10 tháng năm 2026", url: URLS.NSO_T10_2026 },
+      nsoT11: { short: "Cục Thống kê", date: "03/12/2026", type: "goc", label: "Báo cáo tình hình KT-XH tháng 11 và 11 tháng năm 2026", url: URLS.NSO_T11_2026 },
+      imf: { short: "IMF", date: "13/11/2026", type: "goc", label: "IMF — Tuyên bố kết thúc đoàn tham vấn Article IV 2026 (PR 26/361)", url: URLS.IMF_PR_26_361 },
+      amroBlog: { short: "AMRO", date: "23/09/2026", type: "goc", label: "AMRO — bài tóm lược Báo cáo tham vấn Việt Nam 2026", url: URLS.AMRO_BLOG_2026 },
+      wb: { short: "Vietnam News, dẫn WB", date: "10/2026", type: "thucap", label: "Vietnam News đưa tin Báo cáo Cập nhật Kinh tế Đông Á – TBD của World Bank (06/10/2026)", url: URLS.WB_EAP_OCT26_NEWS },
+      adb: { short: "VietNamNet, dẫn ADB", date: "25/09/2026", type: "thucap", label: "VietNamNet đưa tin ADO tháng 9/2026 của ADB", url: URLS.ADB_ADO_SEP26_NEWS },
+      moodys: { short: "The Edge, dẫn Moody's", date: "27/11/2026", type: "thucap", label: "The Edge (Reuters) đưa tin Moody's nâng hạng Việt Nam lên Ba1", url: URLS.MOODYS_NOV26 },
+      sp: { short: "HL/Reuters, dẫn S&P", date: "02/04/2026", type: "thucap", label: "Reuters đưa tin S&P khẳng định hạng BB+ (báo cáo 08/2025)", url: URLS.SP_NEWS },
+      fitch: { short: "Báo Chính phủ, dẫn Fitch", date: "23/01/2026", type: "thucap", label: "Báo Chính phủ đưa tin Fitch: hạng tổng thể BB+, triển vọng ổn định", url: URLS.FITCH_JAN26 },
+      credit3011: { short: "VietnamBiz, dẫn NHNN", date: "03/12/2026", type: "thucap", label: "VietnamBiz: Phó Vụ trưởng Vụ Tín dụng các ngành KT (NHNN) phát biểu 02/12/2026", url: URLS.VIETNAMBIZ_CREDIT },
+      credit2011: { short: "Báo Đấu thầu, dẫn NHNN", date: "02/12/2026", type: "thucap", label: "Báo Đấu thầu: tín dụng đến 20/11/2026", url: URLS.BAODAUTHAU_CREDIT },
+      sbvQ3: { short: "TTTCTT, dẫn NHNN", date: "07/10/2026", type: "thucap", label: "Thị trường Tài chính Tiền tệ: họp báo quý III/2026 của NHNN", url: URLS.SBV_Q3_2026_BRIEF },
+      dep2610: { short: "Vietbao, dẫn NHNN", date: "11/2026", type: "thucap", label: "Vietbao: tín dụng và huy động đến 26/10/2026", url: URLS.SBV_CREDIT_26_10 },
+      interbank: { short: "Người Quan sát", date: "30/11/2026", type: "thucap", label: "Người Quan sát: OMO và lãi suất liên ngân hàng tuần 23–27/11/2026", url: URLS.INTERBANK_27_11 },
+      npl8: { short: "Báo Đấu thầu, dẫn NHNN", date: "09/2026", type: "thucap", label: "Báo Đấu thầu: nợ xấu đến 31/08/2026", url: URLS.SBV_NPL_8_2026 },
+      npl6: { short: "Người Quan sát, dẫn NHNN", date: "14/08/2026", type: "thucap", label: "Người Quan sát: nợ xấu đến 30/06/2026", url: URLS.SBV_NPL_6_2026 },
+      npl5: { short: "VCCI, dẫn NHNN", date: "18/07/2026", type: "thucap", label: "VCCI (đăng lại Báo Đầu tư): nợ xấu đến 31/05/2026", url: URLS.SBV_NPL_5_2026 },
+      ldr: { short: "TTTCTT, dẫn NHNN", date: "11/2026", type: "thucap", label: "Thị trường Tài chính Tiền tệ: chỉ tiêu hệ thống TCTD tại 30/09/2026", url: URLS.SBV_TA_30_9_2026 },
+      re: { short: "VnEconomy, dẫn NHNN", date: "03/07/2026", type: "thucap", label: "VnEconomy: báo cáo 6 tháng 2026 của NHNN về tín dụng BĐS", url: URLS.SBV_RE_CREDIT },
+      fx: { short: "VietnamFinance, dẫn NHNN", date: "04/12/2026", type: "thucap", label: "VietnamFinance: tỷ giá trung tâm 03/12/2026", url: URLS.VNFINANCE_FX },
+      tt50: { short: "Thông tư 50/2026/TT-NHNN", date: "30/09/2026", type: "goc", label: "Hệ thống văn bản Chính phủ: Thông tư 50/2026/TT-NHNN (hiệu lực 01/12/2026)", url: URLS.TT50_2026 },
+      vb9608: { short: "VnBusiness, dẫn NHNN", date: "27/11/2026", type: "thucap", label: "VnBusiness: Văn bản 9608/NHNN-CSTT (18/10/2026)", url: URLS.VB9608_VNBUSINESS }
+    };
+
+    const CITE_STYLE = {
+      goc: { tag: "Gốc", cls: "bg-emerald-50 text-emerald-800 border-emerald-200" },
+      thucap: { tag: "Thứ cấp", cls: "bg-amber-50 text-amber-800 border-amber-200" },
+      danhgia: { tag: "Đánh giá", cls: "bg-indigo-50 text-indigo-800 border-indigo-200" }
+    };
+
+    // cite(key[, role]) — role "danhgia" when the source backs an assessment rather than a figure
+    function cite(key, role) {
+      const x = SRC[key];
+      if (!x) return "";
+      const st = CITE_STYLE[role || x.type];
+      return `<a href="${x.url}" target="_blank" rel="noopener noreferrer" title="${st.tag}: ${x.label} (${x.date})" class="cite inline-flex items-center gap-1 align-baseline whitespace-nowrap text-[10px] leading-none px-1.5 py-0.5 rounded border ${st.cls} hover:underline no-underline font-medium">${x.short} · ${x.date}&nbsp;&#8599;</a>`;
+    }
+
     const RISK_LEVELS = {
       high: { label: "Rủi ro cao", dot: "bg-rose-600", card: "border-l-rose-600", badge: "bg-rose-50 text-rose-800 border-rose-200" },
       watch: { label: "Cần theo dõi", dot: "bg-amber-500", card: "border-l-amber-500", badge: "bg-amber-50 text-amber-800 border-amber-200" },
       good: { label: "Thuận lợi", dot: "bg-emerald-600", card: "border-l-emerald-600", badge: "bg-emerald-50 text-emerald-800 border-emerald-200" }
     };
 
+    // Quy tắc: "detail" diễn giải chính con số ở "value" (diễn biến qua các kỳ, so với ngưỡng), sau đó mới đến đánh giá.
     const RISK_SIGNALS = [
-      { area: "Tăng trưởng & quá nóng", level: "watch", value: "GDP Q3: +9,95%", detail: "9T/2026 +9,01%. IMF đánh giá hoạt động kinh tế đang trên mức tiềm năng.", basis: "Tăng trưởng vượt tiềm năng theo IMF", tab: "details", group: "growth" },
-      { area: "Lạm phát", level: "watch", value: "CPI BQ 11T: 4,44%", detail: "Áp sát ngưỡng 4,5%; lạm phát cơ bản BQ 4,19%. IMF dự báo vượt mục tiêu 2026–2027.", basis: "Khoảng cách tới 4,5% dưới 0,1 đpt", tab: "details", group: "inflation" },
-      { area: "Tăng trưởng tín dụng", level: "high", value: "+14,40% (30/11)", detail: "So cùng kỳ +16,69% (30/09), cao hơn nhiều tăng trưởng GDP thực; IMF, AMRO, Moody's cùng cảnh báo tín dụng tăng nhanh và đòn bẩy cao.", basis: "Cả 3 nguồn quốc tế cùng nêu rủi ro", tab: "banking" },
-      { area: "Thanh khoản & nguồn vốn", level: "high", value: "Qua đêm 6,1% (27/11)", detail: "NHNN bơm ròng OMO 120.228 tỷ đồng trong tuần 23–27/11; huy động (+11,7%) vẫn chậm hơn tín dụng (+11,94%) tại 26/10.", basis: "Bơm ròng mức cao nhất từ 2017", tab: "banking" },
-      { area: "Chất lượng tài sản", level: "watch", value: "Nợ xấu 1,66%", detail: "Loại trừ 5 NH đặc biệt, tăng từ 1,55% (05/2026); toàn hệ thống 3,31%, nợ xấu gộp 3,9%.", basis: "Tăng qua các kỳ công bố từ 05/2026", tab: "banking" },
-      { area: "Bất động sản", level: "watch", value: "25,73% dư nợ", detail: "Tín dụng BĐS chiếm hơn 1/4 tổng dư nợ (05/2026); nợ xấu BĐS 2,3%. AMRO khuyến nghị giám sát chặt.", basis: "Tỷ trọng cao, AMRO nêu đích danh", tab: "banking" },
-      { area: "Đối ngoại & tỷ giá", level: "watch", value: "Nhập siêu 7,81 tỷ USD", detail: "Lũy kế 11T/2026, đảo chiều so với xuất siêu cùng kỳ 2025; tỷ giá trung tâm 25.700 (vùng cao kỷ lục).", basis: "Cán cân đảo chiều, IMF ghi nhận thâm hụt vãng lai", tab: "details", group: "trade" },
-      { area: "Đánh giá bên ngoài", level: "good", value: "Moody's Ba1 ↑", detail: "Nâng hạng 27/11/2026; các tổ chức đều nâng dự báo tăng trưởng 2026 (WB 7,4%, ADB 7,8%, IMF 9,2%).", basis: "Nâng hạng tín nhiệm và dự báo", tab: "intl" }
+      { area: "Tăng trưởng & quá nóng", level: "watch", value: "GDP quý III: +9,95%", vcite: "nsoQ3",
+        detail: `Tăng tốc từ quý I (8,15%) và quý II (8,81%) ${cite("nsoQ3")}; cùng kỳ 2025 tăng 8,25% ${cite("nsoQ4_25")}. IMF: hoạt động kinh tế vượt mức tiềm năng ${cite("imf", "danhgia")}.`,
+        basis: "IMF đánh giá tăng trưởng vượt tiềm năng", tab: "details", group: "growth" },
+      { area: "Lạm phát", level: "watch", value: "CPI bình quân 11T: +4,44%", vcite: "nsoT11",
+        detail: `Giảm từ 4,57% của 10 tháng ${cite("nsoT10")}, xuống dưới mục tiêu 4,5%; lạm phát cơ bản bình quân 4,19% ${cite("nsoT11")}. IMF (13/11) dự báo lạm phát 2026–2027 vượt mục tiêu ${cite("imf", "danhgia")}.`,
+        basis: "Cách mục tiêu 0,06 điểm %; IMF cảnh báo vượt mục tiêu", tab: "details", group: "inflation" },
+      { area: "Tăng trưởng tín dụng", level: "high", value: "+14,4% so cuối 2025 (30/11)", vcite: "credit3011",
+        detail: `Tăng từ 11,59% (30/09) ${cite("sbvQ3")} và 13,63% (20/11) ${cite("credit2011")}, áp sát mức khoảng 15% cả năm mà IMF đề nghị ${cite("imf", "danhgia")}. Đến 26/10 huy động chỉ tăng 11,7% ${cite("dep2610")}. AMRO: tỷ lệ tín dụng/GDP đã ở mức cao ${cite("amroBlog", "danhgia")}.`,
+        basis: "Tăng nhanh hơn huy động; IMF và AMRO cùng cảnh báo", tab: "banking" },
+      { area: "Thanh khoản & nguồn vốn", level: "high", value: "Bơm ròng 120.228 tỷ đồng", vcite: "interbank",
+        detail: `Lượng bơm ròng qua OMO tuần 23–27/11; riêng phiên 27/11 bơm ròng 76.363 tỷ đồng, cao nhất từ 2017; lãi suất qua đêm 6,1% ngày 27/11 ${cite("interbank")}. AMRO: tín dụng tăng kéo dài đã làm căng thanh khoản ${cite("amroBlog", "danhgia")}.`,
+        basis: "Bơm ròng một phiên cao nhất từ 2017", tab: "banking" },
+      { area: "Chất lượng tài sản", level: "watch", value: "Nợ xấu 1,66% (31/08)", vcite: "npl8",
+        detail: `Tỷ lệ nợ xấu nội bảng loại trừ 5 NH đặc biệt; tăng từ 1,55% (31/05) ${cite("npl5")} và 1,58% (31/07) ${cite("npl8")}.`,
+        basis: "Tăng qua ba kỳ công bố liên tiếp", tab: "banking" },
+      { area: "Bất động sản", level: "watch", value: "25,73% tổng dư nợ (31/05)", vcite: "re",
+        detail: `Tỷ trọng tín dụng BĐS trong tổng dư nợ; trong đó cho vay nhu cầu tự sử dụng 51,97%, nợ xấu tín dụng BĐS 2,3% ${cite("re")}. AMRO khuyến nghị tăng cường giám sát an toàn vĩ mô với BĐS và cho vay hộ gia đình ${cite("amroBlog", "danhgia")}.`,
+        basis: "Trên 1/4 tổng dư nợ; AMRO nêu đích danh", tab: "banking" },
+      { area: "Đối ngoại & tỷ giá", level: "watch", value: "Nhập siêu 7,81 tỷ USD (11T)", vcite: "nsoT11",
+        detail: `Đảo chiều so với xuất siêu 20,63 tỷ USD cùng kỳ 2025; riêng tháng 11 xuất siêu 4,24 tỷ USD ${cite("nsoT11")}. Tỷ giá trung tâm 25.700 VND/USD ngày 03/12, cao nhất từ trước đến nay ${cite("fx")}. IMF: cán cân vãng lai chuyển sang thâm hụt ${cite("imf", "danhgia")}.`,
+        basis: "Cán cân đảo chiều, tỷ giá cao nhất, IMF ghi nhận thâm hụt vãng lai", tab: "details", group: "trade" },
+      { area: "Đánh giá bên ngoài", level: "good", value: "Moody's Ba1 ↑ (27/11)", vcite: "moodys",
+        detail: `Nâng một bậc từ Ba2, triển vọng ổn định; còn cách hạng đầu tư một bậc, do điểm yếu khu vực ngân hàng ${cite("moodys")}.`,
+        basis: "Moody's nâng hạng", tab: "intl" }
     ];
+
+    const TAB_LABELS = { details: "Kinh tế vĩ mô", banking: "Ngân hàng", intl: "Tổ chức quốc tế" };
 
     function renderRiskBoard() {
       const counts = { high: 0, watch: 0, good: 0 };
@@ -1428,40 +1453,38 @@
         const L = RISK_LEVELS[r.level];
         const jump = r.group ? `data-jump-group="${r.group}"` : `data-jump-tab="${r.tab}"`;
         return `
-        <button type="button" ${jump} class="text-left flex flex-col justify-start p-3.5 rounded-lg bg-slate-50 border border-slate-200 border-l-4 ${L.card} hover:bg-white hover:shadow-sm transition">
+        <div class="flex flex-col p-3.5 rounded-lg bg-slate-50 border border-slate-200 border-l-4 ${L.card}">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-bold uppercase tracking-wide text-slate-600">${r.area}</span>
             <span class="text-[10px] font-medium px-1.5 py-0.5 rounded border ${L.badge} shrink-0">${L.label}</span>
           </div>
-          <div class="text-base font-bold text-slate-900 tabular-nums mt-1">${r.value}</div>
-          <p class="text-[11px] text-slate-600 mt-1 leading-relaxed">${r.detail}</p>
-          <p class="text-[10px] text-slate-400 mt-1.5">Căn cứ: ${r.basis}</p>
-        </button>`;
+          <div class="text-base font-bold text-slate-900 tabular-nums mt-1">${r.value} <span class="font-normal">${cite(r.vcite)}</span></div>
+          <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">${r.detail}</p>
+          <p class="text-[10px] text-slate-500 mt-auto pt-2">Căn cứ xếp mức: ${r.basis}</p>
+          <button type="button" ${jump} class="mt-1.5 self-start text-[10.5px] text-slate-500 hover:text-blue-800">Phân tích tại tab ${TAB_LABELS[r.tab]} &rarr;</button>
+        </div>`;
       }).join("");
     }
 
-    // ---- Overview: three pillars ----
+    // ---- Overview: three pillars (each figure links to its source) ----
     function renderPillars() {
-      const lead = INTL_FORECASTS.filter(f => f.latest);
-      const lo = Math.min(...lead.map(f => f.gdp26)), hi = Math.max(...lead.map(f => f.gdp26));
       const pillars = [
-        { title: "Kinh tế vĩ mô", tab: "details", color: "border-t-blue-900", src: "Cục Thống kê", rows: [
-          ["GDP quý III/2026", "+9,95%"], ["CPI tháng 11 (YoY)", "+3,14%"], ["CPI bình quân 11T", "+4,44%"], ["IIP tháng 11 (YoY)", "+18,6%"], ["Cán cân TM lũy kế 11T", "−7,81 tỷ USD"] ] },
-        { title: "Hệ thống ngân hàng", tab: "banking", color: "border-t-teal-700", src: "NHNN (qua báo chí ngành)", rows: [
-          ["Tín dụng đến 30/11", "+14,40%"], ["Huy động đến 26/10", "+11,7%"], ["Nợ xấu (loại trừ 5 NH)", "1,66%"], ["LDR toàn hệ thống", "76,07%"], ["Liên NH qua đêm 27/11", "6,10%"] ] },
-        { title: "Đánh giá quốc tế", tab: "intl", color: "border-t-amber-600", src: "IMF, WB, ADB, AMRO, Moody's", rows: [
-          ["Dự báo GDP 2026", `${formatNum(lo, 1)}–${formatNum(hi, 1)}%`], ["IMF (Article IV, 11/2026)", "9,2% / 8,9%"], ["Tín dụng theo IMF", "~15% cuối năm"], ["Moody's / S&P / Fitch", "Ba1 / BB+ / BB+"], ["Ấn phẩm trong thư viện", `${INTL_PUBS.length}`] ] }
+        { title: "Kinh tế vĩ mô", tab: "details", color: "border-t-blue-900", rows: [
+          ["GDP quý III/2026", "+9,95%", "nsoQ3"], ["CPI tháng 11 (YoY)", "+3,14%", "nsoT11"], ["CPI bình quân 11T", "+4,44%", "nsoT11"], ["IIP tháng 11 (YoY)", "+18,6%", "nsoT11"], ["Cán cân TM lũy kế 11T", "−7,81 tỷ USD", "nsoT11"] ] },
+        { title: "Hệ thống ngân hàng", tab: "banking", color: "border-t-teal-700", rows: [
+          ["Tín dụng đến cuối T11", "+14,4%", "credit3011"], ["Huy động đến 26/10", "+11,7%", "dep2610"], ["Nợ xấu (loại trừ 5 NH), 08/2026", "1,66%", "npl8"], ["LDR toàn hệ thống, 30/09", "76,07%", "ldr"], ["Liên NH qua đêm 27/11", "6,1%", "interbank"] ] },
+        { title: "Đánh giá quốc tế", tab: "intl", color: "border-t-amber-600", rows: [
+          ["IMF: GDP 2026 / 2027", "9,2% / 8,9%", "imf"], ["ADB: GDP 2026", "7,8%", "adb"], ["AMRO: GDP 2026", "~7,5%", "amroBlog"], ["World Bank: GDP 2026", "7,4%", "wb"], ["Moody's", "Ba1", "moodys"], ["S&P", "BB+", "sp"], ["Fitch", "BB+", "fitch"] ] }
       ];
       document.getElementById("pillarGrid").innerHTML = pillars.map(p => `
         <div class="bg-white border border-slate-200 border-t-4 ${p.color} rounded-xl p-4 shadow-sm flex flex-col">
           <div class="flex items-center justify-between mb-2">
             <h3 class="text-sm font-bold text-slate-900">${p.title}</h3>
-            <button type="button" data-jump-tab="${p.tab}" class="text-xs font-medium text-blue-800 hover:underline">Mở tab &rarr;</button>
+            <button type="button" data-jump-tab="${p.tab}" class="text-[11px] text-slate-500 hover:text-blue-800">Phân tích chi tiết &rarr;</button>
           </div>
           <dl class="divide-y divide-slate-100 text-xs flex-1">
-            ${p.rows.map(r => `<div class="flex items-center justify-between py-1.5"><dt class="text-slate-600">${r[0]}</dt><dd class="font-semibold tabular-nums text-slate-900">${r[1]}</dd></div>`).join("")}
+            ${p.rows.map(r => `<div class="flex items-center justify-between gap-2 py-1.5"><dt class="text-slate-600">${r[0]}</dt><dd class="text-right"><span class="font-semibold tabular-nums text-slate-900">${r[1]}</span><div class="mt-0.5">${cite(r[2])}</div></dd></div>`).join("")}
           </dl>
-          <div class="text-[10px] text-slate-400 mt-2">Nguồn: ${p.src}</div>
         </div>`).join("");
     }
 
@@ -1475,7 +1498,7 @@
     function renderOverviewCharts() {
       const small = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } };
       destroyChart("overviewGdpChart");
-      const gdpData = getSeries("GDP_YOY_Q", "3y");
+      const gdpData = getSeries("GDP_YOY_Q", "24m");
       state.charts.overviewGdpChart = new Chart(document.getElementById("overviewGdpChart"), {
         type: "bar",
         data: { labels: gdpData.map(d => d.period.replace("/20", "/")), datasets: [{ data: gdpData.map(d => d.value), backgroundColor: gdpData.map(d => d.year === 2026 ? "#0F2544" : "#94A3B8"), borderRadius: 4, maxBarThickness: 26 }] },
@@ -1483,7 +1506,7 @@
       });
 
       destroyChart("overviewCpiChart");
-      const cpiData = getSeries("CPI_YOY_M", "3y");
+      const cpiData = getSeries("CPI_YOY_M", "24m");
       state.charts.overviewCpiChart = new Chart(document.getElementById("overviewCpiChart"), {
         type: "line",
         data: { labels: cpiData.map(d => d.period), datasets: [
@@ -1493,7 +1516,7 @@
       });
 
       destroyChart("overviewCreditChart");
-      const cr = getSeries("CREDIT_YTD", "1y");
+      const cr = getSeries("CREDIT_YTD", "ytd");
       state.charts.overviewCreditChart = new Chart(document.getElementById("overviewCreditChart"), {
         type: "line",
         data: { labels: cr.map(d => d.period.slice(0, 5)), datasets: [
@@ -1507,52 +1530,44 @@
       const items = [
         {
           tag: "Tăng trưởng thực",
-          fact: `GDP quý III/2026 ước tăng 9,95% (quý I: 8,15%, quý II: 8,81%), 9 tháng tăng 9,01%. IIP tháng 11 tăng 18,6%; lũy kế 11 tháng tăng 13,0%, cao nhất cùng kỳ từ 2019.`,
-          assessment: `Động lực đến từ công nghiệp chế biến, chế tạo và tiêu dùng (bán lẻ tháng 11 +16,7%). IMF đánh giá nền kinh tế đang chạy trên mức tiềm năng, nên rủi ro quá nóng cần được theo dõi.`,
-          sourceName: "Cục Thống kê", url: URLS.NSO_T11_2026
+          fact: `GDP quý III/2026 ước tăng 9,95% (quý I: 8,15%, quý II: 8,81%); 9 tháng tăng 9,01% ${cite("nsoQ3")}. IIP tháng 11 tăng 18,6%, 11 tháng tăng 13,0%; bán lẻ tháng 11 tăng 16,7% (danh nghĩa) ${cite("nsoT11")}.`,
+          assessment: `IMF: hoạt động kinh tế vượt mức tiềm năng ${cite("imf", "danhgia")}.`
         },
         {
           tag: "Lạm phát",
-          fact: `CPI tháng 11 giảm 1,41% so tháng trước nhờ giá xăng dầu, kéo CPI so cùng kỳ từ 5,09% xuống 3,14%. CPI bình quân 11 tháng 4,44%; lạm phát cơ bản bình quân 4,19%.`,
-          assessment: `Mặt bằng cả năm áp sát ngưỡng 4,5%, lạm phát cơ bản neo trên 4%. IMF dự báo lạm phát vượt mục tiêu trong 2026–2027 và khuyến nghị ưu tiên ổn định giá.`,
-          sourceName: "Cục Thống kê", url: URLS.NSO_T11_2026
+          fact: `CPI tháng 11 giảm 1,41% so tháng trước, tăng 3,14% so cùng kỳ (tháng 10: 5,09%); bình quân 11 tháng tăng 4,44%, dưới mục tiêu 4,5%; lạm phát cơ bản bình quân 4,19% ${cite("nsoT11")}.`,
+          assessment: `IMF (13/11, trước khi có số liệu tháng 11) dự báo lạm phát 2026–2027 vượt mục tiêu; ưu tiên ổn định giá ${cite("imf", "danhgia")}.`
         },
         {
-          tag: "Thương mại, FDI & tỷ giá",
-          fact: `Tháng 11 xuất siêu 4,24 tỷ USD (tháng thứ 3 liên tiếp) nhưng lũy kế 11 tháng nhập siêu 7,81 tỷ USD. FDI đăng ký 58,11 tỷ USD (+72,5%), thực hiện 26,80 tỷ USD (+13,6%). Tỷ giá trung tâm 03/12: 25.700 VND/USD.`,
-          assessment: `Nhập khẩu tư liệu sản xuất tăng mạnh phản ánh nhu cầu mở rộng sản xuất, nhưng cán cân đảo chiều làm mỏng bộ đệm ngoại tệ. IMF khuyến nghị tỷ giá linh hoạt hơn và tích lũy dần dự trữ.`,
-          sourceName: "Cục Thống kê / VietnamFinance", url: URLS.NSO_T11_2026
+          tag: "Đối ngoại & tỷ giá",
+          fact: `Tháng 11 xuất siêu 4,24 tỷ USD; 11 tháng nhập siêu 7,81 tỷ USD; FDI đăng ký 58,11 tỷ USD (+72,5%), thực hiện 26,80 tỷ USD (+13,6%) ${cite("nsoT11")}. Tỷ giá trung tâm 25.700 VND/USD ngày 03/12, cao nhất từ trước đến nay ${cite("fx")}.`,
+          assessment: `IMF: cán cân vãng lai chuyển sang thâm hụt; khuyến nghị tỷ giá linh hoạt hơn và tích lũy dần dự trữ ngoại hối ${cite("imf", "danhgia")}. NHNN cho biết sẵn sàng can thiệp khi cần ${cite("fx")}.`
         },
         {
           tag: "Tín dụng & thanh khoản",
-          fact: `Tín dụng đến 30/11 tăng 14,40% so cuối 2025; huy động đến 26/10 tăng 11,7%. Lãi suất qua đêm 6,1% (27/11); NHNN bơm ròng OMO 120.228 tỷ đồng trong tuần 23–27/11. Thông tư 50/2026 có hiệu lực từ 01/12/2026.`,
-          assessment: `Chênh lệch tín dụng – huy động gây sức ép thanh khoản cuối năm. IMF khuyến nghị giữ tín dụng khoảng 15%, cho vay tương xứng vốn và nguồn vốn ổn định, tránh nới lỏng thêm quy định.`,
-          sourceName: "NHNN (qua báo chí ngành)", url: URLS.INTERBANK_27_11
+          fact: `Tín dụng đến cuối tháng 11 tăng 14,4% so cuối 2025 ${cite("credit3011")}. Đến 26/10 tín dụng tăng 11,94%, huy động 11,7% ${cite("dep2610")}. Lãi suất qua đêm 6,1% ngày 27/11; tuần 23–27/11 NHNN bơm ròng 120.228 tỷ đồng ${cite("interbank")}. Thông tư 50/2026/TT-NHNN có hiệu lực từ 01/12/2026 ${cite("tt50")}.`,
+          assessment: `IMF: hướng tới tín dụng cuối năm khoảng 15%, cho vay tương xứng vốn và nguồn vốn ổn định, tránh nới lỏng thêm quy định ${cite("imf", "danhgia")}. AMRO: tín dụng tăng kéo dài làm căng thanh khoản, đẩy chi phí vốn ${cite("amroBlog", "danhgia")}.`
         },
         {
           tag: "Chất lượng tài sản & bất động sản",
-          fact: `Nợ xấu nội bảng (loại trừ 5 NH đặc biệt) 1,66% tại 31/08, tăng từ 1,55% (31/05); toàn hệ thống 3,31% (30/06), nợ xấu gộp 3,9%. Tín dụng BĐS chiếm 25,73% dư nợ, nợ xấu BĐS 2,3%.`,
-          assessment: `Nợ xấu nhích lên khi tín dụng tăng nhanh và tốc độ xử lý chậm lại. NHNN yêu cầu không hạ chuẩn tín dụng (VB 9608); AMRO khuyến nghị giám sát chặt BĐS và cho vay hộ gia đình.`,
-          sourceName: "NHNN (qua báo chí ngành)", url: URLS.SBV_NPL_8_2026
+          fact: `Nợ xấu nội bảng loại trừ 5 NH đặc biệt tăng từ 1,55% (31/05) ${cite("npl5")} lên 1,66% (31/08) ${cite("npl8")}; toàn hệ thống giảm từ 3,44% (31/12/2025) xuống 3,31% (30/06) ${cite("npl6")}. Tín dụng BĐS chiếm 25,73% dư nợ, nợ xấu BĐS 2,3% (05/2026) ${cite("re")}.`,
+          assessment: `NHNN yêu cầu không hạ chuẩn cho vay, không đánh đổi an toàn lấy tăng trưởng quy mô (VB 9608, 18/10/2026) ${cite("vb9608")}. AMRO khuyến nghị tăng cường giám sát an toàn vĩ mô với BĐS và cho vay hộ gia đình ${cite("amroBlog", "danhgia")}.`
         },
         {
           tag: "Góc nhìn quốc tế",
-          fact: `IMF (13/11) dự báo GDP 9,2% (2026) và 8,9% (2027); ADB 7,8%; AMRO khoảng 7,5%; WB 7,4%. Moody's nâng hạng lên Ba1 (27/11), S&P và Fitch giữ BB+.`,
-          assessment: `Các tổ chức cùng nâng dự báo nhưng đều lưu ý tín dụng tăng nhanh, bộ đệm ngân hàng và lạm phát. Khuyến nghị chung: củng cố vốn – thanh khoản, đẩy nhanh Basel III, hướng tới khung an toàn vĩ mô hiện đại.`,
-          sourceName: "IMF / Moody's", url: URLS.IMF_PR_26_361
+          fact: `Dự báo GDP 2026: IMF 9,2% (2027: 8,9%) ${cite("imf")}; ADB 7,8% ${cite("adb")}; AMRO khoảng 7,5% ${cite("amroBlog")}; WB 7,4% ${cite("wb")}. Moody's nâng lên Ba1 ngày 27/11 ${cite("moodys")}; S&P BB+ ${cite("sp")}; Fitch BB+, triển vọng ổn định ${cite("fitch")}.`,
+          assessment: `IMF khuyến nghị củng cố bộ đệm vốn và thanh khoản, đẩy nhanh chuyển sang Basel III, từng bước hướng tới khung an toàn vĩ mô hiện đại ${cite("imf", "danhgia")}. Moody's: hạng vẫn dưới mức đầu tư do điểm yếu khu vực ngân hàng ${cite("moodys")}.`
         }
       ];
 
       document.getElementById("macroCommentaryGrid").innerHTML = items.map(item => `
         <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col justify-between">
           <div class="space-y-2 text-xs leading-relaxed">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-slate-900 uppercase tracking-wide text-[11px]">${item.tag}</span>
-              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline font-medium text-[11px] text-right">${item.sourceName} &#8599;</a>
-            </div>
+            <span class="font-bold text-slate-900 uppercase tracking-wide text-[11px]">${item.tag}</span>
             <p class="text-slate-800"><span class="font-semibold text-blue-900">Dữ kiện:</span> ${item.fact}</p>
             <p class="text-slate-600"><span class="font-semibold text-slate-800">Đánh giá &amp; rủi ro:</span> ${item.assessment}</p>
           </div>
+
         </div>
       `).join("");
     }
@@ -1862,9 +1877,13 @@
     // =========================================================================
     // 8. TAB SWITCHING & INTERACTIVE EVENTS
     // =========================================================================
-    const TAB_IDS = ["overview", "banking", "intl", "details", "analytics", "table", "methodology"];
+    const TAB_IDS = ["overview", "details", "banking", "intl", "table"];
+    // Tab cũ đã gộp: giữ địa chỉ #analytics, #methodology cho liên kết đã lưu
+    const TAB_ALIASES = { analytics: ["details", "analyticsBlock"], methodology: ["table", "methodologyBlock"] };
 
     function switchTab(tabName) {
+      let anchor = null;
+      if (TAB_ALIASES[tabName]) [tabName, anchor] = TAB_ALIASES[tabName];
       if (!TAB_IDS.includes(tabName)) tabName = "overview";
       state.activeTab = tabName;
       TAB_IDS.forEach(t => {
@@ -1880,10 +1899,9 @@
       if (tabName === "overview") renderOverview();
       if (tabName === "banking") renderBankingView();
       if (tabName === "intl") renderIntlView();
-      if (tabName === "details") renderDetailView();
-      if (tabName === "analytics") renderAnalyticsView();
-      if (tabName === "table") renderDataTable();
-      if (tabName === "methodology") renderMethodologyView();
+      if (tabName === "details") { renderDetailView(); renderAnalyticsView(); }
+      if (tabName === "table") { renderDataTable(); renderMethodologyView(); }
+      if (anchor) setTimeout(() => document.getElementById(anchor).scrollIntoView({ behavior: "smooth", block: "start" }), 50);
     }
 
     // Bind listeners on DOM ready
@@ -1899,7 +1917,15 @@
         const g = e.target.closest("[data-jump-group]");
         if (g) { state.activeGroup = g.getAttribute("data-jump-group"); switchTab("details"); return; }
         const t = e.target.closest("[data-jump-tab]");
-        if (t) switchTab(t.getAttribute("data-jump-tab"));
+        if (t) { switchTab(t.getAttribute("data-jump-tab")); return; }
+        const tb = e.target.closest("[data-jump-table]");
+        if (tb) {
+          document.getElementById("filterSearch").value = "";
+          document.getElementById("filterGroup").value = "all";
+          document.getElementById("filterStatus").value = "all";
+          document.getElementById("filterIndicator").value = tb.getAttribute("data-jump-table");
+          switchTab("table");
+        }
       });
 
       document.querySelectorAll("#groupFilterBar .pill-btn").forEach(btn => {
@@ -1954,8 +1980,8 @@
       let labels = [], datasets = [], scales = {};
 
       if (preset === "cpi_yoy_mom") {
-        const yoy = getSeries("CPI_YOY_M", "1y");
-        const momMap = new Map(getSeries("CPI_MOM_M", "1y").map(d => [d.period, d.value]));
+        const yoy = getSeries("CPI_YOY_M", "ytd");
+        const momMap = new Map(getSeries("CPI_MOM_M", "ytd").map(d => [d.period, d.value]));
         labels = yoy.map(d => d.period);
         datasets = [
           { label: "CPI YoY (% — trục trái)", data: yoy.map(d => d.value), borderColor: "#0F2544", backgroundColor: "rgba(15,37,68,0.08)", yAxisID: "y", tension: 0.25, pointRadius: 3.5 },
@@ -1970,8 +1996,8 @@
         };
         foot.textContent = "Ghi chú: CPI MoM T07/2026 để trống minh bạch do chưa xác minh số liệu toàn quốc; đường 4,5% là ngưỡng tham chiếu điều hành.";
       } else if (preset === "cpi_vs_core") {
-        const cpi = getSeries("CPI_YTD_AVG", "3y");
-        const coreMap = new Map(getSeries("CORE_INF_YTD", "3y").map(d => [d.period, d.value]));
+        const cpi = getSeries("CPI_YTD_AVG", "24m");
+        const coreMap = new Map(getSeries("CORE_INF_YTD", "24m").map(d => [d.period, d.value]));
         labels = cpi.map(d => d.period);
         datasets = [
           { label: "CPI bình quân YTD (%)", data: cpi.map(d => d.value), borderColor: "#0F2544", tension: 0.2, pointRadius: 4, yAxisID: "y" },
@@ -1981,10 +2007,10 @@
           datasets.push({ label: "Ngưỡng tham chiếu CPI (4,5%)", data: labels.map(() => 4.5), borderColor: "#B91C1C", borderWidth: 1.5, borderDash: [6, 4], pointRadius: 0, yAxisID: "y" });
         }
         scales = { y: { suggestedMin: 2.5, suggestedMax: 5.0, ticks: { callback: v => v + "%" } } };
-        foot.textContent = "Ghi chú: So sánh khoảng cách giữa lạm phát toàn phần và lạm phát cơ bản bình quân lũy kế (2024–11T/2026).";
+        foot.textContent = "Ghi chú: So sánh khoảng cách giữa lạm phát toàn phần và lạm phát cơ bản bình quân lũy kế (24 tháng gần nhất).";
       } else if (preset === "fdi_reg_disb") {
-        const reg = getSeries("FDI_REG_CUM", "3y");
-        const disbMap = new Map(getSeries("FDI_DISB_CUM", "3y").map(d => [d.period, d.value]));
+        const reg = getSeries("FDI_REG_CUM", "24m");
+        const disbMap = new Map(getSeries("FDI_DISB_CUM", "24m").map(d => [d.period, d.value]));
         labels = reg.map(d => d.period);
         datasets = [
           { type: "bar", label: "FDI Đăng ký (tỷ USD)", data: reg.map(d => d.value), backgroundColor: "#1E3A5F", borderRadius: 4, yAxisID: "y" },
@@ -1993,7 +2019,7 @@
         scales = { y: { beginAtZero: true, ticks: { callback: v => v + " tỷ" } } };
         foot.textContent = "Ghi chú: Vốn FDI đăng ký và vốn thực hiện tách riêng hoàn toàn; kỳ 6T/2025 và 10T/2025 chưa nạp số thực hiện tương ứng nên để trống.";
       } else {
-        const gdp = getSeries("GDP_YOY_Q", "3y");
+        const gdp = getSeries("GDP_YOY_Q", "24m");
         labels = gdp.map(d => d.period);
         datasets = [
           { type: "bar", label: "GDP thực theo quý (% YoY)", data: gdp.map(d => d.value), backgroundColor: gdp.map(d => d.year === 2026 ? "#0F2544" : "#94A3B8"), borderRadius: 5, yAxisID: "y" }
@@ -2002,7 +2028,7 @@
           datasets.push({ type: "line", label: "Mục tiêu tăng trưởng 2026 (≥10%)", data: labels.map(() => 10.0), borderColor: "#047857", borderWidth: 2, borderDash: [6, 4], pointRadius: 0, yAxisID: "y" });
         }
         scales = { y: { beginAtZero: true, max: 11, ticks: { callback: v => v + "%" } } };
-        foot.textContent = "Ghi chú: GDP thực từng quý độc lập (không cộng dồn lũy kế) từ Q1/2024 đến Q3/2026.";
+        foot.textContent = "Ghi chú: GDP thực từng quý độc lập (không cộng dồn lũy kế) trong 24 tháng gần nhất.";
       }
 
       state.charts.overlayChart = new Chart(document.getElementById("overlayChart"), {
@@ -2120,7 +2146,7 @@
         "- Vốn FDI 11T/2026: Đăng ký đạt 58,11 tỷ USD (+72,5% YoY); Thực hiện đạt 26,80 tỷ USD (+13,6% YoY).",
         "",
         "4. TIỀN TỆ & NGÂN HÀNG (NHNN, trích qua báo chí ngành):",
-        "- Tăng trưởng tín dụng đến cuối T11/2026 đạt +14,40% so với cuối năm 2025.",
+        "- Tăng trưởng tín dụng đến cuối T11/2026 đạt +14,4% so với cuối năm 2025.",
         "- Tỷ giá trung tâm VND/USD ngày 03/12/2026: 25.700 VND/USD.",
         "- Nợ xấu nội bảng (loại trừ 5 NH đặc biệt) 31/08/2026: 1,66%; toàn hệ thống 30/06/2026: 3,31%.",
         "- LDR toàn hệ thống 30/09/2026: 76,07%; vốn ngắn hạn cho vay trung, dài hạn: 28,25%.",
@@ -2129,8 +2155,8 @@
         "5. GÓC NHÌN TỔ CHỨC QUỐC TẾ:",
         "- Dự báo GDP 2026: IMF 9,2% (Article IV, 13/11/2026); ADB 7,8% (09/2026); AMRO ~7,5% (09/2026); WB 7,4% (10/2026).",
         "- IMF khuyến nghị ưu tiên ổn định giá, tín dụng cuối năm khoảng 15%, củng cố vốn – thanh khoản ngân hàng, đẩy nhanh Basel III, tránh nới lỏng thêm quy định.",
-        "- AMRO khuyến nghị chuyển dần về chính sách tiền tệ trung tính, tăng cường giám sát an toàn vĩ mô đối với bất động sản và cho vay hộ gia đình.",
-        "- Moody's nâng hạng tín nhiệm quốc gia lên Ba1 (ổn định) ngày 27/11/2026; S&P và Fitch: BB+ (ổn định).",
+        "- AMRO khuyến nghị bình thường hóa chính sách tiền tệ (duy trì thanh khoản phù hợp), tăng cường giám sát an toàn vĩ mô đối với bất động sản và cho vay hộ gia đình.",
+        "- Moody's nâng hạng tín nhiệm quốc gia lên Ba1 (ổn định) ngày 27/11/2026; S&P: BB+; Fitch: BB+ (ổn định).",
         "",
         "Nguồn chính: " + URLS.NSO_T11_2026
       ].join("\n");
@@ -2144,71 +2170,12 @@
     // =========================================================================
     // 10. INTERNATIONAL ORGANISATIONS VIEW
     // =========================================================================
-    const ORG_COLORS = { "IMF": "#0F2544", "World Bank": "#0369A1", "ADB": "#0F766E", "AMRO": "#B45309", "OECD": "#6D28D9" };
+    const ORG_COLORS = { "IMF": "#0F2544", "World Bank": "#0369A1", "ADB": "#0F766E", "AMRO": "#B45309" };
 
     function fmtForecast(v) {
       if (v === null || v === undefined) return '<span class="text-slate-400">—</span>';
       if (typeof v === "string") return `<span class="text-rose-800 font-medium">${v}</span>`;
       return `<span class="font-semibold text-slate-900 tabular-nums">${formatNum(v, 1)}</span>`;
-    }
-
-    function fmtPubDate(d) {
-      const p = d.split("-");
-      if (p.length === 3) return `${p[2]}/${p[1]}/${p[0]}`;
-      if (p.length === 2) return `${p[1]}/${p[0]}`;
-      return d;
-    }
-
-    function initPubFilters() {
-      const fill = (id, label, values) => {
-        const el = document.getElementById(id);
-        if (el.options.length) return;
-        el.innerHTML = `<option value="all">${label}</option>` + values.map(v => `<option value="${v}">${v}</option>`).join("");
-        el.addEventListener("change", renderPubLibrary);
-      };
-      fill("pubOrg", "Tất cả tổ chức", Array.from(new Set(INTL_PUBS.map(p => p.org))));
-      fill("pubType", "Tất cả loại", PUB_TYPES);
-      fill("pubTopic", "Tất cả chủ đề", PUB_TOPICS);
-      const search = document.getElementById("pubSearch");
-      if (!search.dataset.bound) {
-        search.addEventListener("input", renderPubLibrary);
-        document.getElementById("pubCoreOnly").addEventListener("change", renderPubLibrary);
-        search.dataset.bound = "1";
-      }
-    }
-
-    function renderPubLibrary() {
-      const org = document.getElementById("pubOrg").value;
-      const type = document.getElementById("pubType").value;
-      const topic = document.getElementById("pubTopic").value;
-      const q = document.getElementById("pubSearch").value.trim().toLowerCase();
-      const coreOnly = document.getElementById("pubCoreOnly").checked;
-      const today = new Date(2026, 11, 4);
-      const rows = INTL_PUBS
-        .filter(p => (org === "all" || p.org === org) && (type === "all" || p.type === type) && (topic === "all" || p.topics.includes(topic)) && (!coreOnly || p.core))
-        .filter(p => !q || `${p.title} ${p.desc} ${p.org} ${p.type} ${p.topics.join(" ")}`.toLowerCase().includes(q))
-        .sort((a, b) => b.date.localeCompare(a.date));
-      document.getElementById("pubCount").textContent = `${rows.length} / ${INTL_PUBS.length} ấn phẩm`;
-      const body = document.getElementById("pubTableBody");
-      if (!rows.length) {
-        body.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-500">Không có ấn phẩm phù hợp bộ lọc.</td></tr>`;
-        return;
-      }
-      body.innerHTML = rows.map(p => {
-        const d = p.date.length === 10 ? new Date(p.date) : null;
-        const isNew = d && (today - d) / 86400000 <= 60;
-        return `
-        <tr class="hover:bg-slate-50">
-          <td class="py-2.5 px-3 whitespace-nowrap tabular-nums text-slate-700">${fmtPubDate(p.date)}${isNew ? '<div><span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">Mới</span></div>' : ""}</td>
-          <td class="py-2.5 px-3 whitespace-nowrap"><span class="inline-flex items-center gap-1.5 font-semibold text-slate-800"><span class="w-2 h-2 rounded-full" style="background:${ORG_COLORS[p.org] || "#64748B"}"></span>${p.org}</span></td>
-          <td class="py-2.5 px-3">
-            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="font-semibold text-blue-800 hover:underline">${p.core ? '<span class="text-amber-600" title="Trọng tâm GSATVM">★ </span>' : ""}${p.title} &#8599;</a>
-            <div class="text-slate-600 mt-0.5 leading-relaxed">${p.desc}</div>
-          </td>
-          <td class="py-2.5 px-3 text-slate-700">${p.type}</td>
-          <td class="py-2.5 px-3"><div class="flex flex-wrap gap-1">${p.topics.map(t => `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-700">${t}</span>`).join("")}</div></td>
-        </tr>`;
-      }).join("");
     }
 
     function renderIntlView() {
@@ -2294,26 +2261,18 @@
           <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-800 hover:underline font-medium">Nguồn đối chiếu &#8599;</a>
         </div>`).join("");
 
-      // Watchlist
-      document.getElementById("intlWatchlist").innerHTML = INTL_WATCHLIST.map(w => `
-        <li class="flex items-start gap-2.5 p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-          <span class="w-2 h-2 rounded-full mt-1 shrink-0" style="background:${ORG_COLORS[w.org] || "#64748B"}"></span>
-          <div class="flex-1">
-            <div class="font-medium text-slate-900">${w.org}: ${w.item}</div>
-            <div class="text-[11px] text-slate-500">${w.when}</div>
+      // Ấn phẩm mới nhất & trang Việt Nam
+      document.getElementById("intlOrgCards").innerHTML = INTL_ORGS.map(g => `
+        <div class="rounded-lg border border-slate-200 border-t-4 ${g.color} p-3.5 bg-white flex flex-col gap-2 text-xs">
+          <div class="font-bold text-slate-900">${g.org}</div>
+          <div>
+            <div class="text-[11px] text-slate-500 tabular-nums">${g.latest.date}</div>
+            <a href="${g.latest.url}" target="_blank" rel="noopener noreferrer" class="font-semibold text-blue-800 hover:underline">${g.latest.title} &#8599;</a>
+            <p class="text-slate-600 mt-0.5 leading-relaxed">${g.latest.desc}</p>
           </div>
-        </li>`).join("");
-
-      // Publications library
-      initPubFilters();
-      renderPubLibrary();
-
-      // Links
-      document.getElementById("intlLinks").innerHTML = INTL_LINKS.map(g => `
-        <div class="rounded-lg border border-slate-200 border-t-4 ${g.color} p-3.5 bg-white">
-          <div class="text-xs font-bold text-slate-900 mb-2">${g.org}</div>
-          <ul class="space-y-1.5 text-xs">
-            ${g.items.map(i => `<li><a href="${i.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline">${i.label} &#8599;</a></li>`).join("")}
+          <div class="text-[11px] text-slate-500"><span class="font-medium text-slate-600">Kỳ tiếp theo:</span> ${g.next}</div>
+          <ul class="mt-auto pt-2 border-t border-slate-100 space-y-1">
+            ${g.links.map(i => `<li><a href="${i.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline">${i.label} &#8599;</a></li>`).join("")}
           </ul>
         </div>`).join("");
     }
@@ -2340,7 +2299,7 @@
 
       // Credit chart
       destroyChart("bankCreditChart");
-      const cr = getSeries("CREDIT_YTD", "1y");
+      const cr = getSeries("CREDIT_YTD", "ytd");
       state.charts.bankCreditChart = new Chart(document.getElementById("bankCreditChart"), {
         type: "line",
         data: {
@@ -2402,16 +2361,37 @@
 
       // Timeline
       const tagColor = t => ({ "Basel III": "bg-blue-50 text-blue-900 border-blue-200", "Tỷ lệ an toàn": "bg-indigo-50 text-indigo-900 border-indigo-200", "Thanh khoản": "bg-sky-50 text-sky-900 border-sky-200", "Nợ xấu": "bg-rose-50 text-rose-900 border-rose-200", "Chất lượng tín dụng": "bg-rose-50 text-rose-900 border-rose-200", "Tái cơ cấu": "bg-amber-50 text-amber-900 border-amber-200" }[t] || "bg-slate-50 text-slate-700 border-slate-200");
-      document.getElementById("bankRegTimeline").innerHTML = BANK_REGS.map(r => `
+      const toDate = d => { const [dd, mm, yy] = d.split("/").map(Number); return new Date(yy, mm - 1, dd); };
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      // Chỉ hiển thị văn bản ban hành trong 12 tháng gần nhất (cuốn chiếu theo ngày xem)
+      const regFrom = new Date(today.getFullYear() - 1, today.getMonth(), today.getDate());
+      const regs = BANK_REGS.filter(r => toDate(r.issued) >= regFrom);
+      document.getElementById("bankRegTimeline").innerHTML = regs.map(r => {
+        const st = CITE_STYLE[r.src.type];
+        let eff = "";
+        if (r.effective) {
+          const inForce = toDate(r.effective) <= today;
+          eff = `<span class="text-[10px] px-1.5 py-0.5 rounded border ${inForce ? "bg-slate-50 text-slate-700 border-slate-200" : "bg-orange-50 text-orange-800 border-orange-200"}">${inForce ? "Hiệu lực từ" : "Sắp hiệu lực"} ${r.effective}</span>`;
+        } else if (r.effNote) {
+          eff = `<span class="text-[10px] px-1.5 py-0.5 rounded border bg-slate-50 text-slate-700 border-slate-200">${r.effNote}</span>`;
+        }
+        const alt = r.alt ? ` <a href="${r.alt.url}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-slate-500 hover:text-blue-800 underline decoration-dotted">${r.alt.name}&nbsp;&#8599;</a>` : "";
+        return `
         <li class="ml-4">
           <span class="absolute -left-[7px] mt-1.5 w-3 h-3 rounded-full bg-white border-2 border-blue-900"></span>
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="font-semibold tabular-nums text-slate-500">${r.date}</span>
+            <span class="font-semibold tabular-nums text-slate-500" title="Ngày ban hành">Ban hành ${r.issued}</span>
+            ${eff}
             <span class="text-[10px] px-1.5 py-0.5 rounded border ${tagColor(r.tag)}">${r.tag}</span>
           </div>
-          <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="block text-sm font-semibold text-slate-900 hover:text-blue-800 mt-0.5">${r.title} &#8599;</a>
+          <p class="text-sm font-semibold text-slate-900 mt-0.5">${r.title}</p>
           <p class="text-xs text-slate-600">${r.body}</p>
-        </li>`).join("");
+          <div class="mt-1 flex flex-wrap items-center gap-1.5">
+            <a href="${r.src.url}" target="_blank" rel="noopener noreferrer" title="${st.tag}: ${r.src.name}" class="cite inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded border ${st.cls} hover:underline"><b>${st.tag}</b> · ${r.src.name}&nbsp;&#8599;</a>${alt}
+            ${r.note ? `<span class="text-[10px] text-slate-400 italic">${r.note}</span>` : ""}
+          </div>
+        </li>`;
+      }).join("");
 
       // Basel roadmap
       document.getElementById("baselHead").innerHTML = `<th class="py-2 px-3 text-left font-semibold">Chỉ tiêu</th>` + BASEL_ROADMAP.dates.map(d => `<th class="py-2 px-2 font-semibold tabular-nums">${d}</th>`).join("");
