@@ -1,424 +1,250 @@
 {
   "schema_version": "1.2",
   "rules_version": "1.1",
-  "snapshot_id": "SNAP-20261211114127",
-  "slot": "2026-12-11-AM",
-  "generated_at": "2026-12-11T11:41:27+07:00",
+  "snapshot_id": "SNAP-20261211153928",
+  "slot": "2026-12-11-PM",
+  "generated_at": "2026-12-11T15:39:28+07:00",
   "last_success_at": null,
-  "previous_snapshot_at": "2026-12-11T11:32:32+07:00",
+  "previous_snapshot_at": "2026-12-11T11:41:27+07:00",
   "status": "partial",
   "stale": true,
   "is_demo": false,
-  "approved_count": 3,
+  "approved_count": 4,
   "source_health_summary": {
-    "total_sources": 48,
-    "ok": 32,
-    "error": 13,
+    "total_sources": 25,
+    "ok": 12,
+    "error": 11,
     "blocked": 2,
-    "not_checked": 1
+    "not_checked": 0
   },
   "source_status": [
     {
-      "source_id": "BLS_ARCH",
-      "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
-      "status": "error",
-      "checked_at": "2026-12-11T07:39:09+07:00",
-      "result": "error",
-      "note": "Bản lưu không mở được. Đã đọc PDF BLS."
-    },
-    {
-      "source_id": "BLS1",
+      "source_id": "BLS",
       "url": "https://www.bls.gov/news.release/pdf/cpi.pdf",
-      "status": "ok",
-      "checked_at": "2026-12-11T07:39:19+07:00",
-      "result": "new",
-      "note": "CPI giảm 0,1% theo tháng, tăng 3,7% theo năm. CPI lõi tăng 0,2% và 2,9% tương ứng. Giá xăng giảm 8,6% theo tháng."
+      "status": "no_new",
+      "checked_at": "2026-12-11T13:58:24+07:00",
+      "result": "no_new",
+      "note": "CPI tháng 11 đã phản biện sáng nay."
     },
     {
-      "source_id": "BTC1",
-      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/19939.-bcgn-03.12.signed.pdf",
+      "source_id": "CTG",
+      "url": "https://www.vietinbank.vn/doanh-nghiep/ty-gia-khdn?t=rate",
       "status": "ok",
-      "checked_at": "2026-12-11T07:37:09+07:00",
+      "checked_at": "2026-12-11T13:58:33+07:00",
       "result": "new",
-      "note": "Lũy kế 03/12 đạt 823.016,8 tỷ đồng, tương ứng 85% kế hoạch Thủ tướng giao. Tăng 47.580,7 tỷ đồng từ mốc 26/11."
-    },
-    {
-      "source_id": "BTC2",
-      "url": "https://vanban.chinhphu.vn/?docid=220556&pageid=27160",
-      "status": "ok",
-      "checked_at": "2026-12-11T07:37:10+07:00",
-      "result": "new",
-      "note": "Công văn 19939/BTC-ĐTPT ngày 09/12/2026 báo cáo lũy kế đến 03/12."
-    },
-    {
-      "source_id": "FOMC1",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2",
-      "status": "ok",
-      "checked_at": "2026-12-11T07:39:09+07:00",
-      "result": "new",
-      "note": "Tăng 25 điểm cơ bản lên 4,00–4,25% trước khi công bố CPI."
-    },
-    {
-      "source_id": "FX1",
-      "url": "https://ca.marketscreener.com/news/dollar-nears-21-month-highs-after-us-inflation-data-ce7850d8d98cf720",
-      "status": "ok",
-      "checked_at": "2026-12-11T07:39:30+07:00",
-      "result": "new",
-      "note": "Chỉ số USD ở 105, tăng 0,4% tại thời điểm bài viết."
-    },
-    {
-      "source_id": "FX2",
-      "url": "https://www.reuters.com/markets/us/view-soft-inflation-report-does-little-reduce-inflation-concerns-2026-12-10/",
-      "status": "ok",
-      "checked_at": "2026-12-11T07:39:30+07:00",
-      "result": "new",
-      "note": "Dự báo theo khảo sát là giảm 0,1% theo tháng. Lợi suất Mỹ 2 năm tăng 6 điểm cơ bản lên 4,84% tại mốc bài viết."
-    },
-    {
-      "source_id": "GOV59",
-      "url": "https://vanban.chinhphu.vn/?docid=220562&pageid=27160",
-      "status": "ok",
-      "checked_at": "2026-12-11T07:34:42+07:00",
-      "result": "new",
-      "note": "Thông tư 59/2026/TT-NHNN sửa đổi biểu phí dịch vụ thanh toán qua NHNN, hiệu lực 09/12/2026."
+      "note": "Mua chuyển khoản 25.927 và bán 26.307 đồng/USD."
     },
     {
       "source_id": "INTL_ADB",
-      "url": "https://www.adb.org/where-we-work/viet-nam/economy",
-      "status": "no_new",
-      "checked_at": "2026-12-11T07:34:20+07:00",
+      "url": "https://www.adb.org/news",
+      "status": "ok",
+      "checked_at": "2026-12-11T12:47:35+07:00",
+      "name": "ADB – tin tức",
+      "group": "intl",
       "result": "no_new",
-      "note": "Dự báo GDP 9,0% năm 2026 và 8,2% năm 2027 đã có ở phiên trước."
+      "note": "Bản lưu 2026-12-10 10:59 UTC. Tin tăng trưởng khu vực 09/12 có trước window.from và đã được xử lý ở run trước; 10/12 không có tin liên quan Việt Nam."
     },
     {
       "source_id": "INTL_AMRO",
       "url": "https://amro-asia.org/",
       "status": "error",
-      "checked_at": "2026-12-11T07:34:03+07:00",
+      "checked_at": "2026-12-11T12:47:35+07:00",
+      "name": "AMRO",
+      "group": "intl",
       "result": "error",
-      "note": "Trang chủ và mục tin không mở được."
-    },
-    {
-      "source_id": "INTL_BCBS",
-      "url": "https://www.bis.org/bcbs/",
-      "status": "no_new",
-      "checked_at": "2026-12-11T07:34:20+07:00",
-      "result": "no_new",
-      "note": "Dự thảo về quản trị rủi ro thanh khoản ngày 08/12 ngoài cửa sổ."
+      "note": "Các mục không ghi ngày nên không xác định được có công bố trong cửa sổ hay không."
     },
     {
       "source_id": "INTL_BIS",
       "url": "https://www.bis.org/press/index.htm",
       "status": "error",
-      "checked_at": "2026-12-11T06:46:10+07:00",
+      "checked_at": "2026-12-11T12:47:35+07:00",
       "name": "BIS/BCBS",
       "group": "intl",
       "result": "error",
       "note": "Lỗi tải trang (client_error)."
     },
     {
-      "source_id": "INTL_BIS",
-      "url": "https://www.bis.org/",
-      "status": "no_new",
-      "checked_at": "2026-12-11T07:33:47+07:00",
-      "result": "no_new",
-      "note": "Phần tin đã đọc có báo cáo quý 07/12, ngoài cửa sổ."
-    },
-    {
-      "source_id": "INTL_BLS",
-      "url": "https://www.bls.gov/news.release/cpi.nr0.htm?ftag=MSF0951a18",
-      "status": "ok",
-      "checked_at": "2026-12-11T06:48:32+07:00",
-      "name": "U.S. Bureau of Labor Statistics – CPI tháng 11/2026",
-      "group": "intl",
-      "result": "new",
-      "note": "Thông cáo CPI tháng 11/2026 công bố 10/12/2026 08:30 ET (20:30 ICT). Bản lưu 2026-12-10 15:33 UTC, sau giờ công bố."
-    },
-    {
       "source_id": "INTL_BOJ",
       "url": "https://www.boj.or.jp/en/whatsnew/index.htm",
       "status": "ok",
-      "checked_at": "2026-12-11T06:49:16+07:00",
+      "checked_at": "2026-12-11T12:47:35+07:00",
       "name": "Bank of Japan – What's new",
       "group": "intl",
-      "result": "new",
-      "note": "Bản lưu 2026-12-10 21:41 UTC. Ngày 9–10/12 chỉ có số liệu thống kê (Money Stock, CGPI tháng 11) và nghiên cứu; không có quyết định chính sách. Họp chính sách 17–18/12."
-    },
-    {
-      "source_id": "INTL_BOJ",
-      "url": "https://www.boj.or.jp/",
-      "status": "ok",
-      "checked_at": "2026-12-11T07:34:21+07:00",
-      "result": "new",
-      "note": "Ngày 10/12 đăng chỉ số giá hàng hóa doanh nghiệp Nhật Bản tháng 11."
+      "result": "no_new",
+      "note": "Bản lưu 2026-12-11 02:40 UTC. 09–11/12 chỉ có số liệu thống kê (Money Stock, CGPI tháng 11, fails) và nghiên cứu; không có quyết định chính sách. Họp 17–18/12."
     },
     {
       "source_id": "INTL_ECB",
       "url": "https://www.ecb.europa.eu/press/pr/html/index.en.html",
       "status": "error",
-      "checked_at": "2026-12-11T06:46:10+07:00",
-      "name": "ECB – thông cáo báo chí",
+      "checked_at": "2026-12-11T12:46:05+07:00",
+      "name": "ECB – thông cáo",
       "group": "intl",
       "result": "error",
-      "note": "Danh sách thông cáo không tải được (chỉ hiện một mục năm 2025). Theo lịch ECB, họp chính sách 16–17/12/2026, ngoài cửa sổ."
-    },
-    {
-      "source_id": "INTL_ECB",
-      "url": "https://www.ecb.europa.eu/",
-      "status": "ok",
-      "checked_at": "2026-12-11T07:33:46+07:00",
-      "result": "new",
-      "note": "Bài phát biểu 09/12 về trí tuệ nhân tạo và rủi ro mật mã, chưa đánh giá định lượng."
+      "note": "Danh sách thông cáo không tải đủ (chỉ thấy mục cũ). Họp chính sách 16–17/12, ngoài cửa sổ."
     },
     {
       "source_id": "INTL_FED",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm",
-      "status": "ok",
-      "checked_at": "2026-12-11T07:34:03+07:00",
-      "result": "new",
-      "note": "Trang thông cáo, đã mở quy tắc vốn 10/12 và quan điểm của bà Cook."
+      "status": "error",
+      "checked_at": "2026-12-11T12:46:05+07:00",
+      "name": "Federal Reserve – thông cáo",
+      "group": "intl",
+      "result": "error",
+      "note": "Bản lưu 2026-12-11 03:36 UTC chỉ có liên kết theo năm, không có danh sách thông cáo nên không kết luận có hay không có tin. Thông cáo quy tắc vốn 10/12 chỉ được mở ở bước phản biện (sau khi đọc CHATGPT_INBOX)."
+    },
+    {
+      "source_id": "INTL_FED",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
+      "status": "no_new",
+      "checked_at": "2026-12-11T13:58:24+07:00",
+      "result": "no_new",
+      "note": "Quy tắc vốn đã ghi sáng nay."
     },
     {
       "source_id": "INTL_FSB",
       "url": "https://www.fsb.org/",
-      "status": "ok",
-      "checked_at": "2026-12-11T06:48:32+07:00",
+      "status": "no_new",
+      "checked_at": "2026-12-11T12:47:35+07:00",
       "name": "FSB",
       "group": "intl",
-      "result": "new",
-      "note": "Bản lưu 2026-12-10 06:43 UTC. Ngày 09/12 có phát biểu khai mạc về token hóa và tin họp Nhóm tư vấn khu vực CIS; không trọng yếu với ngân hàng Việt Nam."
+      "result": "no_new",
+      "note": "Bản lưu 2026-12-10 06:43 UTC. Chỉ có hai mục 09/12 (họp nhóm CIS, phát biểu về token hóa), không trọng yếu; không thấy mục 10–11/12 trong bản lưu."
     },
     {
       "source_id": "INTL_IMF",
-      "url": "https://www.imf.org/en/Countries/VNM",
-      "status": "no_new",
-      "checked_at": "2026-12-11T07:36:04+07:00",
-      "result": "no_new",
-      "note": "Trang quốc gia không cho thấy báo cáo mới trong phần đọc được. Trang gốc lỗi, đã mở /en/home và mục Việt Nam."
+      "url": "https://www.imf.org/en/News",
+      "status": "error",
+      "checked_at": "2026-12-11T12:46:05+07:00",
+      "name": "IMF – tin tức",
+      "group": "intl",
+      "result": "error",
+      "note": "Bản lưu 2026-12-10 19:39 UTC nhưng mục mới nhất là 07/10/2026, trang có vẻ không cập nhật; không kết luận có hay không có tin."
     },
     {
       "source_id": "INTL_PBOC",
       "url": "https://www.pbc.gov.cn/en/3688006/index.html",
       "status": "blocked",
-      "checked_at": "2026-12-11T06:49:16+07:00",
+      "checked_at": "2026-12-11T12:47:50+07:00",
       "name": "PBoC",
       "group": "intl",
       "result": "blocked",
-      "note": "robots.txt chặn truy cập tự động."
-    },
-    {
-      "source_id": "INTL_PBOC",
-      "url": "https://www.pbc.gov.cn/",
-      "status": "error",
-      "checked_at": "2026-12-11T07:36:04+07:00",
-      "result": "error",
-      "note": "Đọc được tiêu đề nhưng thiếu ngày để kiểm chứng trong 48 giờ."
+      "note": "robots.txt chặn truy cập tự động. CPI/PPI tháng 11 của Trung Quốc công bố 09/12 09:30 giờ Bắc Kinh, trước window.from."
     },
     {
       "source_id": "INTL_WB",
       "url": "https://www.worldbank.org/en/country/vietnam",
       "status": "error",
-      "checked_at": "2026-12-11T06:49:16+07:00",
-      "name": "World Bank – trang Việt Nam",
+      "checked_at": "2026-12-11T12:47:35+07:00",
+      "name": "World Bank – Việt Nam",
       "group": "intl",
       "result": "error",
-      "note": "Trang trả bản cũ (ngày trang 28/9/2026), không phản ánh tin tháng 12, không kết luận có hay không có tin. Báo cáo VEU 09/12 đã được xử lý ở các run trước."
+      "note": "Trang trả bản cũ (sửa lần cuối 28/9/2026), không phản ánh tin tháng 12."
     },
     {
-      "source_id": "INTL_WB",
-      "url": "https://www.worldbank.org/en/news/press-release/2026/12/09/viet-nam-set-for-fastest-growth-in-three-decades-wb",
-      "status": "no_new",
-      "checked_at": "2026-12-11T07:33:46+07:00",
-      "result": "no_new",
-      "note": "Thông cáo 09/12 về Việt Nam đã phản ánh trong lượt 09/12."
-    },
-    {
-      "source_id": "JPPI",
-      "url": "https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf",
+      "source_id": "PRESS_VN",
+      "url": "https://baonghean.vn/lai-suat-huy-dong-11122026-mot-ngan-hang-giam-05-diem-phan-tram-o-ky-han-tu-6-den-36-thang-10357726.html",
       "status": "ok",
-      "checked_at": "2026-12-11T07:35:04+07:00",
+      "checked_at": "2026-12-11T12:48:30+07:00",
+      "name": "Báo chí (Người Quan sát, Báo Nghệ An, VietnamNet, Dân Việt, Hànộimới, Công Thương, CafeF, Thời báo Tài chính…)",
+      "group": "press",
       "result": "new",
-      "note": "Tháng 11, giá hàng hóa doanh nghiệp nội địa tăng 0,6% theo tháng và 7,7% theo năm. Giá xuất khẩu theo đồng tiền hợp đồng tăng 0,1% theo tháng."
+      "note": "Có tin năm 2026: phát ngôn Bộ Ngoại giao 10/12 về Hiệp định thương mại đối ứng; VIB giảm lãi suất huy động 11/12; OMO phiên 10/12 bơm ròng 3.171 tỷ đồng (lãi suất 4,5%, lưu hành 179.574 tỷ), lãi suất qua đêm khoảng 4%. Kết luận thanh tra HD SAISON công bố 08/12 và bài trái phiếu ngân hàng (CafeF 08/12) có trước cửa sổ."
     },
     {
-      "source_id": "QD_ERR1",
-      "url": "https://thoibaonganhang.vn/ngan-hang-nang-chuan-an-toan-truoc-yeu-cau-tang-truong-cao-191944.html",
+      "source_id": "REV0",
+      "url": "https://danviet.vn/khan-truong-hoan-tat-thu-tuc-ky-thuat-va-phap-ly-cua-hiep-dinh-thuong-mai-doi-ung-viet-nam--hoa-ky-d1481684.html",
+      "status": "ok",
+      "checked_at": "2026-12-11T13:59:05+07:00",
+      "result": "new",
+      "note": "Đang hoàn thiện thủ tục."
+    },
+    {
+      "source_id": "REV1",
+      "url": "https://hanoimoi.vn/viet-nam-va-hoa-ky-thuc-day-tien-trinh-ky-ket-hiep-dinh-thuong-mai-1770007.html",
       "status": "error",
-      "checked_at": "2026-12-11T07:39:08+07:00",
+      "checked_at": "2026-12-11T13:59:05+07:00",
       "result": "error",
-      "note": "Không mở được URL do Claude dẫn trong phản biện 2601."
+      "note": "Không mở được."
     },
     {
-      "source_id": "QD_ERR2",
-      "url": "https://vn.investing.com/news/economy-news/nganh-ngan-hang-dat-muc-tieu-100-nha-bang-tiem-can-chuan-basel-iii-vao-2030-2783449",
+      "source_id": "REV3",
+      "url": "https://baomoi.com/lai-suat-ngan-hang-hom-nay-11-12-2026-them-ngan-hang-giam-lai-suat-huy-dong-c56728787.epi",
       "status": "error",
-      "checked_at": "2026-12-11T07:39:08+07:00",
+      "checked_at": "2026-12-11T13:59:05+07:00",
       "result": "error",
-      "note": "Không mở được URL do Claude dẫn trong phản biện 2601."
-    },
-    {
-      "source_id": "QD_ERR3",
-      "url": "https://thuonggiaonline.vn/ngan-hang-nha-nuoc-tinh-lap-san-giao-dich-vang-post574998.html",
-      "status": "error",
-      "checked_at": "2026-12-11T07:39:08+07:00",
-      "result": "error",
-      "note": "Không mở được URL do Claude dẫn trong phản biện 2601."
-    },
-    {
-      "source_id": "QD1",
-      "url": "https://thitruongtaichinhtiente.vn/nam-2030-100-ngan-hang-thuong-mai-ap-dung-cac-ty-le-dam-bao-an-toan-tiem-can-chuan-basel-iii-87630.html",
-      "status": "ok",
-      "checked_at": "2026-12-11T07:39:08+07:00",
-      "result": "new",
-      "note": "Bài dẫn mục tiêu đến 2030 áp dụng tỷ lệ an toàn tiệm cận Basel III tại 100% ngân hàng thương mại."
-    },
-    {
-      "source_id": "QD2",
-      "url": "https://thoibaonganhang.vn/nhnn-ban-hanh-ke-hoach-trien-khai-de-an-cai-cach-thi-truong-tai-chinh-191903.html",
-      "status": "ok",
-      "checked_at": "2026-12-11T07:39:20+07:00",
-      "result": "new",
-      "note": "Bài dẫn quyết định 2601 ngày 08/12, mục tiêu thông tin tín dụng ít nhất 75% người trưởng thành."
-    },
-    {
-      "source_id": "QD3",
-      "url": "https://thoibaotaichinhvietnam.vn/den-nam-2030-100-ngan-hang-thuong-mai-tiem-can-chuan-basel-iii-thu-nghiem-tien-ky-thuat-so-208254.html",
-      "status": "ok",
-      "checked_at": "2026-12-11T07:39:20+07:00",
-      "result": "new",
-      "note": "Bài tách nhiệm vụ áp dụng đầy đủ đối với nhóm ngân hàng thương mại cổ phần quy mô lớn."
-    },
-    {
-      "source_id": "SBV59",
-      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/59-nhnn.signed.pdf",
-      "status": "ok",
-      "checked_at": "2026-12-11T07:35:24+07:00",
-      "result": "new",
-      "note": "Thiếu ngoại tệ trên tài khoản tại NHNN để thu phí thì quy đổi phần còn phải thu theo tỷ giá hạch toán ngày thu và ghi nợ tài khoản VND."
-    },
-    {
-      "source_id": "USCAP",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
-      "status": "ok",
-      "checked_at": "2026-12-11T07:34:03+07:00",
-      "result": "new",
-      "note": "Quy tắc vốn có hiệu lực 01/01/2028, có chuyển tiếp. Ngân hàng từ 100 tỷ USD tài sản phải phản ánh lãi lỗ chưa thực hiện của một số chứng khoán vào vốn tự có theo quy định."
-    },
-    {
-      "source_id": "USCOOK",
-      "url": "https://www.federalreserve.gov/aboutthefed/boardmeetings/files/cook-statement-20261210.pdf",
-      "status": "ok",
-      "checked_at": "2026-12-11T07:34:03+07:00",
-      "result": "new",
-      "note": "Bà Cook lo ngại mức giảm yêu cầu vốn tại các ngân hàng lớn. Đây là ý kiến cá nhân về quy tắc."
+      "note": "Không mở được."
     },
     {
       "source_id": "VN_GOV",
       "url": "https://chinhphu.vn/",
       "status": "ok",
-      "checked_at": "2026-12-11T07:34:20+07:00",
-      "result": "new",
-      "note": "Thấy công văn 19939 và Thông tư 59, đã mở hồ sơ và tệp ký."
-    },
-    {
-      "source_id": "VN_HNX",
-      "url": "https://www.tt.hnx.vn/vi-vn/m-trai-phieu/dau-thau-va-ket-qua-dau-thau.html",
-      "status": "not_checked",
-      "checked_at": "2026-12-11T06:49:16+07:00",
-      "name": "HNX",
+      "checked_at": "2026-12-11T12:46:05+07:00",
+      "name": "Cổng TTĐT Chính phủ",
       "group": "vn",
-      "result": "not_checked",
-      "note": "Không kiểm trong phiên (các phiên trước lỗi robots.txt)."
+      "result": "no_new",
+      "note": "Bản lưu lúc 2026-12-11 01:01 UTC. Có Thông tư 59/2026/TT-NHNN và Công văn 19939/BTC-ĐTPT cùng ban hành 09/12 nhưng không xác định được giờ đăng so với window.from (09/12 12:45); hai văn bản đã có trong run MANUAL-2026-12-11-AM-chatgpt nên chỉ xử lý ở phần phản biện. Không có văn bản tiền tệ – ngân hàng mới khác."
     },
     {
       "source_id": "VN_HNX",
       "url": "https://www.hnx.vn/",
       "status": "error",
-      "checked_at": "2026-12-11T07:34:03+07:00",
+      "checked_at": "2026-12-11T13:58:25+07:00",
       "result": "error",
-      "note": "Không mở được cả hai địa chỉ có và không có www."
+      "note": "Không đọc được nội dung."
     },
     {
       "source_id": "VN_HOSE",
       "url": "https://www.hsx.vn/",
       "status": "blocked",
-      "checked_at": "2026-12-11T07:33:47+07:00",
+      "checked_at": "2026-12-11T13:58:25+07:00",
       "result": "blocked",
-      "note": "Trang yêu cầu JavaScript."
+      "note": "Không đọc được nội dung."
     },
     {
       "source_id": "VN_MOF",
       "url": "https://www.mof.gov.vn/",
       "status": "error",
-      "checked_at": "2026-12-11T07:33:46+07:00",
+      "checked_at": "2026-12-11T13:58:25+07:00",
       "result": "error",
-      "note": "Trang chủ không trả nội dung. Đã đọc công văn qua Cổng Chính phủ."
+      "note": "Không đọc được nội dung."
+    },
+    {
+      "source_id": "VN_MOFA",
+      "url": "https://mofa.gov.vn/web/ministry-of-foreign-affairs/spokesperson",
+      "status": "ok",
+      "checked_at": "2026-12-11T12:48:05+07:00",
+      "name": "Bộ Ngoại giao – mục Người phát ngôn",
+      "group": "vn",
+      "result": "new",
+      "note": "Có hai mục ngày 10/12 (dự G20 tại Mỹ; Pháp phê chuẩn EVIPA). Không thấy bản ghi câu trả lời về Hiệp định thương mại đối ứng tại họp báo chiều 10/12; nội dung này chỉ đọc được qua báo chí."
     },
     {
       "source_id": "VN_NSO",
       "url": "https://www.nso.gov.vn/",
       "status": "no_new",
-      "checked_at": "2026-12-11T07:34:20+07:00",
+      "checked_at": "2026-12-11T13:58:33+07:00",
       "result": "no_new",
-      "note": "Báo cáo tháng 11 và CPI đăng 03/12, ngoài cửa sổ."
+      "note": "Bản tháng 11 ngày 03/12 ngoài cửa sổ."
     },
     {
       "source_id": "VN_SBV",
-      "url": "https://sbv.gov.vn/vi/trang-chu",
-      "status": "ok",
-      "checked_at": "2026-12-11T07:34:20+07:00",
-      "result": "new",
-      "note": "Mục dự thảo quản lý ngoại hối 10/12. Báo cáo tuần mới nhất thấy là 23–27/11."
-    },
-    {
-      "source_id": "VN_TBNH",
-      "url": "https://thoibaonganhang.vn/tp-ho-chi-minh-tien-gui-ngoai-te-cao-hon-du-no-cho-vay-191918.html",
-      "status": "ok",
-      "checked_at": "2026-12-11T07:35:15+07:00",
-      "result": "new",
-      "note": "Dư nợ xuất khẩu TP.HCM tháng 10 qua báo chí, chưa tìm thấy bản thống kê gốc."
-    },
-    {
-      "source_id": "VN_TPHCM",
-      "url": "https://tphcm.baochinhphu.vn/tin-dung-xuat-khau-tai-tphcm-tang-truong-tich-cuc-101261209224953036.htm",
-      "status": "error",
-      "checked_at": "2026-12-11T07:37:00+07:00",
-      "result": "error",
-      "note": "Chỉ có trích đoạn tin tín dụng xuất khẩu, mở toàn văn lỗi."
+      "url": "https://www.sbv.gov.vn/vi/trang-chu",
+      "status": "no_new",
+      "checked_at": "2026-12-11T12:46:05+07:00",
+      "name": "Ngân hàng Nhà nước – trang chủ",
+      "group": "vn",
+      "result": "no_new",
+      "note": "Đọc được. Mục trong cửa sổ (09/12 12:45 – 11/12 12:45): thông cáo Nghị định 436 (10/12) và dự thảo Thông tư ngoại hối với kinh doanh casino (10/12), đều đã có ở các run trước; còn lại là tin đoàn thể. Không có mục ngày 11/12. Ô tỷ giá hiển thị 25.689 (−3), không ghi ngày nên không dùng."
     },
     {
       "source_id": "VN_VBMA",
       "url": "https://vbma.org.vn/",
-      "status": "ok",
-      "checked_at": "2026-12-11T06:49:16+07:00",
-      "name": "VBMA",
-      "group": "vn",
-      "result": "new",
-      "note": "Trang chủ (bản lưu 2026-12-10 06:31 UTC) có mục Kết quả đấu thầu TPCP ngày 09/12/2026; trang chi tiết lỗi robots.txt nên không đọc được số liệu, không đưa thành sự kiện."
-    },
-    {
-      "source_id": "VN_VCCI",
-      "url": "https://vcci.com.vn/tin-tuc/du-bao-ty-gia-usd-vnd-va-lai-suat-lien-ngan-hang-cung-tang-trong-thang-12",
       "status": "error",
-      "checked_at": "2026-12-11T07:34:03+07:00",
+      "checked_at": "2026-12-11T13:58:25+07:00",
       "result": "error",
-      "note": "Không mở được bài dự báo tỷ giá và lãi suất."
-    },
-    {
-      "source_id": "VN_VNN",
-      "url": "https://vietnamnet.vn/lai-suat-ngan-hang-hom-nay-10-12-2026-tiet-kiem-giam-chung-chi-tien-gui-8-2-2583682.html",
-      "status": "ok",
-      "checked_at": "2026-12-11T07:34:42+07:00",
-      "result": "new",
-      "note": "Tin lãi suất MBV. Thiếu biểu gốc trong cửa sổ, không suy rộng hệ thống."
-    },
-    {
-      "source_id": "VN_VTC",
-      "url": "https://amp.vtcnews.vn/vi-sao-du-no-cho-vay-xuat-khau-o-tp-hcm-tang-dot-bien-gan-90-ar1056459.html",
-      "status": "ok",
-      "checked_at": "2026-12-11T07:35:06+07:00",
-      "result": "new",
-      "note": "Cùng dẫn NHNN khu vực 2, không phải xác nhận độc lập."
+      "note": "Không đọc được nội dung."
     }
   ],
   "events": [
@@ -728,6 +554,89 @@
       ],
       "nature": "fact",
       "ai_inference": "Áp lực tỷ giá có điều kiện, chưa chứng minh thiếu thanh khoản."
+    },
+    {
+      "event_id": "EVT-64A79A3CB1",
+      "version": "v1",
+      "title": "CPI Mỹ tháng 11/2026 giảm 0,1% so với tháng trước; tăng 3,7% so với cùng kỳ, lạm phát cơ bản 2,9%",
+      "region": "INTL",
+      "event_date": "2026-12-10",
+      "fact": "Ngày 10/12/2026 (08:30 giờ miền Đông Mỹ, 20:30 giờ Việt Nam), Cục Thống kê Lao động Mỹ công bố CPI-U tháng 11/2026 giảm 0,1% so với tháng trước (đã điều chỉnh mùa vụ) và tăng 3,7% so với cùng kỳ (chưa điều chỉnh). CPI loại trừ lương thực và năng lượng tăng 0,2% so với tháng trước và 2,9% so với cùng kỳ. Số liệu công bố một ngày sau khi Fed tăng lãi suất lên 4,00–4,25%.",
+      "sources": [
+        {
+          "source_id": "B1",
+          "name": "U.S. Bureau of Labor Statistics – Consumer Price Index, November 2026",
+          "url": "https://www.bls.gov/news.release/cpi.nr0.htm?ftag=MSF0951a18",
+          "published_date": "2026-12-10",
+          "checked_at": "2026-12-11T06:48:32+07:00",
+          "tier": "primary",
+          "locator": "Đoạn mở đầu thông cáo (All items, All items less food and energy)",
+          "evidence": "CPI-U −0,1% tháng (SA), +3,7% 12 tháng; lõi +0,2% tháng, +2,9% 12 tháng; công bố 10/12/2026 08:30 ET. Bản lưu 2026-12-10 15:33 UTC."
+        }
+      ],
+      "rules_version": "1.1",
+      "final_score": 52,
+      "materiality_band": "Trung bình",
+      "direction": "positive",
+      "confidence": "medium",
+      "approved_at": "2026-12-11T15:39:27+07:00",
+      "public_summary": "Ngày 10/12/2026 (08:30 giờ miền Đông Mỹ, 20:30 giờ Việt Nam), Cục Thống kê Lao động Mỹ công bố CPI-U tháng 11/2026 giảm 0,1% so với tháng trước (đã điều chỉnh mùa vụ) và tăng 3,7% so với cùng kỳ (chưa điều chỉnh). CPI loại trừ lương thực và năng lượng tăng 0,2% so với tháng trước và 2,9% so với cùng kỳ. Số liệu công bố một ngày sau khi Fed tăng lãi suất lên 4,00–4,25%.",
+      "verification": "verified",
+      "expert_required": true,
+      "channels": [
+        {
+          "code": "fx",
+          "direction": "positive",
+          "mechanism": "Lạm phát tổng thể giảm theo tháng làm dịu kỳ vọng Fed tiếp tục tăng lãi suất năm 2027 (SEP trung vị 4,6%), giảm bớt sức ép USD lên tỷ giá USD/VND.",
+          "watch": "DXY, lợi suất UST 2 năm, USD/VND liên ngân hàng, kỳ vọng FedWatch cho tháng 1 và 3/2027"
+        },
+        {
+          "code": "interest",
+          "direction": "positive",
+          "mechanism": "Áp lực phải giữ lãi suất VND cao để bảo vệ chênh lệch lãi suất giảm nhẹ.",
+          "watch": "Lãi suất liên ngân hàng, lãi suất OMO, lãi suất huy động"
+        }
+      ],
+      "horizon": [
+        "short"
+      ],
+      "scores": {
+        "R": 2,
+        "M": 2,
+        "B": 4,
+        "P": 3,
+        "rationale": {
+          "R": "Gián tiếp: tác động tới ngân hàng Việt Nam qua lộ trình Fed, USD và tỷ giá.",
+          "M": "Một kỳ số liệu; tổng thể giảm nhưng lõi vẫn 2,9% và tổng thể 3,7%, chưa đủ thay đổi lộ trình Fed.",
+          "B": "Tác động toàn thị trường qua tỷ giá và mặt bằng lãi suất.",
+          "P": "Số liệu đã công bố; truyền dẫn sang Việt Nam có điều kiện, chưa quan sát."
+        }
+      },
+      "macro_refs": [],
+      "limitations": "Chưa đọc phản ứng thị trường (DXY, UST, FedWatch) sau công bố và chưa có tỷ giá Việt Nam ngày 11/12 (sau cửa sổ). Không đọc các bảng chi tiết của thông cáo.",
+      "source_version": {
+        "run_id": "2026-12-11-AM-claude",
+        "revision": 1,
+        "candidate_id": "claude-20261211am-002",
+        "sha256": "510323fcb0cfcfab9e647733be1c3c4d87f1d03570cfcbe2dcb1d2f58e0f52c9"
+      },
+      "source_basis": "primary",
+      "facts": [
+        {
+          "statement": "CPI-U tháng 11/2026 giảm 0,1% so với tháng 10 (đã điều chỉnh mùa vụ); tăng 3,7% trong 12 tháng (chưa điều chỉnh).",
+          "source_id": "B1"
+        },
+        {
+          "statement": "CPI loại trừ lương thực và năng lượng tăng 0,2% so với tháng trước và 2,9% trong 12 tháng.",
+          "source_id": "B1"
+        },
+        {
+          "statement": "Thông cáo phát hành thứ Năm 10/12/2026 lúc 08:30 ET.",
+          "source_id": "B1"
+        }
+      ],
+      "nature": "fact",
+      "ai_inference": "Lạm phát tổng thể giảm ngay sau quyết định tăng lãi suất có thể làm thị trường giảm xác suất Fed tăng tiếp đầu năm 2027, hỗ trợ việc giá USD tại NHTM giảm ngày 10/12 (run 2026-12-10-PM-claude). Đây là suy luận của AI, không phải dữ kiện."
     }
   ],
   "withdrawn": []
