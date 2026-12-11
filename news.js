@@ -156,6 +156,7 @@
       ${e.channels.length ? `<div class="mt-2 space-y-1">
         ${e.channels.map(c => `<div class="text-[11px] text-slate-700"><span class="inline-block min-w-[9.5rem] font-semibold">${CH[c.code] || c.code}</span> <span class="${DIR_CLS[c.direction]}">${DIR[c.direction]}</span>${c.mechanism ? " — " + c.mechanism : ""}${c.watch ? ` <span class="text-slate-500">· Theo dõi: ${c.watch}</span>` : ""}</div>`).join("")}
       </div>` : ""}
+      ${e.ai_inference ? `<div class="mt-2 text-[11px] text-slate-700 bg-slate-50 border-l-2 border-slate-300" style="padding:6px 10px;border-radius:0 6px 6px 0"><span class="font-semibold text-slate-700">Nhận định của AI — tham khảo, không phải dữ kiện: </span><span class="italic">${e.ai_inference}</span></div>` : ""}
       ${e.limitations ? `<p class="mt-2 text-[11px] text-slate-600"><span class="font-semibold text-slate-700">Giới hạn: </span>${e.limitations}</p>` : ""}
       <details class="mt-3 group">
         <summary class="cursor-pointer text-[11px] text-blue-800 hover:underline select-none">Nguồn, dữ kiện, căn cứ chấm điểm</summary>
@@ -163,7 +164,6 @@
           <div><div class="font-semibold text-slate-700 mb-0.5">Nguồn</div><ol class="list-decimal pl-4 space-y-0.5">${e.sources.map(x => `<li>${link(x.url, x.name)}${x.published_date ? " · công bố " + fmtDate(x.published_date) : ""} · ${x.tier === "primary" ? "nguồn gốc" : "báo chí" + (x.cites ? " (dẫn: " + x.cites + ")" : "")}</li>`).join("")}</ol></div>
           <div><div class="font-semibold text-slate-700 mb-0.5">${NATURE[e.nature] || "Dữ kiện"} — theo nguồn</div>${e.facts.length ? `<ul class="list-disc pl-4 space-y-0.5">${e.facts.map(f => `<li>${f.statement}</li>`).join("")}</ul>` : `<p>${e.fact}</p>`}</div>
           ${press && e.press_check ? `<div class="g3-pressbox rounded border px-2 py-1.5"><div class="font-semibold mb-0.5">${PRESS_LABEL}</div><p>Dữ kiện khớp giữa các nguồn: ${e.press_check.matched_facts.join("; ")}</p><p>Lý do độc lập: ${e.press_check.independence_reason}</p></div>` : ""}
-          ${e.ai_inference ? `<div><div class="font-semibold text-slate-700 mb-0.5">Suy luận của AI (tham khảo, không phải dữ kiện)</div><p class="italic">${e.ai_inference}</p></div>` : ""}
           <div><div class="font-semibold text-slate-700 mb-0.5">Chấm điểm: S = 5×R + 7×M + 4×B + 4×P = 5×${sc.R} + 7×${sc.M} + 4×${sc.B} + 4×${sc.P} = ${e.S}</div>
             <ul class="space-y-0.5"><li><b>R</b> (liên quan) ${sc.R}: ${sc.rationale.R}</li><li><b>M</b> (cường độ) ${sc.M}: ${sc.rationale.M}</li><li><b>B</b> (phạm vi) ${sc.B}: ${sc.rationale.B}</li><li><b>P</b> (hiện thực hóa) ${sc.P}: ${sc.rationale.P}</li></ul></div>
           ${refs.length ? `<div><div class="font-semibold text-slate-700 mb-0.5">Số liệu định kỳ liên quan</div><ul class="space-y-0.5">${refs.map(r => `<li>${r.name}: <b class="tabular-nums">${r.value}${r.unit === "%" ? "%" : " " + r.unit}</b> (${r.period}) · ${link(r.url, `${r.org} ${r.date}`)} · <button type="button" data-jump-table="${r.code}" class="text-blue-800 hover:underline">bảng dữ liệu</button></li>`).join("")}</ul></div>` : ""}
