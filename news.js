@@ -60,22 +60,28 @@
   }
 
   // ---- Khối độ tươi và tình trạng lượt quét (dùng ở Tổng quan và tab Điểm thông tin) ----
-  function freshness(compact) {
+  function freshness(compact, extra) {
     if (!SNAP) return "";
     const h = SNAP.health;
     const bad = SNAP.source_status.filter(s => ["error", "blocked", "not_checked"].includes(s.status));
     const warn = SNAP.stale || SNAP.from_cache || SNAP.too_old;
-    const runTxt = `Lượt quét ${SNAP.slot.replace(/-(AM|PM)$/, m => m === "-AM" ? " (sáng)" : " (chiều)").replace(/^(\d{4})-(\d{2})-(\d{2})/, "$3/$2/$1")}: <strong class="${SNAP.status === "ok" ? "text-emerald-700" : "text-amber-800"}">${RUN[SNAP.status]}</strong>`;
-    const parts = [
-      `Bản tin tạo lúc <strong class="tabular-nums">${fmtTs(SNAP.generated_at)}</strong>`,
-      runTxt,
-      `Cập nhật đầy đủ gần nhất: <span class="tabular-nums">${SNAP.last_success_at ? fmtTs(SNAP.last_success_at) : "chưa có"}</span>`,
-      `Nguồn đọc được: <span class="tabular-nums">${h.ok}/${h.total_sources}</span>${h.error ? ` · lỗi ${h.error}` : ""}${h.blocked ? ` · bị chặn ${h.blocked}` : ""}${h.not_checked ? ` · chưa kiểm tra ${h.not_checked}` : ""}`
-    ];
+    // Dòng chính cho người khai thác: thời điểm bản tin + tình trạng lượt quét gần nhất
+    const slotTxt = SNAP.slot.replace(/^(\d{4})-(\d{2})-(\d{2})-(AM|PM)$/, (m, y, mo, d, hp) => `${hp === "AM" ? "sáng" : "chiều"} ${d}/${mo}`);
+    const runTxt = `Lượt quét ${slotTxt}: <strong class="${SNAP.status === "ok" ? "text-emerald-700" : "text-amber-800"}">${RUN[SNAP.status].toLowerCase()}</strong> (đọc được <span class="tabular-nums">${h.ok}/${h.total_sources}</span> nguồn)`;
+    const main = `Bản tin <strong class="tabular-nums">${fmtTs(SNAP.generated_at)}</strong> · ${runTxt}`;
     let note = "";
     if (warn) note = `<p class="mt-1.5 text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded px-2 py-1" data-fresh="stale">${SNAP.from_cache ? "Đang dùng bản lưu trên trình duyệt. " : ""}${SNAP.stale ? "Lượt quét gần nhất chưa đầy đủ — " : ""}${SNAP.too_old ? "Bản tin đã quá 36 giờ — " : ""}${events().length ? "các điểm tin dưới đây là mục đã duyệt trước đó, <strong>không phải tin mới của lượt này</strong>." : "chưa có điểm tin đã duyệt để hiển thị."}</p>`;
-    const srcNote = bad.length && !compact ? `<p class="mt-1 text-[11px] text-slate-600">Nguồn chưa đọc được: ${bad.map(s => `${s.name || s.source_id} (${SRC[s.status]})`).join("; ")}.</p>` : "";
-    return `<div class="text-[11px] text-slate-600 leading-relaxed" data-fresh="${warn ? "stale" : "fresh"}">${parts.join(" · ")}</div>${note}${srcNote}`;
+    // Chi tiết kỹ thuật (dành cho người quản trị): thu gọn, chỉ ở tab Điểm thông tin
+    let detail = "";
+    if (!compact) {
+      const counts = `${h.error ? `lỗi ${h.error}` : ""}${h.blocked ? `${h.error ? " · " : ""}bị chặn ${h.blocked}` : ""}${h.not_checked ? `${h.error || h.blocked ? " · " : ""}chưa kiểm tra ${h.not_checked}` : ""}`;
+      detail = `<details class="mt-1.5 text-[11px] text-slate-500"><summary class="cursor-pointer text-blue-800 hover:underline">Chi tiết nguồn và bản tin</summary><div class="mt-1 space-y-1 leading-relaxed">`
+        + `<p>Cập nhật đầy đủ gần nhất: <span class="tabular-nums">${SNAP.last_success_at ? fmtTs(SNAP.last_success_at) : "chưa có"}</span>${counts ? ` · ${counts}` : ""}</p>`
+        + (bad.length ? `<p>Nguồn chưa đọc được: ${bad.map(s => `${s.name || s.source_id} (${SRC[s.status]})`).join("; ")}.</p>` : "")
+        + (extra ? `<p>${extra}</p>` : "")
+        + `</div></details>`;
+    }
+    return `<div class="text-[11px] text-slate-600 leading-relaxed" data-fresh="${warn ? "stale" : "fresh"}">${main}</div>${note}${detail}`;
   }
 
   // ---------------------------------------------------------------------------
@@ -201,7 +207,7 @@
     if (!list) return;
     if (!SNAP) { list.innerHTML = `<p class="text-sm text-slate-500">Chưa tải được bản tin đã duyệt.</p>`; if (meta) meta.innerHTML = ""; return; }
     const rows = filtered();
-    if (meta) meta.innerHTML = freshness(false) + `<div class="mt-1 text-[10.5px] text-slate-400">Bản tin ${SNAP.snapshot_id} · quy tắc ${SNAP.rules_version} · hiển thị ${rows.length}/${events().length} điểm tin</div>`;
+    if (meta) meta.innerHTML = freshness(false, `Mã bản tin ${SNAP.snapshot_id} · quy tắc ${SNAP.rules_version}`) + `<div class="mt-1 text-[11px] text-slate-500">Đang hiển thị <span class="tabular-nums">${rows.length}/${events().length}</span> điểm tin</div>`;
     list.innerHTML = rows.length ? rows.map(card).join("")
       : `<div class="bg-white border border-dashed border-slate-300 rounded-xl p-6 text-center text-sm text-slate-500">${events().length ? "Không có điểm tin khớp bộ lọc." : "Bản tin hiện chưa có điểm tin nào được duyệt. Số liệu định kỳ vẫn sử dụng bình thường."}</div>`;
   }
