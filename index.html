@@ -6,7 +6,8 @@
   <meta name="author" content="Nguyễn Công Hùng" />
   <meta name="copyright" content="© 2026 Nguyễn Công Hùng" />
   <title>Vietnam Macro Monitor — Bảng theo dõi kinh tế vĩ mô Việt Nam</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="assets/tw.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
@@ -44,6 +45,11 @@
     .table-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
     .table-scroll::-webkit-scrollbar-track { background: #F1F5F9; }
     .table-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+    /* G3: nhãn nguồn báo chí và ngắt dòng URL dài */
+    .g3-press { background-color: #FFF7ED; color: #9A3412; border-color: #FDBA74; }
+    .g3-pressbox { background-color: #FFF7ED; color: #7C2D12; border-color: #FED7AA; }
+    .g3-break { overflow-wrap: anywhere; word-break: break-word; }
+    #newsList article, #newsStrip, #newsHistory { overflow-wrap: anywhere; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -71,7 +77,7 @@
             <span id="headerStatusText">Kỳ mới nhất: T11/2026 &amp; Q3/2026</span>
           </span>
           <span class="px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-slate-300 tabular-nums">
-            Thu thập: 04/12/2026 09:10 ICT
+            <span id="metaCollected">Dữ liệu mới nhất: —</span>
           </span>
         </div>
       </div>
@@ -81,6 +87,10 @@
         <button type="button" data-tab="overview" class="tab-btn active px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-white/20 whitespace-nowrap">
           Tổng quan
         </button>
+        <button type="button" data-tab="news" class="tab-btn px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-white/15 text-slate-200 hover:bg-white/10 whitespace-nowrap">
+          Điểm thông tin &amp; tác động
+        </button>
+        <span class="hidden sm:inline w-px h-5 bg-white/15 mx-1"></span>
         <button type="button" data-tab="details" class="tab-btn px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-white/15 text-slate-200 hover:bg-white/10 whitespace-nowrap">
           Kinh tế vĩ mô
         </button>
@@ -90,6 +100,7 @@
         <button type="button" data-tab="intl" class="tab-btn px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-white/15 text-slate-200 hover:bg-white/10 whitespace-nowrap">
           Tổ chức quốc tế (IMF, WB…)
         </button>
+        <span class="hidden sm:inline w-px h-5 bg-white/15 mx-1"></span>
         <button type="button" data-tab="table" class="tab-btn px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-white/15 text-slate-200 hover:bg-white/10 whitespace-nowrap">
           Dữ liệu &amp; Nguồn
         </button>
@@ -102,18 +113,30 @@
 
   <!-- Main Content Container -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div id="snapshotBanner" class="space-y-2 mb-4 empty:hidden"></div>
 
     <!-- ==================== VIEW 1: OVERVIEW (SYNTHESIS) ==================== -->
     <section id="view-overview" class="space-y-6">
-      <!-- Risk dashboard -->
+      <!-- Phần II: điểm thông tin (tóm tắt) -->
+      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-1 mb-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wide">Điểm thông tin 48 giờ qua</h2>
+            <p class="text-xs text-slate-500">Tin trong nước và quốc tế đã duyệt, chấm điểm theo bộ nguyên tắc thống nhất. Đánh giá tham khảo, không chính thức; không cộng điểm thành chỉ số hệ thống.</p>
+          </div>
+          <span id="newsStripStamp" class="text-[11px] text-slate-500 tabular-nums shrink-0"></span>
+        </div>
+        <div id="newsStrip"></div>
+      </div>
+
+      <!-- Phần I: chỉ tiêu theo dõi chính -->
       <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-2 mb-4">
           <div>
-            <h2 class="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wide">Bảng tín hiệu an toàn vĩ mô</h2>
-            <p class="text-xs text-slate-500">Tổng hợp từ ba mảng của trang: kinh tế vĩ mô, hệ thống ngân hàng và đánh giá quốc tế. Mức tín hiệu xếp theo tiêu chí tại mục Nguồn &amp; phương pháp, căn cứ ghi kèm từng ô; chỉ để tham khảo.</p>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wide">Chỉ tiêu theo dõi chính (thông tin định kỳ)</h2>
+            <p class="text-xs text-slate-500">Số liệu mới nhất của tám mảng theo dõi, kèm diễn biến và nguồn. Chưa xếp mức tín hiệu cho đến khi bộ ngưỡng định lượng được phê duyệt.</p>
             <div class="flex flex-wrap items-center gap-1.5 text-[10px] mt-1.5"><span class="text-slate-500">Nhãn nguồn:</span><span class="px-1.5 py-0.5 rounded border bg-emerald-50 text-emerald-800 border-emerald-200">Gốc</span><span class="px-1.5 py-0.5 rounded border bg-amber-50 text-amber-800 border-amber-200">Thứ cấp</span><span class="px-1.5 py-0.5 rounded border bg-indigo-50 text-indigo-800 border-indigo-200">Đánh giá</span><button type="button" data-jump-tab="methodology" class="text-blue-800 hover:underline ml-1">Nguyên tắc ghi nguồn &rarr;</button></div>
           </div>
-          <div id="riskSummary" class="flex flex-wrap gap-1.5 shrink-0"></div>
         </div>
         <div id="riskGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3"></div>
       </div>
@@ -137,7 +160,7 @@
           <div class="flex items-start justify-between gap-2 mb-2">
             <div>
               <h3 class="text-sm font-bold text-slate-900">CPI theo tháng (YoY, %)</h3>
-              <p class="text-[11px] text-slate-500">Cục Thống kê, mỗi tháng một báo cáo • Đứt nét: 4,5% • <button type="button" data-jump-table="CPI_YOY_M" class="text-blue-800 hover:underline">Nguồn từng kỳ &rarr;</button></p>
+              <p class="text-[11px] text-slate-500">Cục Thống kê, mỗi tháng một báo cáo • Đứt nét: <span data-target="cpiAvg"></span>% • <button type="button" data-jump-table="CPI_YOY_M" class="text-blue-800 hover:underline">Nguồn từng kỳ &rarr;</button></p>
             </div>
             <button type="button" data-jump-group="inflation" class="text-[11px] text-slate-500 hover:text-blue-800 shrink-0">Phân tích &rarr;</button>
           </div>
@@ -147,7 +170,7 @@
           <div class="flex items-start justify-between gap-2 mb-2">
             <div>
               <h3 class="text-sm font-bold text-slate-900">Tín dụng 2026 so cuối 2025 (%)</h3>
-              <p class="text-[11px] text-slate-500">NHNN (qua báo chí ngành) • Đứt nét: ~15% • <button type="button" data-jump-table="CREDIT_YTD" class="text-blue-800 hover:underline">Nguồn từng kỳ &rarr;</button></p>
+              <p class="text-[11px] text-slate-500">NHNN (qua báo chí ngành) • Đứt nét: ~<span data-target="credit"></span>% • <button type="button" data-jump-table="CREDIT_YTD" class="text-blue-800 hover:underline">Nguồn từng kỳ &rarr;</button></p>
             </div>
             <button type="button" data-jump-tab="banking" class="text-[11px] text-slate-500 hover:text-blue-800 shrink-0">Phân tích &rarr;</button>
           </div>
@@ -171,10 +194,44 @@
     </section>
 
     <!-- ==================== VIEW: BANKING SECTOR ==================== -->
+    <!-- ===================== PHẦN II: ĐIỂM THÔNG TIN & TÁC ĐỘNG ===================== -->
+    <section id="view-news" class="hidden space-y-4">
+      <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wide">Điểm thông tin trong nước &amp; quốc tế</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Quét hai lượt mỗi ngày (khoảng 07:15 và 14:15), phản biện chéo độc lập, người quản trị duyệt từng phiên bản (khoảng 09:00 và 16:00); cửa sổ 48 giờ, tối đa 10 điểm tin mỗi lượt. <strong class="text-slate-700">Đánh giá tham khảo, không phải nhận định chính thức của cơ quan nào.</strong></p>
+            <div id="newsMeta" class="mt-1.5"></div>
+          </div>
+          <button type="button" data-jump-tab="methodology" class="text-[11px] text-blue-800 hover:underline self-start md:self-end">Nguyên tắc chấm điểm &rarr;</button>
+        </div>
+        <div class="mt-3 grid grid-cols-2 lg:grid-cols-5 gap-2">
+          <label class="text-[11px] font-semibold text-slate-600">Thời gian
+            <select id="newsFilterTime" class="mt-1 w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white font-normal">
+              <option value="all">Tất cả trong bản tin</option><option value="24">24 giờ</option><option value="48">48 giờ</option><option value="168">7 ngày</option>
+            </select></label>
+          <label class="text-[11px] font-semibold text-slate-600">Phạm vi
+            <select id="newsFilterScope" class="mt-1 w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white font-normal">
+              <option value="all">Trong nước &amp; quốc tế</option><option value="VN">Trong nước</option><option value="INTL">Quốc tế</option>
+            </select></label>
+          <label class="text-[11px] font-semibold text-slate-600">Mức tác động
+            <select id="newsFilterLevel" class="mt-1 w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white font-normal">
+              <option value="all">Tất cả mức</option>
+            </select></label>
+          <label class="text-[11px] font-semibold text-slate-600">Kênh tác động
+            <select id="newsFilterChannel" class="mt-1 w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white font-normal">
+              <option value="all">Tất cả kênh</option>
+            </select></label>
+          <div class="col-span-2 lg:col-span-1 flex items-end"><button type="button" id="newsFilterReset" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-white hover:bg-slate-50">Bỏ lọc</button></div>
+        </div>
+      </div>
+      <div id="newsList" class="space-y-3"></div>
+    </section>
+
     <section id="view-banking" class="hidden space-y-6">
       <div class="bg-sky-50 border border-sky-200 rounded-xl px-4 py-3 text-xs text-sky-900 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
         <span><strong>Nguồn:</strong> số liệu do NHNN công bố (họp báo, báo cáo sơ kết, thống kê định kỳ), phần lớn được trích qua báo chí ngành. Mỗi chỉ tiêu có nhãn nguồn và liên kết để đối chiếu với sbv.gov.vn.</span>
-        <span class="shrink-0 tabular-nums">Số liệu đến 01/12/2026</span>
+        <span class="shrink-0 tabular-nums" id="bankDataAsOf"></span>
       </div>
 
       <!-- Banking KPI cards -->
@@ -207,8 +264,8 @@
         </div>
         <!-- Prudential ratios vs limits -->
         <div class="lg:col-span-3 bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-900">Tỷ lệ an toàn hệ thống so với giới hạn quy định</h3>
-          <p class="text-xs text-slate-500 mb-3">Số liệu toàn hệ thống tại 30/09/2026; giới hạn áp dụng cho từng ngân hàng</p>
+          <h3 class="text-sm font-bold text-slate-900">Tỷ lệ an toàn hệ thống so với giới hạn và ngưỡng tham chiếu</h3>
+          <p class="text-xs text-slate-500 mb-3">Bình quân hệ thống, ngày số liệu ghi tại từng dòng. Giới hạn áp dụng cho từng ngân hàng; bình quân hệ thống dưới giới hạn không có nghĩa từng ngân hàng tuân thủ.</p>
           <div id="bankRatioBars" class="space-y-4"></div>
         </div>
       </div>
@@ -255,14 +312,14 @@
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-4">
           <div>
             <h2 class="text-sm sm:text-base font-bold text-slate-900">Dự báo &amp; xếp hạng tín nhiệm</h2>
-            <p class="text-xs text-slate-500">Mỗi tổ chức một bản dự báo mới nhất, so với số thực hiện 9T/2026 (+9,01%, Cục Thống kê) • Đơn vị: % thay đổi so với năm trước</p>
+            <p class="text-xs text-slate-500">Mỗi tổ chức một bản dự báo mới nhất, so với số thực hiện <span id="intlActualRef"></span> • Đơn vị: % thay đổi so với năm trước</p>
           </div>
-          <span class="text-[11px] text-slate-500">Cập nhật đến 04/12/2026</span>
+          <span class="text-[11px] text-slate-500" id="intlUpdated"></span>
         </div>
         <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
           <div class="xl:col-span-2">
             <div class="relative h-64"><canvas id="intlForecastChart"></canvas></div>
-            <p class="text-[11px] text-slate-500 mt-2">Thanh: dự báo GDP 2026. Đường đứt nét: tăng trưởng thực tế 9 tháng 2026.</p>
+            <p class="text-[11px] text-slate-500 mt-2">Thanh: dự báo GDP cả năm 2026. Đường đứt nét: thực hiện 9 tháng 2026, chỉ để tham chiếu (khác kỳ, không phải sai số dự báo).</p>
           </div>
           <div class="xl:col-span-3 overflow-x-auto table-scroll">
             <table class="w-full min-w-[620px] text-left border-collapse text-xs">
@@ -362,7 +419,7 @@
             <p class="text-xs text-slate-500">Quan sát tương quan và độ trễ giữa hai chuỗi chỉ tiêu kiểm chứng cùng kỳ.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <select id="overlayPresetSelect" class="px-3 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white font-medium text-slate-800">
+            <select id="overlayPresetSelect" class="w-full sm:w-auto max-w-full px-3 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white font-medium text-slate-800">
               <option value="cpi_yoy_mom">CPI YoY (%) vs CPI MoM (%) — Năm 2026</option>
               <option value="cpi_vs_core">CPI bình quân YTD (%) vs Lạm phát cơ bản YTD (%)</option>
               <option value="fdi_reg_disb">FDI Đăng ký (tỷ USD) vs FDI Thực hiện (tỷ USD)</option>
@@ -383,10 +440,10 @@
       <!-- CPI Seasonality Heatmap + Period Comparator -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <!-- CPI YoY Heatmap -->
-        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm min-w-0">
           <div class="mb-3">
-            <h3 class="text-sm font-bold text-slate-900">Bảng nhiệt lạm phát CPI YoY theo tháng (2025–2026)</h3>
-            <p class="text-xs text-slate-500">Trực quan hóa tính mùa vụ và vùng đỉnh/đáy lạm phát; tháng 12/2026 chưa công bố.</p>
+            <h3 id="cpiHeatmapTitle" class="text-sm font-bold text-slate-900">Bảng nhiệt lạm phát CPI YoY theo tháng</h3>
+            <p id="cpiHeatmapNote" class="text-xs text-slate-500">Trực quan hóa tính mùa vụ và vùng đỉnh/đáy lạm phát.</p>
           </div>
           <div class="overflow-x-auto table-scroll">
             <table class="w-full text-center border-collapse text-[11px]">
@@ -507,6 +564,12 @@
         </div>
       </div>
 
+      <div id="newsHistoryBlock" class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm scroll-mt-32">
+        <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wide mb-1">Lịch sử điểm thông tin &amp; trạng thái nguồn</h2>
+        <p class="text-xs text-slate-500 mb-3">Chỉ gồm mục đã duyệt và mục đã thu hồi (kèm lý do); trạng thái từng nguồn của lượt quét gần nhất.</p>
+        <div id="newsHistory"></div>
+      </div>
+
       <div id="methodologyBlock" class="pt-2 scroll-mt-32">
         <div class="flex items-center gap-3 mb-1"><h2 class="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wide whitespace-nowrap">Nguồn &amp; phương pháp</h2><div class="flex-1 border-t border-slate-200"></div></div>
         <p class="text-xs text-slate-500 mb-4">Danh mục nguồn, nguyên tắc ghi nguồn, lịch sử điều chỉnh và định nghĩa chỉ tiêu.</p>
@@ -570,6 +633,7 @@
             <li><strong>Gắn nguồn ngay tại chỗ:</strong> nhãn nguồn đặt ngay sau con số hoặc nhận định mà nó chứng minh, không gom thành danh sách chung.</li>
             <li><strong>Ghi ngày công bố</strong> của văn bản nguồn trên mỗi nhãn; di chuột vào nhãn để xem tên đầy đủ của văn bản.</li>
             <li><strong>Ghi đúng như nguồn:</strong> giữ nguyên độ chính xác và cách diễn đạt của nguồn (ví dụ nguồn ghi 14,4% thì không ghi 14,40%).</li>
+            <li><strong>Một nguồn dữ liệu:</strong> mọi con số trên trang đọc từ tệp data.js; sửa một bản ghi thì thẻ, biểu đồ, bảng tín hiệu, nhận định, bản tin và bảng dữ liệu cùng đổi. Mức tín hiệu và câu đánh giá của tổ chức chỉ đổi khi người phụ trách duyệt.</li>
             <li><strong>Chuỗi số liệu nhiều kỳ:</strong> mỗi kỳ có nguồn riêng, tra trong tab Dữ liệu &amp; Nguồn (nút “Nguồn từng kỳ” dưới mỗi biểu đồ).</li>
             <li><strong>Đối chiếu trước khi đăng:</strong> mọi số liệu trên trang Tổng quan được đối chiếu với nội dung nguồn tại ngày cập nhật.</li>
           </ul>
@@ -583,22 +647,24 @@
           <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
             <div class="font-bold text-slate-900 mb-1.5">Cấu trúc các tab</div>
             <ul class="space-y-1 text-slate-600 list-disc pl-4">
-              <li><strong>Tổng quan:</strong> tổng hợp tín hiệu và nhận định từ ba mảng.</li>
+              <li><strong>Tổng quan:</strong> điểm thông tin 48 giờ qua, chỉ tiêu theo dõi chính và nhận định.</li>
+              <li><strong>Điểm thông tin &amp; tác động:</strong> tin trong nước, quốc tế quét hai lần/ngày, chấm điểm tác động; lọc theo thời gian, phạm vi, mức, kênh.</li>
               <li><strong>Kinh tế vĩ mô:</strong> tăng trưởng &amp; cầu nội địa, lạm phát, đối ngoại &amp; tỷ giá (Cục Thống kê); kèm công cụ phân tích.</li>
               <li><strong>Ngân hàng:</strong> tín dụng, huy động, nợ xấu, thanh khoản, lãi suất; văn bản điều hành 12 tháng gần nhất (NHNN).</li>
               <li><strong>Tổ chức quốc tế:</strong> dự báo &amp; xếp hạng; khuyến nghị theo chủ đề; ấn phẩm mới nhất mỗi tổ chức.</li>
-              <li><strong>Dữ liệu &amp; Nguồn:</strong> toàn bộ bản ghi kèm nguồn, xuất CSV; nguồn &amp; phương pháp.</li>
+              <li><strong>Dữ liệu &amp; Nguồn:</strong> toàn bộ bản ghi kèm nguồn, xuất CSV; lịch sử điểm tin, đính chính, trạng thái nguồn; nguồn &amp; phương pháp.</li>
               <li><strong>Phạm vi thời gian:</strong> biểu đồ 24 tháng gần nhất; số liệu cũ hơn chỉ lưu trong bảng dữ liệu.</li>
             </ul>
           </div>
           <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
-            <div class="font-bold text-slate-900 mb-1.5">Mức tín hiệu trên Bảng tín hiệu an toàn vĩ mô</div>
-            <ul class="space-y-1.5 text-slate-600">
-              <li><span class="inline-block w-2 h-2 rounded-full bg-rose-600 mr-1.5"></span><strong>Rủi ro cao:</strong> chỉ tiêu vượt/áp sát giới hạn, hoặc từ hai nguồn đánh giá độc lập trở lên cùng cảnh báo.</li>
-              <li><span class="inline-block w-2 h-2 rounded-full bg-amber-500 mr-1.5"></span><strong>Cần theo dõi:</strong> xu hướng xấu đi hoặc áp sát ngưỡng tham chiếu, chưa vượt.</li>
-              <li><span class="inline-block w-2 h-2 rounded-full bg-emerald-600 mr-1.5"></span><strong>Thuận lợi:</strong> diễn biến cải thiện được xác nhận bởi nguồn bên ngoài.</li>
+            <div class="font-bold text-slate-900 mb-1.5">Nguyên tắc đánh giá tác động của điểm thông tin</div>
+            <ul class="space-y-1 text-slate-600 list-disc pl-4">
+              <li>Mỗi điểm tin chấm bốn tiêu chí từ 0 đến 5: liên quan (R), độ lớn (M), độ rộng (B), độ bền (P). <strong>S = 5R + 7M + 4B + 4P</strong>, thang 0–100.</li>
+              <li>Mức: 0–19 không đáng kể; 20–39 thấp; 40–59 trung bình; 60–79 cao; 80–100 rất cao. R = 0 hoặc M = 0 thì loại.</li>
+              <li>Thiếu căn cứ thì để trống điểm (không ghi 0). Độ tin cậy ghi riêng, không trộn vào điểm.</li>
+              <li>Chỉ hiển thị điểm tin đã duyệt; tin chỉ có nguồn thứ cấp chờ xác minh. Không cộng điểm thành chỉ số rủi ro hệ thống.</li>
+              <li>Chỉ tiêu theo dõi định kỳ chưa xếp mức tín hiệu cho đến khi có bộ ngưỡng định lượng được phê duyệt.</li>
             </ul>
-            <p class="text-[11px] text-slate-500 mt-2">Căn cứ xếp mức ghi trong từng ô; chưa dùng bộ ngưỡng định lượng chính thức.</p>
           </div>
           <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
             <div class="font-bold text-slate-900 mb-1.5">Tần suất cập nhật dự kiến</div>
@@ -639,1803 +705,13 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2 text-xs text-slate-500">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
         <span class="font-semibold text-slate-700">© 2026 Nguyễn Công Hùng. Bảo lưu mọi quyền đối với phần biên soạn, tổng hợp, nhận định và thiết kế trang.</span>
-        <span class="tabular-nums">Cập nhật: 04/12/2026</span>
+        <span class="tabular-nums" id="footerUpdated"></span>
       </div>
-      <p class="text-[11px] leading-relaxed">Số liệu, báo cáo và ấn phẩm được dẫn thuộc quyền của các cơ quan, tổ chức công bố (Cục Thống kê, NHNN, IMF, World Bank, ADB, AMRO và các hãng xếp hạng); trang chỉ tóm lược, ghi nguồn và liên kết tới bản gốc. Đây là trang thông tin cá nhân, không phản ánh quan điểm chính thức của bất kỳ cơ quan, tổ chức nào và không phải khuyến nghị đầu tư. Thư viện mã nguồn mở sử dụng: Tailwind CSS, Chart.js (giấy phép MIT).</p>
+      <p class="text-[11px] leading-relaxed">Số liệu, báo cáo và ấn phẩm được dẫn thuộc quyền của các cơ quan, tổ chức công bố (Cục Thống kê, NHNN, IMF, World Bank, ADB, AMRO và các hãng xếp hạng); trang chỉ tóm lược, ghi nguồn và liên kết tới bản gốc. Đây là trang thông tin cá nhân, không phản ánh quan điểm chính thức của bất kỳ cơ quan, tổ chức nào và không phải khuyến nghị đầu tư. Mục Điểm thông tin là đánh giá tham khảo do AI hỗ trợ tổng hợp và người quản trị duyệt, không phải nhận định chính thức. Thư viện mã nguồn mở sử dụng: Tailwind CSS, Chart.js (giấy phép MIT).</p>
     </div>
   </footer>
 
-  <script>
-    // =========================================================================
-    // 1. STRUCTURED VERIFIED DATASET (100% GROUNDED IN OFFICIAL RELEASES)
-    // =========================================================================
-    const COLLECTION_TIME = "04/12/2026 09:10 ICT";
-
-    const URLS = {
-      NSO_Q4_2024_REP: "https://www.nso.gov.vn/bai-top/2025/01/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2024/",
-      NSO_Q4_2024_PR: "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2025/01/thong-cao-bao-chi-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2024/",
-      NSO_Q2_2025: "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2025/07/thong-cao-bao-chi-ve-tinh-hinh-kinh-te-xa-hoi-quy-ii-va-sau-thang-dau-nam-2025/",
-      NSO_T10_2025: "https://www.nso.gov.vn/wp-content/uploads/2025/11/01-Loi-van-T10.2025-final-3.docx",
-      NSO_Q4_2025_PR: "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/01/thong-cao-bao-chi-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2025/",
-      NSO_Q4_2025_REP: "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2025/",
-      NSO_TRADE_2025: "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/ket-qua-hoat-dong-xuat-nhap-khau-hang-hoa-nam-2025-but-pha-ky-luc-va-chuyen-dich-manh-me-sang-cong-nghe-cao/",
-      NSO_CPI_6M_2026: "https://www.nso.gov.vn/wp-content/uploads/2026/07/Tong-quan-CPI-thang-6-quy-II-va-6-thang-dau-nam-2026.pdf",
-      NSO_CPI_TAG: "https://www.nso.gov.vn/tag/cpi-vi/",
-      NSO_CPI_T5_2026: "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/06/chi-so-gia-tieu-dung-chi-so-gia-vang-va-chi-so-gia-do-la-my-thang-nam-va-5-thang-dau-nam-2026/",
-      NSO_CPI_T6_2026: "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/07/thong-cao-bao-chi-ve-tinh-hinh-gia-thang-sau-quy-ii-va-6-thang-dau-nam-2026/",
-      NSO_CPI_T8_2026: "https://www.nso.gov.vn/wp-content/uploads/2026/09/Chi-so-gia-tieu-dung-chi-so-gia-vang-va-chi-so-gia-do-la-My-thang-Tam-va-8-thang-nam-2026.pdf",
-      NSO_CPI_T9_2026: "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-gia-thang-chin-quy-iii-va-9-thang-nam-2026/",
-      NSO_Q3_2026: "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/",
-      VNECON_GDP_9M_2026: "https://vneconomy.vn/9-thang-nam-2026-gdp-tang-901-tien-gan-den-muc-tieu-tang-truong-hai-con-so.htm",
-      NSO_IIP_T4_2026: "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/05/chi-so-san-xuat-cong-nghiep-thang-tu-nam-2026/",
-      NSO_IIP_T5_2026: "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/06/chi-so-san-xuat-cong-nghiep-thang-nam-nam-2026/",
-      NSO_IIP_T6_2026: "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/07/chi-so-san-xuat-cong-nghiep-thang-sau-nam-2026/",
-      NSO_IIP_HUB: "https://www.nso.gov.vn/iip-vi/",
-      NSO_IIP_T8_2026: "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/09/chi-so-san-xuat-cong-nghiep-thang-tam-nam-2026/",
-      NSO_IIP_T9_2026: "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/10/chi-so-san-xuat-cong-nghiep-thang-chin-nam-2026/",
-      NSO_T10_2026: "https://www.nso.gov.vn/bai-top/2026/11/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-va-10-thang-nam-2026/",
-      NSO_T11_2026: "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
-      NHANDAN_CPI_T11_2026: "https://nhandan.vn/chi-so-gia-tieu-dung-11-thang-nam-2026-tang-444-post1007250.html",
-      TCTC_CPI_T10_2026: "https://tapchikinhtetaichinh.vn/bo-tai-chinh-du-bao-cpi-nam-2026-tang-4-5-4-7-de-xuat-cac-giai-phap-kiem-soat-gia-cuoi-nam-171934.html",
-      BAODAUTHAU_CREDIT: "https://baodauthau.vn/den-20112026-tang-truong-tin-dung-dat-1363-post214392.html",
-      VIETNAMBIZ_CREDIT: "https://vietnambiz.vn/nhnn-tang-truong-tin-dung-den-cuoi-thang-11-dat-144-2026122214133130.htm",
-      VNFINANCE_FX: "https://vietnamfinance.vn/ty-gia-tiep-tuc-len-muc-cao-ky-luc-nhnn-phat-tin-hieu-san-sang-can-thiep-d154631.html",
-      // SBV / banking (official SBV releases, mostly via sector press)
-      SBV_HOME: "https://sbv.gov.vn",
-      SBV_STAT_CALENDAR: "https://www.sbv.gov.vn/documents/20117/4181165/Lich_pho_bien_thong_tin_thong_ke_2026_gui_VP-4DA2_c664e5d7%20(7).pdf.pdf/1f6b7cf3-8723-928d-4fba-a4410ebb505f",
-      SBV_KEY_RATIOS: "https://www.sbv.gov.vn/vi/web/sbv_portal/w/sbv621813",
-      SBV_VBPL: "https://vbpl.vn/nganhangnhanuoc/Pages/home.aspx",
-      SBV_TCNH: "https://tapchinganhang.gov.vn",
-      VNBA_BULLETIN: "https://vnba.org.vn/vi/ban-tin-kinh-te-tai-chinh-tien-te-tuan-4-thang-11-2026-24466.htm",
-      SBV_Q3_2026_BRIEF: "https://thitruongtaichinhtiente.vn/print/86122.html",
-      QD1123_TEXT: "https://luatvietnam.vn/tai-chinh/quyet-dinh-1123-qd-nhnn-2023-lai-suat-cho-vay-qua-dem-va-cho-vay-bu-dap-thieu-hut-von-255980-d1.html",
-      SBV_Q3_2026_RATES: "https://tapchicongthuong.vn/ngan-hang-nha-nuoc-viet-nam--tin-dung-tang-toc--lai-suat-cham-lai-giu-the-can-bang-cho-tang-truong-556187.htm",
-      SBV_TA_30_9_2026: "https://thitruongtaichinhtiente.vn/he-thong-to-chuc-tin-dung-cham-moc-30-89-trieu-ty-dong-tai-san-86950.html",
-      SBV_CREDIT_26_10: "https://vietbao.vn/huy-dong-von-tich-cuc-lai-suat-se-giam-them-616063.html",
-      SBV_CREDIT_29_6: "https://nghiencuu.tapchikinhtetaichinh.vn/giai-phap-nang-cao-chat-luong-quan-tri-rui-ro-tin-dung-cua-ngan-hang-thuong-mai-164935.html",
-      SBV_CREDIT_29_7: "https://diendandoanhnghiep.vn/print/10182828.html",
-      SBV_NPL_8_2026: "https://baodauthau.vn/chu-trong-kiem-soat-truoc-ap-luc-no-xau-lan-rong-post212126.html",
-      SBV_NPL_6_2026: "https://nguoiquansat.vn/ngan-hang-xu-ly-hon-141-000-ty-dong-no-xau-trong-nua-dau-nam-310407.html",
-      SBV_NPL_5_2026: "https://vcci.com.vn/news/ngoi-no-no-xau-co-nguy-co-bi-kich-hoat",
-      SBV_RE_CREDIT: "https://vneconomy.vn/tin-dung-bat-dong-san-chiem-2573-du-no-nen-kinh-te.htm",
-      INTERBANK_27_11: "https://nguoiquansat.vn/ngan-hang-nha-nuoc-bom-rong-muc-cao-nhat-ke-tu-nam-2017-330853.html",
-      // Văn bản quy phạm: bản gốc trên Hệ thống văn bản Chính phủ / Công báo
-      TT50_2026: "https://vanban.chinhphu.vn/?pageid=27160&docid=219710",
-      TT50_2026_CB: "https://congbao.chinhphu.vn/van-ban/thong-tu-so-50-2026-tt-nhnn-470632.htm",
-      TT25_2026: "https://vanban.chinhphu.vn/?pageid=27160&docid=218533",
-      TT25_2026_CB: "https://congbao.chinhphu.vn/van-ban/thong-tu-so-25-2026-tt-nhnn-469825.htm",
-      TT40_2026: "https://vanban.chinhphu.vn/?docid=219165&pageid=27160",
-      TT40_2026_CB: "https://congbao.chinhphu.vn/van-ban/thong-tu-so-40-2026-tt-nhnn-470265.htm",
-      ND359_2026: "https://vanban.chinhphu.vn/?docid=219532&pageid=27160",
-      ND359_2026_CB: "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-359-2026-nd-cp-470495.htm",
-      ND05_2026: "https://vanban.chinhphu.vn/?docid=216608&pageid=27160",
-      QD1809_2026_CB: "https://congbao.chinhphu.vn/cong-bao/cong-bao-so-527-ngay-29-09-2026-47490.htm",
-      // Văn bản điều hành / biện pháp không công bố toàn văn: tin chính thức NHNN hoặc báo chí dẫn NHNN
-      CV2342_2026: "https://sbv.gov.vn/en/w/c%C3%A1c-t%E1%BB%95-ch%E1%BB%A9c-t%C3%ADn-d%E1%BB%A5ng-c%E1%BA%A7n-th%E1%BB%B1c-hi%E1%BB%87n-nghi%C3%AAm-c%C3%A1c-bi%E1%BB%87n-ph%C3%A1p-nh%E1%BA%B1m-%E1%BB%95n-%C4%91%E1%BB%8Bnh-m%E1%BA%B7t-b%E1%BA%B1ng-l%C3%A3i-su%E1%BA%A5t-1",
-      VB9608_2026: "https://thitruongtaichinhtiente.vn/print/86370.html",
-      VB9608_VNBUSINESS: "https://vnbusiness.vn/no-xau-gia-tang-nhnn-yeu-cau-khong-ha-chuan-tin-dung.html",
-      FX_SWAP_6M: "https://thitruongtaichinhtiente.vn/print/86833.html",
-      // International organisations
-      IMF_COUNTRY: "https://www.imf.org/en/countries/VNM",
-      IMF_PR_26_361: "https://www.imf.org/en/news/articles/2026/11/13/pr26361-vietnam-imf-staff-completes-2026-article-iv-mission",
-      IMF_DATAMAPPER: "https://www.imf.org/external/datamapper/profile/VNM",
-      WB_COUNTRY: "https://www.worldbank.org/en/country/vietnam",
-      WB_VEU_MAY26_PDF: "https://documents1.worldbank.org/curated/en/099740005122628080/pdf/IDU-2ee874ce-e0c0-462b-9571-99e553ef83c9.pdf",
-      WB_EAP_OCT26_NEWS: "https://vietnamnews.vn/economy/1801368/wb-raises-viet-nam-s-2026-growth-forecast-to-7-4-per-cent-on-strong-ai-related-exports.html",
-      WB_DATA: "https://data.worldbank.org/country/VN",
-      ADB_COUNTRY: "https://www.adb.org/where-we-work/viet-nam/economy",
-      ADB_ADO_SEP26_NEWS: "https://vietnamnet.vn/en/adb-raises-vietnam-s-2026-growth-forecast-to-7-8-2558665.html",
-      ADB_ADO_SEP26_SEA_PDF: "https://www.adb.org/sites/default/files/publication/1174871/developing-southeast-asia-ado-september-2026.pdf",
-      AMRO_ACR_2026: "https://www.amro-asia.org/amros-2026-annual-consultation-report-on-vietnam",
-      AMRO_BLOG_2026: "https://www.amro-asia.org/?p=49058",
-      MOODYS_NOV26: "https://theedgemalaysia.com/node/827690",
-      SP_NEWS: "https://www.hl.co.uk/news/vietnams-infrastructure-push-to-boost-growth-and-deficit-sp-ratings-says",
-      FITCH_JAN26: "https://en.baochinhphu.vn/fitch-ratings-lifts-viet-nams-credit-rating-to-bbb-111260123092954463.htm"
-    };
-
-    const INDICATORS = {
-      GDP_YOY_Q: { code: "GDP_YOY_Q", name: "Tăng trưởng GDP thực (theo quý)", group: "growth", unit: "%", method: "So với cùng kỳ năm trước (YoY, riêng từng quý)", freq: "Quý", desc: "Tốc độ tăng Tổng sản phẩm trong nước (GDP) theo giá so sánh của từng quý riêng lẻ, không cộng dồn lũy kế." },
-      GDP_YOY_CUM: { code: "GDP_YOY_CUM", name: "Tăng trưởng GDP thực (cả năm / lũy kế)", group: "growth", unit: "%", method: "So với cùng kỳ năm trước (YoY, lũy kế/cả năm)", freq: "Lũy kế / Năm", desc: "Tốc độ tăng GDP thực tính chung nhiều quý hoặc cả năm. Lưu tách biệt hoàn toàn với chuỗi từng quý." },
-      CPI_YOY_M: { code: "CPI_YOY_M", name: "CPI tháng (so với cùng kỳ)", group: "inflation", unit: "%", method: "So với cùng kỳ năm trước (YoY)", freq: "Tháng", desc: "Chỉ số giá tiêu dùng (CPI) tháng báo cáo so với cùng tháng năm trước." },
-      CPI_MOM_M: { code: "CPI_MOM_M", name: "CPI tháng (so với tháng trước)", group: "inflation", unit: "%", method: "So với tháng trước (MoM)", freq: "Tháng", desc: "Biến động mặt bằng giá tiêu dùng giữa tháng báo cáo và tháng liền trước." },
-      CPI_YTD_AVG: { code: "CPI_YTD_AVG", name: "CPI bình quân từ đầu năm (YTD)", group: "inflation", unit: "%", method: "Bình quân lũy kế so với cùng kỳ năm trước", freq: "Lũy kế / Năm", desc: "Chỉ số giá tiêu dùng bình quân nhiều tháng đầu năm hoặc cả năm dùng để đối chiếu mục tiêu Quốc hội." },
-      CORE_INF_YTD: { code: "CORE_INF_YTD", name: "Lạm phát cơ bản bình quân (YTD)", group: "inflation", unit: "%", method: "Bình quân lũy kế so với cùng kỳ (loại lương thực, thực phẩm tươi sống, năng lượng, y tế & giáo dục do Nhà nước quản lý)", freq: "Lũy kế / Năm", desc: "Phản ánh xu hướng lạm phát dài hạn gắn với chính sách tiền tệ." },
-      CORE_INF_YOY_M: { code: "CORE_INF_YOY_M", name: "Lạm phát cơ bản tháng (YoY)", group: "inflation", unit: "%", method: "So với cùng kỳ năm trước (YoY)", freq: "Tháng", desc: "Tốc độ tăng lạm phát cơ bản riêng tháng báo cáo so với cùng tháng năm trước." },
-      IIP_YOY_M: { code: "IIP_YOY_M", name: "Chỉ số sản xuất công nghiệp (IIP)", group: "growth", unit: "%", method: "So với cùng kỳ năm trước (YoY)", freq: "Tháng", desc: "Đo lường biến động khối lượng sản xuất của toàn ngành công nghiệp (chế biến chế tạo, điện, nước, khai khoáng)." },
-      RETAIL_YOY_CUM: { code: "RETAIL_YOY_CUM", name: "Tổng mức bán lẻ & DV tiêu dùng (lũy kế)", group: "growth", unit: "%", method: "Danh nghĩa theo giá hiện hành so với cùng kỳ (lũy kế)", freq: "Lũy kế / Năm", desc: "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng theo giá hiện hành tính lũy kế từ đầu năm." },
-      RETAIL_YOY_M: { code: "RETAIL_YOY_M", name: "Tổng mức bán lẻ & DV tiêu dùng (tháng)", group: "growth", unit: "%", method: "Danh nghĩa theo giá hiện hành so với cùng kỳ (tháng)", freq: "Tháng", desc: "Tăng trưởng danh nghĩa tổng mức bán lẻ và dịch vụ tiêu dùng riêng trong tháng báo cáo." },
-      EXPORT_CUM: { code: "EXPORT_CUM", name: "Kim ngạch xuất khẩu (lũy kế/năm)", group: "trade", unit: "tỷ USD", method: "Giá trị lũy kế FOB", freq: "Lũy kế / Năm", desc: "Trị giá xuất khẩu hàng hóa tính theo giá F.O.B." },
-      IMPORT_CUM: { code: "IMPORT_CUM", name: "Kim ngạch nhập khẩu (lũy kế/năm)", group: "trade", unit: "tỷ USD", method: "Giá trị lũy kế CIF", freq: "Lũy kế / Năm", desc: "Trị giá nhập khẩu hàng hóa tính theo giá C.I.F." },
-      TRADE_BAL_CUM: { code: "TRADE_BAL_CUM", name: "Cán cân thương mại (lũy kế/năm)", group: "trade", unit: "tỷ USD", method: "Xuất khẩu trừ Nhập khẩu (cùng phạm vi)", freq: "Lũy kế / Năm", desc: "Số dương là xuất siêu, số âm là nhập siêu." },
-      TRADE_BAL_M: { code: "TRADE_BAL_M", name: "Cán cân thương mại (theo tháng)", group: "trade", unit: "tỷ USD", method: "Xuất khẩu trừ Nhập khẩu riêng tháng", freq: "Tháng", desc: "Cán cân thương mại hàng hóa từng tháng riêng lẻ." },
-      FDI_REG_CUM: { code: "FDI_REG_CUM", name: "Vốn FDI đăng ký (lũy kế)", group: "trade", unit: "tỷ USD", method: "Cấp mới + điều chỉnh + góp vốn mua cổ phần", freq: "Lũy kế / Năm", desc: "Tổng vốn đầu tư nước ngoài đăng ký vào Việt Nam (không gộp với vốn thực hiện)." },
-      FDI_DISB_CUM: { code: "FDI_DISB_CUM", name: "Vốn FDI thực hiện (lũy kế)", group: "trade", unit: "tỷ USD", method: "Vốn giải ngân thực tế lũy kế", freq: "Lũy kế / Năm", desc: "Vốn đầu tư trực tiếp nước ngoài thực hiện tại Việt Nam (không gộp với vốn đăng ký)." },
-      CREDIT_YTD: { code: "CREDIT_YTD", name: "Tăng trưởng tín dụng (so với cuối năm trước)", group: "banking", unit: "%", method: "So với cuối năm liền trước (YTD)", freq: "Đột xuất / Tháng", desc: "Tốc độ tăng dư nợ tín dụng toàn nền kinh tế so với cuối năm 2025 theo thông tin từ NHNN." },
-      DEPOSIT_YTD: { code: "DEPOSIT_YTD", name: "Tăng trưởng huy động vốn (so với cuối năm trước)", group: "banking", unit: "%", method: "So với cuối năm liền trước (YTD)", freq: "Đột xuất / Tháng", desc: "Tốc độ tăng tổng huy động vốn của hệ thống TCTD so với cuối năm 2025 theo thông tin từ NHNN." },
-      NPL_ONBS: { code: "NPL_ONBS", name: "Tỷ lệ nợ xấu nội bảng — toàn hệ thống", group: "banking", unit: "%", method: "Nợ nhóm 3–5 / tổng dư nợ, tại thời điểm", freq: "Tháng", desc: "Tỷ lệ nợ xấu nội bảng của toàn hệ thống TCTD, bao gồm các ngân hàng kiểm soát đặc biệt." },
-      NPL_EX5: { code: "NPL_EX5", name: "Tỷ lệ nợ xấu nội bảng — loại trừ 5 NH đặc biệt", group: "banking", unit: "%", method: "Nợ nhóm 3–5 / tổng dư nợ, tại thời điểm", freq: "Tháng", desc: "Tỷ lệ nợ xấu nội bảng không bao gồm 5 ngân hàng kiểm soát đặc biệt / chuyển giao bắt buộc (VCBNeo, MBV, GPBank, Vikki Bank, SCB)." },
-      LDR_SYS: { code: "LDR_SYS", name: "Tỷ lệ dư nợ cho vay so với tổng tiền gửi (toàn hệ thống)", group: "banking", unit: "%", method: "Theo Thông tư 22/2019/TT-NHNN", freq: "Tháng", desc: "Chỉ tiêu thanh khoản do Cục An toàn hệ thống các TCTD công bố." },
-      SMLR_SYS: { code: "SMLR_SYS", name: "Tỷ lệ vốn ngắn hạn cho vay trung, dài hạn (toàn hệ thống)", group: "banking", unit: "%", method: "Theo Thông tư 22/2019/TT-NHNN", freq: "Tháng", desc: "Rủi ro kỳ hạn; giới hạn tối đa 40% từ 01/07/2026 (Thông tư 25/2026/TT-NHNN)." },
-      TA_SYS: { code: "TA_SYS", name: "Tổng tài sản hệ thống TCTD", group: "banking", unit: "nghìn tỷ đồng", method: "Số dư tại thời điểm", freq: "Tháng", desc: "Tổng tài sản có của các tổ chức tín dụng." },
-      FX_CENTRAL: { code: "FX_CENTRAL", name: "Tỷ giá trung tâm VND/USD", group: "trade", unit: "VND/USD", method: "Mức niêm yết công bố theo ngày", freq: "Ngày", desc: "Tỷ giá trung tâm giữa đồng Việt Nam và đô la Mỹ do Ngân hàng Nhà nước công bố." }
-    };
-
-    // Helper to create structured record
-    function rec(code, period, year, value, status, version, org, pubDate, url, note = "") {
-      return { code, period, year, value, status, version, org, pubDate, collectedAt: COLLECTION_TIME, url, note };
-    }
-
-    const RECORDS = [
-      // GDP Quarterly Standalone (2024–2026)
-      rec("GDP_YOY_Q", "Q1/2024", 2024, 5.98, "Điều chỉnh", "v2", "Cục Thống kê (NSO)", "03/01/2025", URLS.NSO_Q4_2024_REP, "Điều chỉnh từ 5,66% (sơ bộ Q1/2024)"),
-      rec("GDP_YOY_Q", "Q2/2024", 2024, 7.25, "Điều chỉnh", "v2", "Cục Thống kê (NSO)", "03/01/2025", URLS.NSO_Q4_2024_REP),
-      rec("GDP_YOY_Q", "Q3/2024", 2024, 7.43, "Điều chỉnh", "v2", "Cục Thống kê (NSO)", "03/01/2025", URLS.NSO_Q4_2024_REP),
-      rec("GDP_YOY_Q", "Q4/2024", 2024, 7.55, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/01/2025", URLS.NSO_Q4_2024_REP),
-      rec("GDP_YOY_Q", "Q1/2025", 2025, 7.05, "Điều chỉnh", "v2", "Cục Thống kê (NSO)", "06/01/2026", URLS.NSO_Q4_2025_REP),
-      rec("GDP_YOY_Q", "Q2/2025", 2025, 8.16, "Điều chỉnh", "v2", "Cục Thống kê (NSO)", "06/01/2026", URLS.NSO_Q4_2025_REP),
-      rec("GDP_YOY_Q", "Q3/2025", 2025, 8.25, "Điều chỉnh", "v2", "Cục Thống kê (NSO)", "06/01/2026", URLS.NSO_Q4_2025_REP),
-      rec("GDP_YOY_Q", "Q4/2025", 2025, 8.46, "Ước tính", "v1", "Cục Thống kê (NSO)", "06/01/2026", URLS.NSO_Q4_2025_REP),
-      rec("GDP_YOY_Q", "Q1/2026", 2026, 8.15, "Điều chỉnh", "v2", "Cục Thống kê (NSO)", "03/10/2026", URLS.NSO_Q3_2026),
-      rec("GDP_YOY_Q", "Q2/2026", 2026, 8.81, "Điều chỉnh", "v2", "Cục Thống kê (NSO)", "03/10/2026", URLS.NSO_Q3_2026),
-      rec("GDP_YOY_Q", "Q3/2026", 2026, 9.95, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/10/2026", URLS.NSO_Q3_2026),
-
-      // GDP Annual / Cumulative
-      rec("GDP_YOY_CUM", "Năm 2024", 2024, 7.09, "Sơ bộ", "v1", "Cục Thống kê (NSO)", "06/01/2025", URLS.NSO_Q4_2024_PR),
-      rec("GDP_YOY_CUM", "Năm 2025", 2025, 8.02, "Ước tính", "v1", "Cục Thống kê (NSO)", "05/01/2026", URLS.NSO_Q4_2025_PR),
-      rec("GDP_YOY_CUM", "9T/2026", 2026, 9.01, "Nguồn thứ cấp đối chiếu", "v1", "VnEconomy (dẫn NSO)", "03/10/2026", URLS.VNECON_GDP_9M_2026, "Họp báo công bố Cục Thống kê sáng 03/10/2026"),
-
-      // CPI Monthly YoY (2025 full 12M + 2026 11M)
-      rec("CPI_YOY_M", "01/2025", 2025, 3.63, "Ước tính", "v1", "Cục Thống kê (NSO)", "Chưa ghi rõ ngày gốc (trích báo cáo 07/2026)", URLS.NSO_CPI_6M_2026),
-      rec("CPI_YOY_M", "02/2025", 2025, 2.91, "Ước tính", "v1", "Cục Thống kê (NSO)", "Chưa ghi rõ ngày gốc (trích báo cáo 07/2026)", URLS.NSO_CPI_6M_2026),
-      rec("CPI_YOY_M", "03/2025", 2025, 3.13, "Ước tính", "v1", "Cục Thống kê (NSO)", "Chưa ghi rõ ngày gốc (trích báo cáo 07/2026)", URLS.NSO_CPI_6M_2026),
-      rec("CPI_YOY_M", "04/2025", 2025, 3.12, "Ước tính", "v1", "Cục Thống kê (NSO)", "Chưa ghi rõ ngày gốc (trích báo cáo 07/2026)", URLS.NSO_CPI_6M_2026),
-      rec("CPI_YOY_M", "05/2025", 2025, 3.24, "Ước tính", "v1", "Cục Thống kê (NSO)", "Chưa ghi rõ ngày gốc (trích báo cáo 07/2026)", URLS.NSO_CPI_6M_2026),
-      rec("CPI_YOY_M", "06/2025", 2025, 3.57, "Ước tính", "v1", "Cục Thống kê (NSO)", "Chưa ghi rõ ngày gốc (trích báo cáo 07/2026)", URLS.NSO_CPI_6M_2026),
-      rec("CPI_YOY_M", "07/2025", 2025, 3.19, "Ước tính", "v1", "Cục Thống kê (NSO)", "Chưa ghi rõ ngày gốc (trích báo cáo 07/2026)", URLS.NSO_CPI_6M_2026),
-      rec("CPI_YOY_M", "08/2025", 2025, 3.24, "Ước tính", "v1", "Cục Thống kê (NSO)", "Chưa ghi rõ ngày gốc (trích báo cáo 07/2026)", URLS.NSO_CPI_6M_2026),
-      rec("CPI_YOY_M", "09/2025", 2025, 3.38, "Ước tính", "v1", "Cục Thống kê (NSO)", "Chưa ghi rõ ngày gốc (trích báo cáo 07/2026)", URLS.NSO_CPI_6M_2026),
-      rec("CPI_YOY_M", "10/2025", 2025, 3.25, "Ước tính", "v1", "Cục Thống kê (NSO)", "Chưa ghi rõ ngày gốc (trích báo cáo 07/2026)", URLS.NSO_CPI_6M_2026),
-      rec("CPI_YOY_M", "11/2025", 2025, 3.58, "Ước tính", "v1", "Cục Thống kê (NSO)", "Chưa ghi rõ ngày gốc (trích báo cáo 07/2026)", URLS.NSO_CPI_6M_2026),
-      rec("CPI_YOY_M", "12/2025", 2025, 3.48, "Ước tính", "v1", "Cục Thống kê (NSO)", "Chưa ghi rõ ngày gốc (trích báo cáo 07/2026)", URLS.NSO_CPI_6M_2026),
-      rec("CPI_YOY_M", "01/2026", 2026, 2.53, "Ước tính", "v1", "Cục Thống kê (NSO)", "Chưa ghi rõ ngày gốc (trích báo cáo 07/2026)", URLS.NSO_CPI_6M_2026),
-      rec("CPI_YOY_M", "02/2026", 2026, 3.35, "Ước tính", "v1", "Cục Thống kê (NSO)", "Chưa ghi rõ ngày gốc (trích báo cáo 07/2026)", URLS.NSO_CPI_6M_2026),
-      rec("CPI_YOY_M", "03/2026", 2026, 4.65, "Ước tính", "v1", "Cục Thống kê (NSO)", "Chưa ghi rõ ngày gốc (trích báo cáo 07/2026)", URLS.NSO_CPI_6M_2026),
-      rec("CPI_YOY_M", "04/2026", 2026, 5.46, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/05/2026", URLS.NSO_CPI_6M_2026),
-      rec("CPI_YOY_M", "05/2026", 2026, 5.60, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/06/2026", URLS.NSO_CPI_T5_2026),
-      rec("CPI_YOY_M", "06/2026", 2026, 4.69, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/07/2026", URLS.NSO_CPI_T6_2026),
-      rec("CPI_YOY_M", "07/2026", 2026, 4.45, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/08/2026", URLS.NSO_CPI_TAG),
-      rec("CPI_YOY_M", "08/2026", 2026, 4.89, "Ước tính", "v1", "Cục Thống kê (NSO)", "28/08/2026", URLS.NSO_CPI_T8_2026),
-      rec("CPI_YOY_M", "09/2026", 2026, 5.08, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/10/2026", URLS.NSO_CPI_T9_2026),
-      rec("CPI_YOY_M", "10/2026", 2026, 5.09, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/11/2026", URLS.NSO_CPI_TAG),
-      rec("CPI_YOY_M", "11/2026", 2026, 3.14, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/12/2026", URLS.NSO_T11_2026),
-
-      // CPI Monthly MoM (2026) — July intentionally null (unverified national MoM)
-      rec("CPI_MOM_M", "01/2026", 2026, 0.05, "Ước tính", "v1", "Cục Thống kê (NSO)", "Chưa ghi rõ ngày gốc (trích báo cáo 07/2026)", URLS.NSO_CPI_6M_2026),
-      rec("CPI_MOM_M", "02/2026", 2026, 1.14, "Ước tính", "v1", "Cục Thống kê (NSO)", "Chưa ghi rõ ngày gốc (trích báo cáo 07/2026)", URLS.NSO_CPI_6M_2026),
-      rec("CPI_MOM_M", "03/2026", 2026, 1.23, "Ước tính", "v1", "Cục Thống kê (NSO)", "Chưa ghi rõ ngày gốc (trích báo cáo 07/2026)", URLS.NSO_CPI_6M_2026),
-      rec("CPI_MOM_M", "04/2026", 2026, 0.84, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/05/2026", URLS.NSO_CPI_6M_2026),
-      rec("CPI_MOM_M", "05/2026", 2026, 0.29, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/06/2026", URLS.NSO_CPI_T5_2026),
-      rec("CPI_MOM_M", "06/2026", 2026, -0.39, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/07/2026", URLS.NSO_CPI_T6_2026),
-      rec("CPI_MOM_M", "07/2026", 2026, null, "Chưa xác minh", "v1", "Cục Thống kê (NSO)", "Chưa xác định", URLS.NSO_CPI_TAG, "Giữ trống theo quy tắc không điền 0 khi chưa trích được MoM toàn quốc"),
-      rec("CPI_MOM_M", "08/2026", 2026, 0.47, "Ước tính", "v1", "Cục Thống kê (NSO)", "28/08/2026", URLS.NSO_CPI_T8_2026),
-      rec("CPI_MOM_M", "09/2026", 2026, 0.62, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/10/2026", URLS.NSO_CPI_T9_2026),
-      rec("CPI_MOM_M", "10/2026", 2026, 0.20, "Nguồn thứ cấp đối chiếu", "v1", "Tạp chí KTTC (dẫn BTC/NSO)", "09/11/2026", URLS.TCTC_CPI_T10_2026),
-      rec("CPI_MOM_M", "11/2026", 2026, -1.41, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/12/2026", URLS.NSO_T11_2026),
-
-      // CPI YTD Average
-      rec("CPI_YTD_AVG", "Năm 2024", 2024, 3.63, "Sơ bộ", "v1", "Cục Thống kê (NSO)", "06/01/2025", URLS.NSO_Q4_2024_PR),
-      rec("CPI_YTD_AVG", "Năm 2025", 2025, 3.31, "Ước tính", "v1", "Cục Thống kê (NSO)", "05/01/2026", URLS.NSO_Q4_2025_PR),
-      rec("CPI_YTD_AVG", "3T/2026", 2026, 3.51, "Ước tính", "v1", "Cục Thống kê (NSO)", "Chưa ghi rõ ngày gốc", URLS.NSO_CPI_TAG),
-      rec("CPI_YTD_AVG", "4T/2026", 2026, 3.99, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/05/2026", URLS.NSO_CPI_TAG),
-      rec("CPI_YTD_AVG", "5T/2026", 2026, 4.31, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/06/2026", URLS.NSO_CPI_T5_2026),
-      rec("CPI_YTD_AVG", "6T/2026", 2026, 4.38, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/07/2026", URLS.NSO_CPI_T6_2026),
-      rec("CPI_YTD_AVG", "7T/2026", 2026, 4.39, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/08/2026", URLS.NSO_CPI_TAG),
-      rec("CPI_YTD_AVG", "8T/2026", 2026, 4.45, "Ước tính", "v1", "Cục Thống kê (NSO)", "28/08/2026", URLS.NSO_CPI_T8_2026),
-      rec("CPI_YTD_AVG", "9T/2026", 2026, 4.52, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/10/2026", URLS.NSO_CPI_T9_2026),
-      rec("CPI_YTD_AVG", "10T/2026", 2026, 4.57, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/11/2026", URLS.NSO_T10_2026),
-      rec("CPI_YTD_AVG", "11T/2026", 2026, 4.44, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/12/2026", URLS.NSO_T11_2026),
-
-      // Core Inflation YTD & Monthly YoY
-      rec("CORE_INF_YTD", "Năm 2024", 2024, 2.71, "Sơ bộ", "v1", "Cục Thống kê (NSO)", "06/01/2025", URLS.NSO_Q4_2024_PR),
-      rec("CORE_INF_YTD", "Năm 2025", 2025, 3.21, "Ước tính", "v1", "Cục Thống kê (NSO)", "05/01/2026", URLS.NSO_Q4_2025_PR),
-      rec("CORE_INF_YTD", "3T/2026", 2026, 3.63, "Ước tính", "v1", "Cục Thống kê (NSO)", "Chưa ghi rõ ngày gốc", URLS.NSO_CPI_TAG),
-      rec("CORE_INF_YTD", "4T/2026", 2026, 3.89, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/05/2026", URLS.NSO_CPI_TAG),
-      rec("CORE_INF_YTD", "5T/2026", 2026, 4.04, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/06/2026", URLS.NSO_CPI_T5_2026),
-      rec("CORE_INF_YTD", "6T/2026", 2026, 4.12, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/07/2026", URLS.NSO_CPI_T6_2026),
-      rec("CORE_INF_YTD", "7T/2026", 2026, 4.19, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/08/2026", URLS.NSO_CPI_TAG),
-      rec("CORE_INF_YTD", "8T/2026", 2026, 4.24, "Ước tính", "v1", "Cục Thống kê (NSO)", "28/08/2026", URLS.NSO_CPI_T8_2026),
-      rec("CORE_INF_YTD", "9T/2026", 2026, 4.26, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/10/2026", URLS.NSO_CPI_T9_2026),
-      rec("CORE_INF_YTD", "10T/2026", 2026, 4.24, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/11/2026", URLS.NSO_T10_2026),
-      rec("CORE_INF_YTD", "11T/2026", 2026, 4.19, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/12/2026", URLS.NSO_T11_2026),
-      rec("CORE_INF_YOY_M", "12/2024", 2024, 2.85, "Ước tính", "v1", "Cục Thống kê (NSO)", "06/01/2025", URLS.NSO_Q4_2024_PR),
-      rec("CORE_INF_YOY_M", "11/2026", 2026, 3.68, "Nguồn thứ cấp đối chiếu", "v1", "Báo Nhân Dân (dẫn NSO)", "03/12/2026", URLS.NHANDAN_CPI_T11_2026, "MoM giảm 0,11%"),
-
-      // IIP Monthly YoY (2026) — Aug 2026 intentionally null (unverified headline)
-      rec("IIP_YOY_M", "04/2026", 2026, 9.9, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/05/2026", URLS.NSO_IIP_T4_2026),
-      rec("IIP_YOY_M", "05/2026", 2026, 8.8, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/06/2026", URLS.NSO_IIP_T5_2026),
-      rec("IIP_YOY_M", "06/2026", 2026, 12.7, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/07/2026", URLS.NSO_IIP_T6_2026),
-      rec("IIP_YOY_M", "07/2026", 2026, 14.5, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/08/2026", URLS.NSO_IIP_HUB),
-      rec("IIP_YOY_M", "08/2026", 2026, null, "Chưa xác minh", "v1", "Cục Thống kê (NSO)", "03/09/2026", URLS.NSO_IIP_T8_2026, "Trang NSO chỉ công bố chi tiết ngành (chế biến chế tạo +14,6%), chưa trích được chỉ số toàn ngành"),
-      rec("IIP_YOY_M", "09/2026", 2026, 16.7, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/10/2026", URLS.NSO_IIP_T9_2026),
-      rec("IIP_YOY_M", "10/2026", 2026, 15.0, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/11/2026", URLS.NSO_T10_2026),
-      rec("IIP_YOY_M", "11/2026", 2026, 18.6, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/12/2026", URLS.NSO_T11_2026, "MoM +3,6%; lũy kế 11T/2026 +13,0%"),
-
-      // Retail Sales
-      rec("RETAIL_YOY_CUM", "Năm 2024", 2024, 8.9, "Sơ bộ", "v1", "Cục Thống kê (NSO)", "05/01/2026", URLS.NSO_Q4_2025_PR),
-      rec("RETAIL_YOY_CUM", "Năm 2025", 2025, 9.2, "Ước tính", "v1", "Cục Thống kê (NSO)", "05/01/2026", URLS.NSO_Q4_2025_PR, "7.008,9 nghìn tỷ đồng; loại trừ giá +6,7%"),
-      rec("RETAIL_YOY_CUM", "11T/2026", 2026, 13.9, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/12/2026", URLS.NSO_T11_2026, "7.343,0 nghìn tỷ đồng; loại trừ giá +8,4%"),
-      rec("RETAIL_YOY_M", "11/2026", 2026, 16.7, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/12/2026", URLS.NSO_T11_2026, "718,0 nghìn tỷ đồng; MoM +2,3%"),
-
-      // Trade (Exports, Imports, Balance — USD billion)
-      rec("EXPORT_CUM", "Năm 2024", 2024, 405.94, "Điều chỉnh", "v2", "Cục Thống kê (NSO)", "08/01/2026", URLS.NSO_TRADE_2025, "Điều chỉnh từ 405,53 tỷ USD (sơ bộ 01/2025)"),
-      rec("IMPORT_CUM", "Năm 2024", 2024, 380.99, "Điều chỉnh", "v2", "Cục Thống kê (NSO)", "08/01/2026", URLS.NSO_TRADE_2025),
-      rec("TRADE_BAL_CUM", "Năm 2024", 2024, 24.95, "Điều chỉnh", "v2", "Cục Thống kê (NSO)", "08/01/2026", URLS.NSO_TRADE_2025, "Tính từ XK 405,94 - NK 380,99 (sơ bộ +24,77 tỷ USD)"),
-      rec("EXPORT_CUM", "Năm 2025", 2025, 475.00, "Sơ bộ", "v1", "Cục Thống kê (NSO)", "08/01/2026", URLS.NSO_TRADE_2025),
-      rec("TRADE_BAL_CUM", "Năm 2025", 2025, 20.03, "Sơ bộ", "v1", "Cục Thống kê (NSO)", "08/01/2026", URLS.NSO_TRADE_2025),
-      rec("TRADE_BAL_CUM", "10T/2026", 2026, -12.07, "Sơ bộ", "v1", "Cục Thống kê (NSO)", "03/11/2026", URLS.NSO_T10_2026, "Tổng XNK vượt mốc 1.010,55 tỷ USD"),
-      rec("EXPORT_CUM", "11T/2026", 2026, 564.68, "Sơ bộ", "v1", "Cục Thống kê (NSO)", "03/12/2026", URLS.NSO_T11_2026, "+31,0% YoY"),
-      rec("IMPORT_CUM", "11T/2026", 2026, 572.49, "Sơ bộ", "v1", "Cục Thống kê (NSO)", "03/12/2026", URLS.NSO_T11_2026, "+39,5% YoY"),
-      rec("TRADE_BAL_CUM", "11T/2026", 2026, -7.81, "Sơ bộ", "v1", "Cục Thống kê (NSO)", "03/12/2026", URLS.NSO_T11_2026, "Nhập siêu lũy kế (cùng kỳ 2025 xuất siêu 20,63 tỷ USD)"),
-      rec("TRADE_BAL_M", "09/2026", 2026, 1.30, "Sơ bộ", "v1", "Cục Thống kê (NSO)", "03/11/2026", URLS.NSO_T10_2026, "Xuất siêu tháng"),
-      rec("TRADE_BAL_M", "10/2026", 2026, 7.31, "Sơ bộ", "v1", "Cục Thống kê (NSO)", "03/11/2026", URLS.NSO_T10_2026, "Xuất siêu tháng thứ 2 liên tiếp"),
-      rec("TRADE_BAL_M", "11/2026", 2026, 4.24, "Sơ bộ", "v1", "Cục Thống kê (NSO)", "03/12/2026", URLS.NSO_T11_2026, "XK 65,32 tỷ USD; NK 61,08 tỷ USD; tháng thứ 3 liên tiếp xuất siêu"),
-
-      // FDI (Registered vs Disbursed — strictly separated)
-      rec("FDI_REG_CUM", "Năm 2024", 2024, 38.23, "Sơ bộ", "v1", "Cục Thống kê (NSO)", "03/01/2025", URLS.NSO_Q4_2024_REP, "-3,0% YoY"),
-      rec("FDI_REG_CUM", "6T/2025", 2025, 21.52, "Sơ bộ", "v1", "Cục Thống kê (NSO)", "05/07/2025", URLS.NSO_Q2_2025, "+32,6% YoY"),
-      rec("FDI_REG_CUM", "10T/2025", 2025, 31.52, "Sơ bộ", "v1", "Cục Thống kê (NSO)", "06/11/2025", URLS.NSO_T10_2025, "+15,6% YoY"),
-      rec("FDI_REG_CUM", "Năm 2025", 2025, 38.42, "Sơ bộ", "v1", "Cục Thống kê (NSO)", "05/01/2026", URLS.NSO_Q4_2025_PR, "+0,5% YoY"),
-      rec("FDI_REG_CUM", "11T/2026", 2026, 58.11, "Sơ bộ", "v1", "Cục Thống kê / Cục ĐTNN", "03/12/2026", URLS.NSO_T11_2026, "+72,5% YoY (tính đến 30/11/2026)"),
-      rec("FDI_DISB_CUM", "Năm 2024", 2024, 25.35, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/01/2025", URLS.NSO_Q4_2024_REP, "+9,4% YoY"),
-      rec("FDI_DISB_CUM", "Năm 2025", 2025, 27.62, "Ước tính", "v1", "Cục Thống kê (NSO)", "05/01/2026", URLS.NSO_Q4_2025_PR, "+9,0% YoY"),
-      rec("FDI_DISB_CUM", "11T/2026", 2026, 26.80, "Ước tính", "v1", "Cục Thống kê (NSO)", "03/12/2026", URLS.NSO_T11_2026, "+13,6% YoY"),
-
-      // Monetary (Secondary verified sources citing SBV)
-      rec("CREDIT_YTD", "29/06/2026", 2026, 7.73, "Nguồn thứ cấp đối chiếu", "v1", "Tạp chí KTTC (dẫn NHNN)", "07/2026", URLS.SBV_CREDIT_29_6, "Dư nợ khoảng 20,03 triệu tỷ đồng"),
-      rec("CREDIT_YTD", "29/07/2026", 2026, 8.38, "Nguồn thứ cấp đối chiếu", "v1", "Diễn đàn Doanh nghiệp (dẫn NHNN)", "08/2026", URLS.SBV_CREDIT_29_7, "Dư nợ trên 20,15 triệu tỷ đồng"),
-      rec("CREDIT_YTD", "30/09/2026", 2026, 11.59, "Nguồn thứ cấp đối chiếu", "v1", "NHNN (họp báo quý III/2026)", "07/10/2026", URLS.SBV_Q3_2026_BRIEF, "Dư nợ 20,75 triệu tỷ đồng; +16,69% so cùng kỳ"),
-      rec("CREDIT_YTD", "26/10/2026", 2026, 11.94, "Nguồn thứ cấp đối chiếu", "v1", "Vietbao (dẫn NHNN)", "11/2026", URLS.SBV_CREDIT_26_10, "Dư nợ hơn 20,81 triệu tỷ đồng; +16,25% so cùng kỳ"),
-      rec("DEPOSIT_YTD", "26/10/2026", 2026, 11.7, "Nguồn thứ cấp đối chiếu", "v1", "Vietbao (dẫn NHNN)", "11/2026", URLS.SBV_CREDIT_26_10, "Huy động gần 19,73 triệu tỷ đồng"),
-      rec("NPL_ONBS", "31/12/2025", 2025, 3.44, "Nguồn thứ cấp đối chiếu", "v1", "Người Quan sát (dẫn NHNN)", "14/08/2026", URLS.SBV_NPL_6_2026),
-      rec("NPL_ONBS", "31/05/2026", 2026, 3.43, "Nguồn thứ cấp đối chiếu", "v1", "VCCI (dẫn NHNN)", "06/2026", URLS.SBV_NPL_5_2026),
-      rec("NPL_ONBS", "30/06/2026", 2026, 3.31, "Nguồn thứ cấp đối chiếu", "v1", "Người Quan sát (dẫn NHNN)", "14/08/2026", URLS.SBV_NPL_6_2026),
-      rec("NPL_EX5", "31/05/2026", 2026, 1.55, "Nguồn thứ cấp đối chiếu", "v1", "VCCI (dẫn NHNN)", "06/2026", URLS.SBV_NPL_5_2026),
-      rec("NPL_EX5", "31/07/2026", 2026, 1.58, "Nguồn thứ cấp đối chiếu", "v1", "Báo Đấu thầu (dẫn NHNN)", "09/2026", URLS.SBV_NPL_8_2026),
-      rec("NPL_EX5", "31/08/2026", 2026, 1.66, "Nguồn thứ cấp đối chiếu", "v1", "Báo Đấu thầu (dẫn NHNN)", "09/2026", URLS.SBV_NPL_8_2026, "Nợ xấu gộp toàn hệ thống 3,9%"),
-      rec("LDR_SYS", "30/09/2026", 2026, 76.07, "Nguồn thứ cấp đối chiếu", "v1", "Thị trường Tài chính Tiền tệ (dẫn NHNN)", "11/2026", URLS.SBV_TA_30_9_2026),
-      rec("SMLR_SYS", "30/09/2026", 2026, 28.25, "Nguồn thứ cấp đối chiếu", "v1", "Thị trường Tài chính Tiền tệ (dẫn NHNN)", "11/2026", URLS.SBV_TA_30_9_2026),
-      rec("TA_SYS", "30/09/2026", 2026, 30892.302, "Nguồn thứ cấp đối chiếu", "v1", "Thị trường Tài chính Tiền tệ (dẫn NHNN)", "11/2026", URLS.SBV_TA_30_9_2026, "+10,06% so với cuối 2025; vốn điều lệ 1.372.904 tỷ đồng (+7,47%)"),
-      rec("CREDIT_YTD", "20/11/2026", 2026, 13.63, "Nguồn thứ cấp đối chiếu", "v1", "Báo Đấu thầu (dẫn NHNN)", "02/12/2026", URLS.BAODAUTHAU_CREDIT, "Dư nợ toàn nền kinh tế đạt 21,1 triệu tỷ đồng"),
-      rec("CREDIT_YTD", "30/11/2026", 2026, 14.4, "Nguồn thứ cấp đối chiếu", "v1", "VietnamBiz (dẫn NHNN)", "03/12/2026", URLS.VIETNAMBIZ_CREDIT, "Nguồn ghi 14,4% (\"cuối tháng 11\"); phát biểu của Phó Vụ trưởng Vụ Tín dụng các ngành kinh tế NHNN ngày 02/12/2026"),
-      rec("FX_CENTRAL", "03/12/2026", 2026, 25700, "Nguồn thứ cấp đối chiếu", "v1", "VietnamFinance (dẫn NHNN)", "04/12/2026", URLS.VNFINANCE_FX, "Giữ nguyên so với phiên liền trước; vùng cao nhất từ trước đến nay")
-    ];
-
-    const REVISIONS = [
-      {
-        indicator: "GDP thực theo quý (GDP_YOY_Q)",
-        period: "Q1/2024",
-        v1: "5,66% (Sơ bộ — công bố 29/03/2024)",
-        v2: "5,98% (Điều chỉnh — công bố 03/01/2025)",
-        note: "Cục Thống kê rà soát lại số liệu các quý năm 2024 trong Báo cáo Q4/2024; bản gốc v1 vẫn được bảo lưu.",
-        url: URLS.NSO_Q4_2024_REP,
-        urlLabel: "Báo cáo Q4/2024 (NSO)"
-      },
-      {
-        indicator: "Kim ngạch xuất khẩu cả năm (EXPORT_CUM)",
-        period: "Năm 2024",
-        v1: "405,53 tỷ USD (Sơ bộ — công bố 07/01/2025)",
-        v2: "405,94 tỷ USD (Điều chỉnh — công bố 08/01/2026)",
-        note: "Cập nhật theo báo cáo tổng kết xuất nhập khẩu 2025 của Cục Thống kê; cán cân điều chỉnh từ +24,77 lên +24,95 tỷ USD.",
-        url: URLS.NSO_TRADE_2025,
-        urlLabel: "Báo cáo XNK 2025 (NSO)"
-      },
-      {
-        indicator: "IIP toàn ngành tháng 08/2026 (IIP_YOY_M)",
-        period: "08/2026",
-        v1: "Chưa xác minh (null)",
-        v2: "Chưa xác minh (null)",
-        note: "Trang công bố NSO tháng 08/2026 chỉ nêu chi tiết ngành (chế biến chế tạo +14,6%). Hệ thống để trống, không nội suy và không điền 0.",
-        url: URLS.NSO_IIP_T8_2026,
-        urlLabel: "IIP T8/2026 (NSO)"
-      },
-      {
-        indicator: "CPI so với tháng trước 07/2026 (CPI_MOM_M)",
-        period: "07/2026",
-        v1: "Chưa xác minh (null)",
-        v2: "Chưa xác minh (null)",
-        note: "Chưa trích xuất được con số MoM toàn quốc từ trang chỉ mục NSO; biểu đồ hiển thị khoảng trống minh bạch.",
-        url: URLS.NSO_CPI_TAG,
-        urlLabel: "Chuyên mục CPI (NSO)"
-      }
-    ];
-
-    const SOURCES = [
-      { name: "Ngân hàng Nhà nước Việt Nam (sbv.gov.vn)", scope: "Tín dụng, huy động, nợ xấu, tỷ lệ an toàn hệ thống TCTD, lãi suất, văn bản", type: "Ngân hàng trung ương (chính thức; nhiều số liệu trích qua báo chí ngành)", lastChecked: COLLECTION_TIME, url: URLS.SBV_HOME },
-      { name: "Cục Thống kê — Bộ Tài chính (nso.gov.vn)", scope: "GDP, CPI, lạm phát cơ bản, IIP, bán lẻ, XNK, FDI", type: "Cơ quan thống kê quốc gia (chính thức)", lastChecked: COLLECTION_TIME, url: URLS.NSO_T11_2026 },
-      { name: "Quỹ Tiền tệ Quốc tế (IMF)", scope: "Article IV 2026, dữ liệu DataMapper", type: "Tổ chức quốc tế (chính thức)", lastChecked: COLLECTION_TIME, url: URLS.IMF_COUNTRY },
-      { name: "Ngân hàng Thế giới (World Bank)", scope: "Taking Stock 05/2026, EAP Update 10/2026, WDI", type: "Tổ chức quốc tế (chính thức)", lastChecked: COLLECTION_TIME, url: URLS.WB_COUNTRY },
-      { name: "Ngân hàng Phát triển Châu Á (ADB)", scope: "Asian Development Outlook 09/2026", type: "Tổ chức quốc tế (chính thức)", lastChecked: COLLECTION_TIME, url: URLS.ADB_COUNTRY },
-      { name: "AMRO (ASEAN+3)", scope: "Báo cáo tham vấn thường niên Việt Nam 2026", type: "Tổ chức khu vực (chính thức)", lastChecked: COLLECTION_TIME, url: URLS.AMRO_ACR_2026 },
-      { name: "Moody's / S&P / Fitch (qua báo chí)", scope: "Xếp hạng tín nhiệm quốc gia", type: "Hãng xếp hạng (thứ cấp đối chiếu)", lastChecked: COLLECTION_TIME, url: URLS.MOODYS_NOV26 },
-      { name: "Báo Nhân Dân / VnEconomy / Tạp chí KTTC", scope: "Đối chiếu GDP 9T/2026, CPI MoM T10/2026, lạm phát cơ bản T11/2026", type: "Báo chí chính thống (thứ cấp đối chiếu)", lastChecked: COLLECTION_TIME, url: URLS.NHANDAN_CPI_T11_2026 },
-      { name: "Báo Đấu thầu / VietnamBiz / VietnamFinance", scope: "Tăng trưởng tín dụng T11/2026 & tỷ giá trung tâm 03/12/2026", type: "Báo chí chuyên ngành (thứ cấp đối chiếu NHNN)", lastChecked: COLLECTION_TIME, url: URLS.VIETNAMBIZ_CREDIT }
-    ];
-
-
-    // =========================================================================
-    // 1C. BANKING SECTOR (SBV releases)
-    // =========================================================================
-    const BANK_KPIS = [
-      { title: "Tăng trưởng tín dụng", value: "+14,4%", period: "Đến cuối tháng 11/2026, so với cuối 2025", sub: "30/09: +11,59% (20,75 triệu tỷ) • 26/10: +11,94%", src: "VietnamBiz (dẫn NHNN)", url: URLS.VIETNAMBIZ_CREDIT, accent: "border-t-blue-900", status: "Nguồn thứ cấp đối chiếu" },
-      { title: "Tăng trưởng huy động vốn", value: "+11,7%", period: "Đến 26/10/2026, so với cuối 2025", sub: "Gần 19,73 triệu tỷ đồng; tín dụng cùng kỳ +11,94%", src: "Vietbao (dẫn NHNN)", url: URLS.SBV_CREDIT_26_10, accent: "border-t-sky-700", status: "Nguồn thứ cấp đối chiếu" },
-      { title: "Tổng tài sản hệ thống TCTD", value: "30,89 triệu tỷ", period: "Tại 30/09/2026", sub: "+10,06% so cuối 2025 • Vốn điều lệ 1,37 triệu tỷ (+7,47%)", src: "TTTCTT (dẫn NHNN)", url: URLS.SBV_TA_30_9_2026, accent: "border-t-indigo-800", status: "Nguồn thứ cấp đối chiếu" },
-      { title: "Nợ xấu nội bảng", value: "1,66%", period: "31/08/2026, loại trừ 5 NH đặc biệt", sub: "Toàn hệ thống 3,31% (30/06) • Nợ xấu gộp 3,9% (08/2026)", src: "Báo Đấu thầu (dẫn NHNN)", url: URLS.SBV_NPL_8_2026, accent: "border-t-rose-700", status: "Nguồn thứ cấp đối chiếu" },
-      { title: "LDR toàn hệ thống", value: "76,07%", period: "Tại 30/09/2026", sub: "Vốn ngắn hạn cho vay trung, dài hạn: 28,25% (trần 40%)", src: "TTTCTT (dẫn NHNN)", url: URLS.SBV_TA_30_9_2026, accent: "border-t-teal-700", status: "Nguồn thứ cấp đối chiếu" },
-      { title: "Lãi suất tiền gửi bình quân (mới)", value: "6,38%", period: "Giao dịch phát sinh mới, 20/09/2026", sub: "+1,15 đpt so cuối 2025 • 12 tháng nhóm Big4: 5,4% (01/12)", src: "NHNN (họp báo Q3/2026)", url: URLS.SBV_Q3_2026_RATES, accent: "border-t-amber-600", status: "Nguồn thứ cấp đối chiếu" },
-      { title: "Liên ngân hàng & OMO", value: "6,1%", period: "Lãi suất qua đêm, 27/11/2026", sub: "Bơm ròng OMO 120.228 tỷ tuần 23–27/11; phiên 27/11 cao nhất từ 2017", src: "Người Quan sát", url: URLS.INTERBANK_27_11, accent: "border-t-slate-700", status: "Nguồn thứ cấp đối chiếu" },
-      { title: "Tín dụng bất động sản", value: "25,73%", period: "Tỷ trọng trong tổng dư nợ, 31/05/2026", sub: "Nợ xấu tín dụng BĐS 2,3%; nhu cầu tự sử dụng chiếm 51,97%", src: "VnEconomy (dẫn NHNN)", url: URLS.SBV_RE_CREDIT, accent: "border-t-cyan-700", status: "Nguồn thứ cấp đối chiếu" }
-    ];
-
-    // Lãi suất điều hành: căn cứ là văn bản quy định mức lãi suất + xác nhận gần nhất rằng NHNN còn giữ nguyên.
-    // Lãi suất thị trường: dẫn nguồn của đúng phiên/kỳ số liệu.
-    const BANK_RATES = {
-      policy: {
-        basis: { doc: "Quyết định 1123/QĐ-NHNN ngày 16/06/2023, hiệu lực 19/06/2023", src: "qd1123" },
-        confirm: { text: "NHNN tiếp tục giữ nguyên các mức lãi suất điều hành (họp báo quý III/2026, 07/10/2026)", src: "sbvQ3rates" },
-        rows: [
-          { name: "Lãi suất tái cấp vốn", value: "4,5" },
-          { name: "Lãi suất tái chiết khấu", value: "3,0" },
-          { name: "Cho vay qua đêm trong TTĐT liên NH và bù đắp thiếu hụt vốn trong TTBT", value: "5,0" }
-        ]
-      },
-      market: [
-        { name: "OMO kênh cầm cố", value: "4,5", note: "Tuần 23–27/11/2026, kỳ hạn 7–91 ngày", src: "interbank" },
-        { name: "Liên ngân hàng qua đêm", value: "6,1", note: "27/11/2026; 1 tuần 6,20%, 1 tháng 5,5%", src: "interbank" },
-        { name: "Tiền gửi bình quân, giao dịch mới", value: "6,38", note: "20/09/2026; tăng 1,15 điểm % so cuối 2025", src: "sbvQ3rates" }
-      ]
-    };
-
-    const BANK_RATIOS = [
-      { name: "Tỷ lệ dư nợ cho vay / tổng tiền gửi (LDR)", value: 76.07, limit: 85, limitLabel: "Trần 85% (TT 22/2019); 95% khi chuyển sang TT 50/2026", url: URLS.SBV_TA_30_9_2026 },
-      { name: "Vốn ngắn hạn cho vay trung, dài hạn", value: 28.25, limit: 40, limitLabel: "Trần 40% từ 01/07/2026 (TT 25/2026)", url: URLS.TT25_2026 },
-      { name: "Nợ xấu nội bảng (loại trừ 5 NH đặc biệt)", value: 1.66, limit: 3, limitLabel: "Ngưỡng tham chiếu 3%", url: URLS.SBV_NPL_8_2026 }
-    ];
-
-    // Nguyên tắc: (1) sắp theo NGÀY BAN HÀNH, mới nhất lên đầu; (2) ghi đủ ngày ban hành và ngày hiệu lực (nếu có);
-    // (3) văn bản quy phạm dẫn bản gốc (Hệ thống văn bản Chính phủ/Công báo) = "Gốc";
-    // (4) văn bản điều hành/biện pháp không công bố toàn văn dẫn tin NHNN = "Gốc", hoặc báo chí dẫn NHNN = "Thứ cấp".
-    const BANK_REGS = [
-      { issued: "03/11/2026", effective: null, effNote: "Ngày giá trị 09/11/2026",
-        title: "NHNN chào hoán đổi ngoại tệ sang VND kỳ hạn 182 ngày",
-        body: "Quy mô tối đa 2 tỷ USD (khoảng 50.000 tỷ đồng); bổ sung nguồn vốn kỳ hạn dài, bên cạnh OMO và tái cấp vốn.",
-        tag: "Thanh khoản", src: { type: "thucap", name: "Thị trường Tài chính Tiền tệ, dẫn NHNN", url: URLS.FX_SWAP_6M },
-        note: "NHNN chưa đăng toàn văn thông báo; dẫn báo chí." },
-      { issued: "18/10/2026", effective: null,
-        title: "Văn bản 9608/NHNN-CSTT",
-        body: "Yêu cầu TCTD giảm lãi suất nhưng không hạ chuẩn tín dụng, không đánh đổi an toàn lấy tăng trưởng quy mô.",
-        tag: "Chất lượng tín dụng", src: { type: "thucap", name: "Thị trường Tài chính Tiền tệ, dẫn NHNN", url: URLS.VB9608_2026 },
-        note: "Văn bản chỉ đạo nội ngành, không công bố toàn văn." },
-      { issued: "30/09/2026", effective: "01/12/2026",
-        title: "Thông tư 50/2026/TT-NHNN",
-        body: "Bổ sung tỷ lệ an toàn tiệm cận Basel III: trần LDR 95%, lộ trình LCR và NSFR từ 01/10/2028.",
-        tag: "Basel III", src: { type: "goc", name: "Hệ thống văn bản Chính phủ", url: URLS.TT50_2026 }, alt: { name: "Công báo", url: URLS.TT50_2026_CB } },
-      { issued: "18/09/2026", effective: null,
-        title: "Quyết định 1809/QĐ-TTg",
-        body: "Đề án tiếp tục hiện đại hóa hệ thống ngân hàng, xử lý TCTD yếu kém, tăng tiếp cận vốn của doanh nghiệp. NHNN ban hành kế hoạch hành động tại Quyết định 2409/QĐ-NHNN ngày 01/11/2026.",
-        tag: "Tái cơ cấu", src: { type: "goc", name: "Công báo số 527 (29/09/2026)", url: URLS.QD1809_2026_CB } },
-      { issued: "17/09/2026", effective: "06/11/2026",
-        title: "Nghị định 359/2026/NĐ-CP",
-        body: "Hành lang pháp lý mới cho hoạt động của VAMC, phát triển thị trường mua bán nợ.",
-        tag: "Nợ xấu", src: { type: "goc", name: "Hệ thống văn bản Chính phủ", url: URLS.ND359_2026 }, alt: { name: "Công báo", url: URLS.ND359_2026_CB } },
-      { issued: "10/08/2026", effective: "01/11/2026",
-        title: "Thông tư 40/2026/TT-NHNN",
-        body: "Khung an toàn mới cho hơn 1.100 quỹ tín dụng nhân dân, trong đó CAR tối thiểu 8%.",
-        tag: "Tỷ lệ an toàn", src: { type: "goc", name: "Hệ thống văn bản Chính phủ", url: URLS.TT40_2026 }, alt: { name: "Công báo", url: URLS.TT40_2026_CB } },
-      { issued: "22/06/2026", effective: "01/07/2026",
-        title: "Thông tư 25/2026/TT-NHNN",
-        body: "Nâng trần vốn ngắn hạn cho vay trung, dài hạn từ 30% lên 40%; sửa cách tính tổng tiền gửi trong LDR.",
-        tag: "Tỷ lệ an toàn", src: { type: "goc", name: "Hệ thống văn bản Chính phủ", url: URLS.TT25_2026 }, alt: { name: "Công báo", url: URLS.TT25_2026_CB } },
-      { issued: "30/03/2026", effective: null,
-        title: "Công văn 2342/NHNN-CSTT",
-        body: "Yêu cầu TCTD ổn định mặt bằng lãi suất, cân đối nguồn vốn – sử dụng vốn bảo đảm thanh khoản.",
-        tag: "Lãi suất", src: { type: "goc", name: "Cổng thông tin NHNN (tin điều hành)", url: URLS.CV2342_2026 },
-        note: "Tin chính thức của NHNN; toàn văn công văn không công bố." },
-      { issued: "10/01/2026", effective: "15/01/2026",
-        title: "Nghị định 05/2026/NĐ-CP",
-        body: "Tổ chức và hoạt động của Thanh tra ngành Ngân hàng.",
-        tag: "Thanh tra, giám sát", src: { type: "goc", name: "Hệ thống văn bản Chính phủ", url: URLS.ND05_2026 } }
-    ];
-
-    const BASEL_ROADMAP = {
-      dates: ["01/10/2028", "01/10/2029", "01/10/2030", "01/10/2031", "01/10/2032", "01/10/2033"],
-      rows: [
-        { name: "LCR tối thiểu", values: ["50%", "60%", "70%", "80%", "90%", "100%"] },
-        { name: "NSFR tối thiểu", values: ["90%", "95%", "100%", "100%", "100%", "100%"] }
-      ],
-      url: URLS.TT50_2026
-    };
-
-    const BANK_LINKS = [
-      { label: "Cổng thông tin NHNN (sbv.gov.vn)", desc: "Thông cáo, họp báo, số liệu thống kê", url: URLS.SBV_HOME },
-      { label: "Lịch phổ biến thông tin thống kê ngành Ngân hàng 2026 (PDF)", desc: "Kỳ công bố LDR, ROA, ROE, CAR theo loại hình TCTD", url: URLS.SBV_STAT_CALENDAR },
-      { label: "Thống kê một số chỉ tiêu cơ bản (CAR, ROA, ROE)", desc: "Theo loại hình TCTD, công bố theo quý", url: URLS.SBV_KEY_RATIOS },
-      { label: "Cơ sở dữ liệu văn bản pháp luật NHNN", desc: "Thông tư, nghị định mới ban hành", url: URLS.SBV_VBPL },
-      { label: "Tạp chí Ngân hàng", desc: "Cơ quan ngôn luận của NHNN", url: URLS.SBV_TCNH },
-      { label: "Bản tin Kinh tế – Tài chính – Tiền tệ (VNBA)", desc: "Tổng hợp hằng tuần", url: URLS.VNBA_BULLETIN }
-    ];
-
-    // =========================================================================
-    // 1B. INTERNATIONAL ORGANISATIONS — FORECASTS, POLICY MESSAGES, RATINGS
-    // =========================================================================
-    const INTL_FORECASTS = [
-      { org: "IMF", short: "IMF Art.IV 11/26", pub: "Tuyên bố kết thúc đoàn tham vấn Article IV 2026", date: "13/11/2026", gdp26: 9.2, gdp27: 8.9, cpi26: "Trên mục tiêu", cpi27: "Trên mục tiêu", status: "Chính thức", url: URLS.IMF_PR_26_361, latest: true },
-      { org: "ADB", short: "ADB 09/26", pub: "Asian Development Outlook 09/2026", date: "23/09/2026", gdp26: 7.8, gdp27: 7.6, cpi26: 4.3, cpi27: 4.0, status: "Nguồn thứ cấp đối chiếu", url: URLS.ADB_ADO_SEP26_NEWS, latest: true },
-      { org: "AMRO", short: "AMRO 09/26", pub: "Báo cáo tham vấn thường niên 2026 (khoảng 7,5%)", date: "23/09/2026", gdp26: 7.5, gdp27: null, cpi26: null, cpi27: null, status: "Chính thức", url: URLS.AMRO_BLOG_2026, latest: true },
-      { org: "World Bank", short: "WB 10/26", pub: "Cập nhật kinh tế Đông Á – Thái Bình Dương 10/2026", date: "06/10/2026", gdp26: 7.4, gdp27: 7.3, cpi26: 4.2, cpi27: null, status: "Nguồn thứ cấp đối chiếu", url: URLS.WB_EAP_OCT26_NEWS, latest: true }
-    ];
-
-    const INTL_TOPICS = [
-      { key: "monetary", label: "Tiền tệ & lạm phát" },
-      { key: "credit", label: "Tăng trưởng tín dụng" },
-      { key: "banks", label: "Vốn, thanh khoản ngân hàng" },
-      { key: "macropru", label: "Khung an toàn vĩ mô" },
-      { key: "realestate", label: "BĐS & hộ gia đình" },
-      { key: "fx", label: "Tỷ giá & dự trữ ngoại hối" },
-      { key: "fiscal", label: "Tài khóa & đầu tư công" },
-      { key: "capital", label: "Thị trường vốn & cơ cấu" },
-      { key: "data", label: "Thống kê & dữ liệu" }
-    ];
-
-    // Paraphrased summaries — not verbatim quotations
-    const INTL_MATRIX = {
-      monetary: {
-        imf: "Ưu tiên ổn định giá; cần thắt chặt nếu lạm phát cơ bản gia tăng. Lạm phát dự báo vượt mục tiêu cả 2026 và 2027.",
-        amro: "Bình thường hóa chính sách tiền tệ, đồng thời duy trì thanh khoản phù hợp; tín dụng tăng kéo dài đã làm căng thanh khoản và đẩy chi phí vốn.",
-        wb: "CPI 2026 dự báo 4,2%, với giả định hiệu ứng vòng hai được kiểm soát; tăng cường điều hành kinh tế vĩ mô.",
-        adb: "Duy trì chính sách vĩ mô và tài chính thận trọng, kiềm chế áp lực lạm phát (CPI 2026: 4,3%)."
-      },
-      credit: {
-        imf: "NHNN nên tiếp tục hướng tới tăng trưởng tín dụng cuối năm khoảng 15%; cho vay phải tương xứng vốn và nguồn vốn ổn định.",
-        amro: "Tỷ lệ tín dụng/GDP đã ở mức cao; cần theo dõi tốc độ mở rộng tín dụng và gắn chặt hơn với nền tảng kinh tế.",
-        wb: "Tín dụng tăng nhanh hơn huy động vốn, tạo căng thẳng nguồn vốn cho hệ thống ngân hàng.",
-        adb: "Dựa nhiều hơn vào tín dụng ngân hàng cho dự án lớn có thể làm tăng rủi ro thanh khoản, kỳ hạn và tập trung danh mục."
-      },
-      banks: {
-        imf: "Củng cố bộ đệm vốn và thanh khoản; đẩy nhanh chuyển đổi sang chuẩn Basel III; tránh nới lỏng thêm quy định.",
-        amro: "Hiện đại hóa khung chính sách tiền tệ – tài chính và thúc đẩy cải cách khu vực tài chính.",
-        wb: "Xung đột Trung Đông kéo dài có thể làm trầm trọng áp lực ngân hàng và tiền tệ do đòn bẩy doanh nghiệp cao.",
-        adb: "Giám sát chặt chất lượng tín dụng."
-      },
-      macropru: {
-        imf: "Theo dõi chất lượng tài sản, rủi ro theo ngành và rủi ro tập trung; từng bước chuyển sang khung an toàn vĩ mô hiện đại.",
-        amro: "Cơ quan quản lý và giám sát tài chính cần tăng cường giám sát an toàn vĩ mô.",
-        wb: null,
-        adb: null
-      },
-      realestate: {
-        imf: "Không nêu trực tiếp; lưu ý rủi ro theo ngành và tập trung trong danh mục ngân hàng.",
-        amro: "Tăng cường giám sát an toàn vĩ mô, đặc biệt với bất động sản và cho vay hộ gia đình.",
-        wb: null,
-        adb: null
-      },
-      fx: {
-        imf: "Tỷ giá và dự trữ cơ bản ổn định; khuyến nghị tỷ giá linh hoạt hơn, giảm biện pháp hành chính, tích lũy dần dự trữ ngoại hối.",
-        amro: "Theo dõi sát thị trường ngoại hối do biến động dòng vốn ra và sai số – bỏ sót lớn gây sức ép tỷ giá, thanh khoản.",
-        wb: "Mức dự trữ ngoại hối bao phủ còn hạn chế trước rủi ro bên ngoài.",
-        adb: "Giá năng lượng cao và điều kiện tài chính toàn cầu thắt chặt có thể gây áp lực lên lạm phát và tỷ giá."
-      },
-      fiscal: {
-        imf: "Tài khóa cơ bản trung tính năm 2027; triển khai đầu tư công có hiệu chỉnh, giảm chi nếu xuất hiện rủi ro quá nóng; bỏ dần hỗ trợ giá năng lượng.",
-        amro: "Hiệu chỉnh thận trọng thay vì mở rộng đại trà; ưu tiên hỗ trợ có mục tiêu, giữ dư địa ứng phó rủi ro.",
-        wb: "Bảo đảm đầu tư hiệu quả, tài trợ đầy đủ và tiến độ cải cách tương xứng tham vọng.",
-        adb: "Nâng hiệu quả đầu tư công, chú trọng mức độ sẵn sàng và chất lượng thực hiện dự án."
-      },
-      capital: {
-        imf: "Phát triển thị trường vốn trong nước; đa dạng hóa thương mại và đầu tư; tăng liên kết DN trong nước – FDI.",
-        amro: "Cải cách thị trường vốn để tạo kênh đầu tư trong nước đáng tin cậy, giảm động cơ dòng vốn đầu cơ ra nước ngoài.",
-        wb: "Chuyển từ tăng trưởng dựa vào tích lũy yếu tố và tài chính ngân hàng sang năng suất, thị trường vốn sâu hơn, FDI chất lượng cao.",
-        adb: "Tiếp tục cải cách nâng năng suất và chất lượng tăng trưởng."
-      },
-      data: {
-        imf: "Tăng cường thống kê kinh tế và tài chính là ưu tiên cấp bách cho hoạch định chính sách và quản lý rủi ro.",
-        amro: null,
-        wb: null,
-        adb: null
-      }
-    };
-
-    const INTL_RATINGS = [
-      { agency: "Moody's", rating: "Ba1", outlook: "Ổn định", notches: 1, date: "27/11/2026", note: "Nâng từ Ba2 nhờ cải thiện quản trị và chuyển dịch sang tăng trưởng giá trị cao hơn; hạng vẫn dưới mức đầu tư do điểm yếu khu vực ngân hàng.", url: URLS.MOODYS_NOV26, change: "up" },
-      { agency: "S&P Global", rating: "BB+", outlook: "Triển vọng: chưa xác minh", notches: 1, date: "Khẳng định 08/2025 (theo Reuters, 02/04/2026)", note: "Có thể hạ nếu nợ ròng Chính phủ vượt 30% GDP kéo dài; S&P cũng nêu căng thẳng khu vực ngân hàng là rủi ro giảm hạng.", url: URLS.SP_NEWS, change: "flat" },
-      { agency: "Fitch", rating: "BB+", outlook: "Ổn định", notches: 1, date: "Nợ có bảo đảm: BBB- (23/01/2026)", note: "Hạng nợ có bảo đảm dài hạn được nâng lên BBB- theo tiêu chí xếp hạng quốc gia mới; hạng tổng thể không đổi.", url: URLS.FITCH_JAN26, change: "flat" }
-    ];
-
-    // Khối 3 tab quốc tế: mỗi tổ chức MỘT ấn phẩm đánh giá Việt Nam mới nhất + trang Việt Nam + nguồn dữ liệu
-    const INTL_ORGS = [
-      { org: "IMF", color: "border-t-blue-900",
-        latest: { date: "13/11/2026", title: "Tuyên bố kết thúc đoàn tham vấn Article IV 2026 (PR 26/361)", desc: "Dự báo GDP 9,2% (2026), 8,9% (2027); tín dụng khoảng 15%, đẩy nhanh Basel III, hướng tới khung an toàn vĩ mô hiện đại.", url: URLS.IMF_PR_26_361 },
-        next: "Báo cáo nhân viên Article IV 2026: dự kiến đầu 2027",
-        links: [{ label: "Trang Việt Nam & IMF", url: URLS.IMF_COUNTRY }, { label: "IMF DataMapper — Việt Nam", url: URLS.IMF_DATAMAPPER }] },
-      { org: "World Bank", color: "border-t-sky-700",
-        latest: { date: "15/05/2026", title: "Taking Stock — Viet Nam Economic Update, 05/2026", desc: "Dự báo GDP 6,8%, CPI 4,2%; có chương chính sách tiền tệ & khu vực tài chính, nêu căng thẳng nguồn vốn do tín dụng tăng nhanh hơn huy động.", url: URLS.WB_VEU_MAY26_PDF },
-        next: "Taking Stock: kỳ tiếp theo (2 kỳ/năm)",
-        links: [{ label: "Trang Việt Nam — World Bank", url: URLS.WB_COUNTRY }, { label: "Dữ liệu WB — Việt Nam", url: URLS.WB_DATA }] },
-      { org: "ADB", color: "border-t-teal-700",
-        latest: { date: "23/09/2026", title: "Asian Development Outlook 09/2026 — Developing Southeast Asia", desc: "Nâng dự báo GDP Việt Nam lên 7,8% (2026); cảnh báo rủi ro thanh khoản, kỳ hạn và tập trung khi dựa vào tín dụng cho dự án lớn.", url: URLS.ADB_ADO_SEP26_SEA_PDF },
-        next: "ADO tháng 12/2026: dự kiến giữa tháng 12",
-        links: [{ label: "Việt Nam & ADB — dự báo kinh tế", url: URLS.ADB_COUNTRY }] },
-      { org: "AMRO", color: "border-t-amber-600",
-        latest: { date: "23/09/2026", title: "Báo cáo tham vấn thường niên 2026 về Việt Nam", desc: "Khuyến nghị bình thường hóa chính sách tiền tệ, duy trì thanh khoản phù hợp; tăng cường giám sát an toàn vĩ mô với BĐS và cho vay hộ gia đình.", url: URLS.AMRO_ACR_2026 },
-        next: "Báo cáo tham vấn 2027: theo chu kỳ năm",
-        links: [{ label: "AMRO — Danh mục báo cáo tham vấn", url: "https://amro-asia.org/annual-consultation-reports/" }] }
-    ];
-
-    // =========================================================================
-    // 2. APPLICATION STATE
-    // =========================================================================
-    const state = {
-      activeTab: "overview",
-      activeGroup: "growth",
-      timeRange: "24m",
-      intlTopic: "all",
-      charts: {}
-    };
-
-    // =========================================================================
-    // 3. HELPER FUNCTIONS
-    // =========================================================================
-    function formatNum(val, decimals = 2) {
-      if (val === null || val === undefined || Number.isNaN(val)) return "Chưa xác minh";
-      if (Math.abs(val) >= 1000) return val.toLocaleString("vi-VN");
-      return val.toLocaleString("vi-VN", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.remove("hidden");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => t.classList.add("hidden"), 3200);
-    }
-
-    function statusBadgeClass(status) {
-      if (status === "Điều chỉnh" || status === "Chính thức") return "bg-emerald-50 text-emerald-800 border-emerald-200";
-      if (status === "Ước tính" || status === "Sơ bộ") return "bg-blue-50 text-blue-800 border-blue-200";
-      if (status === "Nguồn thứ cấp đối chiếu") return "bg-amber-50 text-amber-800 border-amber-200";
-      return "bg-rose-50 text-rose-800 border-rose-200";
-    }
-
-    // Ngày kết thúc kỳ báo cáo: "Q3/2026", "11/2026", "9T/2026", "30/09/2026", "Năm 2025"
-    function periodEnd(p) {
-      let m;
-      if ((m = p.match(/^Q([1-4])\/(\d{4})$/))) return new Date(+m[2], +m[1] * 3 - 1, 1);
-      if ((m = p.match(/^(\d{1,2})T\/(\d{4})$/))) return new Date(+m[2], +m[1] - 1, 1);
-      if ((m = p.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))) return new Date(+m[3], +m[2] - 1, +m[1]);
-      if ((m = p.match(/^(\d{1,2})\/(\d{4})$/))) return new Date(+m[2], +m[1] - 1, 1);
-      if ((m = p.match(/(\d{4})$/))) return new Date(+m[1], 11, 1);
-      return null;
-    }
-    // Phạm vi hiển thị trên biểu đồ: "24m" = 24 tháng gần nhất (cuốn chiếu theo ngày xem), "ytd" = từ đầu năm hiện tại.
-    // Bảng dữ liệu luôn giữ toàn bộ bản ghi.
-    const CHART_WINDOW_MONTHS = 24;
-    function getSeries(code, range = "all") {
-      const now = new Date();
-      const from = range === "24m" ? new Date(now.getFullYear(), now.getMonth() - (CHART_WINDOW_MONTHS - 1), 1)
-                 : range === "ytd" ? new Date(now.getFullYear(), 0, 1) : null;
-      return RECORDS.filter(r => {
-        if (r.code !== code) return false;
-        if (!from) return true;
-        const d = periodEnd(r.period);
-        return d ? d >= from : r.year >= from.getFullYear();
-      });
-    }
-
-    function destroyChart(id) {
-      if (state.charts[id]) {
-        state.charts[id].destroy();
-        delete state.charts[id];
-      }
-    }
-
-    // =========================================================================
-    // 4. RENDER OVERVIEW (KPI CARDS + CHARTS + RULE-BASED COMMENTARY)
-    // =========================================================================
-    const KPI_CARDS = [
-      {
-        title: "Tăng trưởng GDP (Quý)",
-        group: "growth",
-        value: "+9,95%",
-        period: "Quý III/2026",
-        prev: "Q2/2026: +8,81% (+1,14 đpt)",
-        sub: "Lũy kế 9T/2026: +9,01% YoY",
-        status: "Ước tính",
-        org: "Cục Thống kê",
-        url: URLS.NSO_Q3_2026,
-        accent: "border-t-blue-900"
-      },
-      {
-        title: "Chỉ số giá tiêu dùng (CPI)",
-        group: "inflation",
-        value: "+3,14%",
-        period: "Tháng 11/2026 (YoY)",
-        prev: "T10/2026: +5,09% (-1,95 đpt)",
-        sub: "MoM: -1,41% • Bình quân 11T: +4,44%",
-        status: "Ước tính",
-        org: "Cục Thống kê",
-        url: URLS.NSO_T11_2026,
-        accent: "border-t-emerald-700"
-      },
-      {
-        title: "Lạm phát cơ bản",
-        group: "inflation",
-        value: "+4,19%",
-        period: "Bình quân 11T/2026",
-        prev: "10T/2026: +4,24% (-0,05 đpt)",
-        sub: "Riêng T11/2026: +3,68% YoY (-0,11% MoM)",
-        status: "Ước tính",
-        org: "Cục Thống kê",
-        url: URLS.NSO_T11_2026,
-        accent: "border-t-teal-700"
-      },
-      {
-        title: "Sản xuất công nghiệp (IIP)",
-        group: "growth",
-        value: "+18,6%",
-        period: "Tháng 11/2026 (YoY)",
-        prev: "T10/2026: +15,0% (+3,6 đpt)",
-        sub: "Lũy kế 11T/2026: +13,0% (cao nhất từ 2019)",
-        status: "Ước tính",
-        org: "Cục Thống kê",
-        url: URLS.NSO_T11_2026,
-        accent: "border-t-indigo-800"
-      },
-      {
-        title: "Tổng mức bán lẻ & DV",
-        group: "growth",
-        value: "+16,7%",
-        period: "Tháng 11/2026 (YoY danh nghĩa)",
-        prev: "Lũy kế 11T/2026: +13,9% (7.343 nghìn tỷ)",
-        sub: "Loại trừ giá 11T/2026: +8,4%",
-        status: "Ước tính",
-        org: "Cục Thống kê",
-        url: URLS.NSO_T11_2026,
-        accent: "border-t-sky-700"
-      },
-      {
-        title: "Cán cân thương mại",
-        group: "trade",
-        value: "+4,24 tỷ USD",
-        period: "Tháng 11/2026 (Xuất siêu)",
-        prev: "T10/2026: +7,31 tỷ USD",
-        sub: "Lũy kế 11T/2026: -7,81 tỷ USD (nhập siêu)",
-        status: "Sơ bộ",
-        org: "Cục Thống kê",
-        url: URLS.NSO_T11_2026,
-        accent: "border-t-amber-600"
-      },
-      {
-        title: "Vốn FDI (11 tháng 2026)",
-        group: "trade",
-        value: "58,11 / 26,80",
-        period: "Đăng ký / Thực hiện (tỷ USD)",
-        prev: "Đăng ký +72,5% • Thực hiện +13,6% YoY",
-        sub: "Tách riêng hai chuỗi (không cộng gộp)",
-        status: "Sơ bộ",
-        org: "Cục Thống kê / ĐTNN",
-        url: URLS.NSO_T11_2026,
-        accent: "border-t-cyan-700"
-      },
-      {
-        title: "Tỷ giá trung tâm VND/USD",
-        group: "trade",
-        value: "25.700",
-        period: "Ngày 03/12/2026",
-        prev: "Giữ nguyên so với phiên liền trước",
-        sub: "Vùng cao nhất từ trước đến nay; NHNN phát tín hiệu sẵn sàng can thiệp",
-        status: "Nguồn thứ cấp đối chiếu",
-        org: "VietnamFinance (dẫn NHNN)",
-        url: URLS.VNFINANCE_FX,
-        accent: "border-t-slate-700"
-      }
-    ];
-
-    // ---- Macro KPI cards (shown in "Kinh tế vĩ mô" tab) ----
-    function renderMacroKpis() {
-      const grid = document.getElementById("kpiGrid");
-      grid.innerHTML = KPI_CARDS.map(c => `
-        <div class="kpi-card bg-white border ${state.activeGroup === c.group ? "border-slate-400" : "border-slate-200"} border-t-4 ${c.accent} rounded-xl p-4 shadow-sm flex flex-col justify-between cursor-pointer" data-card-group="${c.group}" tabindex="0" role="button">
-          <div>
-            <div class="flex items-start justify-between gap-2 mb-2">
-              <span class="text-xs font-semibold text-slate-600 leading-snug">${c.title}</span>
-              <span class="text-[10px] font-medium px-1.5 py-0.5 rounded border shrink-0 ${statusBadgeClass(c.status)}">${c.status}</span>
-            </div>
-            <div class="text-2xl font-bold text-slate-900 tabular-nums tracking-tight">${c.value}</div>
-            <div class="text-xs font-medium text-slate-700 mt-0.5">${c.period}</div>
-            <div class="text-[11px] text-slate-500 mt-1.5">${c.prev}</div>
-            <div class="text-[11px] text-slate-600 mt-0.5">${c.sub}</div>
-          </div>
-          <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline font-medium truncate max-w-[65%]" onclick="event.stopPropagation()">${c.org} &#8599;</a>
-            <span class="text-slate-400 tabular-nums">04/12/2026</span>
-          </div>
-        </div>`).join("");
-      grid.querySelectorAll("[data-card-group]").forEach(el => {
-        el.addEventListener("click", () => {
-          state.activeGroup = el.getAttribute("data-card-group");
-          renderDetailView();
-        });
-      });
-    }
-
-    // ---- Overview: risk signals ----
-    // =========================================================================
-    // SOURCE REGISTRY FOR OVERVIEW — citation principle:
-    //  Gốc      = văn bản của chính cơ quan công bố số liệu/nhận định
-    //  Thứ cấp  = báo chí đưa lại số liệu của cơ quan chính thức (chỉ dùng khi không truy cập được bản gốc)
-    //  Đánh giá = nhận định/dự báo của tổ chức quốc tế, hãng xếp hạng (chỉ dùng cho phần đánh giá)
-    // Each figure carries exactly one source, placed right after it.
-    // =========================================================================
-    const SRC = {
-      nsoQ3: { short: "Cục Thống kê", date: "03/10/2026", type: "goc", label: "Báo cáo tình hình KT-XH quý III và 9 tháng năm 2026", url: URLS.NSO_Q3_2026 },
-      nsoQ4_25: { short: "Cục Thống kê", date: "06/01/2026", type: "goc", label: "Báo cáo tình hình KT-XH quý IV và năm 2025", url: URLS.NSO_Q4_2025_REP },
-      nsoT10: { short: "Cục Thống kê", date: "03/11/2026", type: "goc", label: "Báo cáo tình hình KT-XH tháng 10 và 10 tháng năm 2026", url: URLS.NSO_T10_2026 },
-      nsoT11: { short: "Cục Thống kê", date: "03/12/2026", type: "goc", label: "Báo cáo tình hình KT-XH tháng 11 và 11 tháng năm 2026", url: URLS.NSO_T11_2026 },
-      imf: { short: "IMF", date: "13/11/2026", type: "goc", label: "IMF — Tuyên bố kết thúc đoàn tham vấn Article IV 2026 (PR 26/361)", url: URLS.IMF_PR_26_361 },
-      amroBlog: { short: "AMRO", date: "23/09/2026", type: "goc", label: "AMRO — bài tóm lược Báo cáo tham vấn Việt Nam 2026", url: URLS.AMRO_BLOG_2026 },
-      wb: { short: "Vietnam News, dẫn WB", date: "10/2026", type: "thucap", label: "Vietnam News đưa tin Báo cáo Cập nhật Kinh tế Đông Á – TBD của World Bank (06/10/2026)", url: URLS.WB_EAP_OCT26_NEWS },
-      adb: { short: "VietNamNet, dẫn ADB", date: "25/09/2026", type: "thucap", label: "VietNamNet đưa tin ADO tháng 9/2026 của ADB", url: URLS.ADB_ADO_SEP26_NEWS },
-      moodys: { short: "The Edge, dẫn Moody's", date: "27/11/2026", type: "thucap", label: "The Edge (Reuters) đưa tin Moody's nâng hạng Việt Nam lên Ba1", url: URLS.MOODYS_NOV26 },
-      sp: { short: "HL/Reuters, dẫn S&P", date: "02/04/2026", type: "thucap", label: "Reuters đưa tin S&P khẳng định hạng BB+ (báo cáo 08/2025)", url: URLS.SP_NEWS },
-      fitch: { short: "Báo Chính phủ, dẫn Fitch", date: "23/01/2026", type: "thucap", label: "Báo Chính phủ đưa tin Fitch: hạng tổng thể BB+, triển vọng ổn định", url: URLS.FITCH_JAN26 },
-      credit3011: { short: "VietnamBiz, dẫn NHNN", date: "03/12/2026", type: "thucap", label: "VietnamBiz: Phó Vụ trưởng Vụ Tín dụng các ngành KT (NHNN) phát biểu 02/12/2026", url: URLS.VIETNAMBIZ_CREDIT },
-      credit2011: { short: "Báo Đấu thầu, dẫn NHNN", date: "02/12/2026", type: "thucap", label: "Báo Đấu thầu: tín dụng đến 20/11/2026", url: URLS.BAODAUTHAU_CREDIT },
-      sbvQ3: { short: "TTTCTT, dẫn NHNN", date: "07/10/2026", type: "thucap", label: "Thị trường Tài chính Tiền tệ: họp báo quý III/2026 của NHNN", url: URLS.SBV_Q3_2026_BRIEF },
-      dep2610: { short: "Vietbao, dẫn NHNN", date: "11/2026", type: "thucap", label: "Vietbao: tín dụng và huy động đến 26/10/2026", url: URLS.SBV_CREDIT_26_10 },
-      qd1123: { short: "QĐ 1123/QĐ-NHNN", date: "16/06/2023", type: "thucap", label: "Toàn văn Quyết định 1123/QĐ-NHNN ngày 16/06/2023 (hiệu lực 19/06/2023), tra trên LuatVietnam", url: URLS.QD1123_TEXT },
-      sbvQ3rates: { short: "Tạp chí Công Thương, dẫn NHNN", date: "08/10/2026", type: "thucap", label: "Tạp chí Công Thương: họp báo quý III/2026 của NHNN (07/10/2026) — giữ nguyên lãi suất điều hành; lãi suất tiền gửi bình quân", url: URLS.SBV_Q3_2026_RATES },
-      interbank: { short: "Người Quan sát", date: "30/11/2026", type: "thucap", label: "Người Quan sát: OMO và lãi suất liên ngân hàng tuần 23–27/11/2026", url: URLS.INTERBANK_27_11 },
-      npl8: { short: "Báo Đấu thầu, dẫn NHNN", date: "09/2026", type: "thucap", label: "Báo Đấu thầu: nợ xấu đến 31/08/2026", url: URLS.SBV_NPL_8_2026 },
-      npl6: { short: "Người Quan sát, dẫn NHNN", date: "14/08/2026", type: "thucap", label: "Người Quan sát: nợ xấu đến 30/06/2026", url: URLS.SBV_NPL_6_2026 },
-      npl5: { short: "VCCI, dẫn NHNN", date: "18/07/2026", type: "thucap", label: "VCCI (đăng lại Báo Đầu tư): nợ xấu đến 31/05/2026", url: URLS.SBV_NPL_5_2026 },
-      ldr: { short: "TTTCTT, dẫn NHNN", date: "11/2026", type: "thucap", label: "Thị trường Tài chính Tiền tệ: chỉ tiêu hệ thống TCTD tại 30/09/2026", url: URLS.SBV_TA_30_9_2026 },
-      re: { short: "VnEconomy, dẫn NHNN", date: "03/07/2026", type: "thucap", label: "VnEconomy: báo cáo 6 tháng 2026 của NHNN về tín dụng BĐS", url: URLS.SBV_RE_CREDIT },
-      fx: { short: "VietnamFinance, dẫn NHNN", date: "04/12/2026", type: "thucap", label: "VietnamFinance: tỷ giá trung tâm 03/12/2026", url: URLS.VNFINANCE_FX },
-      tt50: { short: "Thông tư 50/2026/TT-NHNN", date: "30/09/2026", type: "goc", label: "Hệ thống văn bản Chính phủ: Thông tư 50/2026/TT-NHNN (hiệu lực 01/12/2026)", url: URLS.TT50_2026 },
-      vb9608: { short: "VnBusiness, dẫn NHNN", date: "27/11/2026", type: "thucap", label: "VnBusiness: Văn bản 9608/NHNN-CSTT (18/10/2026)", url: URLS.VB9608_VNBUSINESS }
-    };
-
-    const CITE_STYLE = {
-      goc: { tag: "Gốc", cls: "bg-emerald-50 text-emerald-800 border-emerald-200" },
-      thucap: { tag: "Thứ cấp", cls: "bg-amber-50 text-amber-800 border-amber-200" },
-      danhgia: { tag: "Đánh giá", cls: "bg-indigo-50 text-indigo-800 border-indigo-200" }
-    };
-
-    // cite(key[, role]) — role "danhgia" when the source backs an assessment rather than a figure
-    function cite(key, role) {
-      const x = SRC[key];
-      if (!x) return "";
-      const st = CITE_STYLE[role || x.type];
-      return `<a href="${x.url}" target="_blank" rel="noopener noreferrer" title="${st.tag}: ${x.label} (${x.date})" class="cite inline-flex items-center gap-1 align-baseline whitespace-nowrap text-[10px] leading-none px-1.5 py-0.5 rounded border ${st.cls} hover:underline no-underline font-medium">${x.short} · ${x.date}&nbsp;&#8599;</a>`;
-    }
-
-    const RISK_LEVELS = {
-      high: { label: "Rủi ro cao", dot: "bg-rose-600", card: "border-l-rose-600", badge: "bg-rose-50 text-rose-800 border-rose-200" },
-      watch: { label: "Cần theo dõi", dot: "bg-amber-500", card: "border-l-amber-500", badge: "bg-amber-50 text-amber-800 border-amber-200" },
-      good: { label: "Thuận lợi", dot: "bg-emerald-600", card: "border-l-emerald-600", badge: "bg-emerald-50 text-emerald-800 border-emerald-200" }
-    };
-
-    // Quy tắc: "detail" diễn giải chính con số ở "value" (diễn biến qua các kỳ, so với ngưỡng), sau đó mới đến đánh giá.
-    const RISK_SIGNALS = [
-      { area: "Tăng trưởng & quá nóng", level: "watch", value: "GDP quý III: +9,95%", vcite: "nsoQ3",
-        detail: `Tăng tốc từ quý I (8,15%) và quý II (8,81%) ${cite("nsoQ3")}; cùng kỳ 2025 tăng 8,25% ${cite("nsoQ4_25")}. IMF: hoạt động kinh tế vượt mức tiềm năng ${cite("imf", "danhgia")}.`,
-        basis: "IMF đánh giá tăng trưởng vượt tiềm năng", tab: "details", group: "growth" },
-      { area: "Lạm phát", level: "watch", value: "CPI bình quân 11T: +4,44%", vcite: "nsoT11",
-        detail: `Giảm từ 4,57% của 10 tháng ${cite("nsoT10")}, xuống dưới mục tiêu 4,5%; lạm phát cơ bản bình quân 4,19% ${cite("nsoT11")}. IMF (13/11) dự báo lạm phát 2026–2027 vượt mục tiêu ${cite("imf", "danhgia")}.`,
-        basis: "Cách mục tiêu 0,06 điểm %; IMF cảnh báo vượt mục tiêu", tab: "details", group: "inflation" },
-      { area: "Tăng trưởng tín dụng", level: "high", value: "+14,4% so cuối 2025 (30/11)", vcite: "credit3011",
-        detail: `Tăng từ 11,59% (30/09) ${cite("sbvQ3")} và 13,63% (20/11) ${cite("credit2011")}, áp sát mức khoảng 15% cả năm mà IMF đề nghị ${cite("imf", "danhgia")}. Đến 26/10 huy động chỉ tăng 11,7% ${cite("dep2610")}. AMRO: tỷ lệ tín dụng/GDP đã ở mức cao ${cite("amroBlog", "danhgia")}.`,
-        basis: "Tăng nhanh hơn huy động; IMF và AMRO cùng cảnh báo", tab: "banking" },
-      { area: "Thanh khoản & nguồn vốn", level: "high", value: "Bơm ròng 120.228 tỷ đồng", vcite: "interbank",
-        detail: `Lượng bơm ròng qua OMO tuần 23–27/11; riêng phiên 27/11 bơm ròng 76.363 tỷ đồng, cao nhất từ 2017; lãi suất qua đêm 6,1% ngày 27/11 ${cite("interbank")}. AMRO: tín dụng tăng kéo dài đã làm căng thanh khoản ${cite("amroBlog", "danhgia")}.`,
-        basis: "Bơm ròng một phiên cao nhất từ 2017", tab: "banking" },
-      { area: "Chất lượng tài sản", level: "watch", value: "Nợ xấu 1,66% (31/08)", vcite: "npl8",
-        detail: `Tỷ lệ nợ xấu nội bảng loại trừ 5 NH đặc biệt; tăng từ 1,55% (31/05) ${cite("npl5")} và 1,58% (31/07) ${cite("npl8")}.`,
-        basis: "Tăng qua ba kỳ công bố liên tiếp", tab: "banking" },
-      { area: "Bất động sản", level: "watch", value: "25,73% tổng dư nợ (31/05)", vcite: "re",
-        detail: `Tỷ trọng tín dụng BĐS trong tổng dư nợ; trong đó cho vay nhu cầu tự sử dụng 51,97%, nợ xấu tín dụng BĐS 2,3% ${cite("re")}. AMRO khuyến nghị tăng cường giám sát an toàn vĩ mô với BĐS và cho vay hộ gia đình ${cite("amroBlog", "danhgia")}.`,
-        basis: "Trên 1/4 tổng dư nợ; AMRO nêu đích danh", tab: "banking" },
-      { area: "Đối ngoại & tỷ giá", level: "watch", value: "Nhập siêu 7,81 tỷ USD (11T)", vcite: "nsoT11",
-        detail: `Đảo chiều so với xuất siêu 20,63 tỷ USD cùng kỳ 2025; riêng tháng 11 xuất siêu 4,24 tỷ USD ${cite("nsoT11")}. Tỷ giá trung tâm 25.700 VND/USD ngày 03/12, cao nhất từ trước đến nay ${cite("fx")}. IMF: cán cân vãng lai chuyển sang thâm hụt ${cite("imf", "danhgia")}.`,
-        basis: "Cán cân đảo chiều, tỷ giá cao nhất, IMF ghi nhận thâm hụt vãng lai", tab: "details", group: "trade" },
-      { area: "Đánh giá bên ngoài", level: "good", value: "Moody's Ba1 ↑ (27/11)", vcite: "moodys",
-        detail: `Nâng một bậc từ Ba2, triển vọng ổn định; còn cách hạng đầu tư một bậc, do điểm yếu khu vực ngân hàng ${cite("moodys")}.`,
-        basis: "Moody's nâng hạng", tab: "intl" }
-    ];
-
-    const TAB_LABELS = { details: "Kinh tế vĩ mô", banking: "Ngân hàng", intl: "Tổ chức quốc tế" };
-
-    function renderRiskBoard() {
-      const counts = { high: 0, watch: 0, good: 0 };
-      RISK_SIGNALS.forEach(r => counts[r.level]++);
-      document.getElementById("riskSummary").innerHTML = Object.entries(counts).map(([k, n]) =>
-        `<span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-1 rounded border ${RISK_LEVELS[k].badge}"><span class="w-2 h-2 rounded-full ${RISK_LEVELS[k].dot}"></span>${RISK_LEVELS[k].label}: ${n}</span>`).join("");
-      document.getElementById("riskGrid").innerHTML = RISK_SIGNALS.map(r => {
-        const L = RISK_LEVELS[r.level];
-        const jump = r.group ? `data-jump-group="${r.group}"` : `data-jump-tab="${r.tab}"`;
-        return `
-        <div class="flex flex-col p-3.5 rounded-lg bg-slate-50 border border-slate-200 border-l-4 ${L.card}">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wide text-slate-600">${r.area}</span>
-            <span class="text-[10px] font-medium px-1.5 py-0.5 rounded border ${L.badge} shrink-0">${L.label}</span>
-          </div>
-          <div class="text-base font-bold text-slate-900 tabular-nums mt-1">${r.value} <span class="font-normal">${cite(r.vcite)}</span></div>
-          <p class="text-[11px] text-slate-600 mt-1.5 leading-relaxed">${r.detail}</p>
-          <p class="text-[10px] text-slate-500 mt-auto pt-2">Căn cứ xếp mức: ${r.basis}</p>
-          <button type="button" ${jump} class="mt-1.5 self-start text-[10.5px] text-slate-500 hover:text-blue-800">Phân tích tại tab ${TAB_LABELS[r.tab]} &rarr;</button>
-        </div>`;
-      }).join("");
-    }
-
-    // ---- Overview: three pillars (each figure links to its source) ----
-    function renderPillars() {
-      const pillars = [
-        { title: "Kinh tế vĩ mô", tab: "details", color: "border-t-blue-900", rows: [
-          ["GDP quý III/2026", "+9,95%", "nsoQ3"], ["CPI tháng 11 (YoY)", "+3,14%", "nsoT11"], ["CPI bình quân 11T", "+4,44%", "nsoT11"], ["IIP tháng 11 (YoY)", "+18,6%", "nsoT11"], ["Cán cân TM lũy kế 11T", "−7,81 tỷ USD", "nsoT11"] ] },
-        { title: "Hệ thống ngân hàng", tab: "banking", color: "border-t-teal-700", rows: [
-          ["Tín dụng đến cuối T11", "+14,4%", "credit3011"], ["Huy động đến 26/10", "+11,7%", "dep2610"], ["Nợ xấu (loại trừ 5 NH), 08/2026", "1,66%", "npl8"], ["LDR toàn hệ thống, 30/09", "76,07%", "ldr"], ["Liên NH qua đêm 27/11", "6,1%", "interbank"] ] },
-        { title: "Đánh giá quốc tế", tab: "intl", color: "border-t-amber-600", rows: [
-          ["IMF: GDP 2026 / 2027", "9,2% / 8,9%", "imf"], ["ADB: GDP 2026", "7,8%", "adb"], ["AMRO: GDP 2026", "~7,5%", "amroBlog"], ["World Bank: GDP 2026", "7,4%", "wb"], ["Moody's", "Ba1", "moodys"], ["S&P", "BB+", "sp"], ["Fitch", "BB+", "fitch"] ] }
-      ];
-      document.getElementById("pillarGrid").innerHTML = pillars.map(p => `
-        <div class="bg-white border border-slate-200 border-t-4 ${p.color} rounded-xl p-4 shadow-sm flex flex-col">
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="text-sm font-bold text-slate-900">${p.title}</h3>
-            <button type="button" data-jump-tab="${p.tab}" class="text-[11px] text-slate-500 hover:text-blue-800">Phân tích chi tiết &rarr;</button>
-          </div>
-          <dl class="divide-y divide-slate-100 text-xs flex-1">
-            ${p.rows.map(r => `<div class="flex items-center justify-between gap-2 py-1.5"><dt class="text-slate-600">${r[0]}</dt><dd class="text-right"><span class="font-semibold tabular-nums text-slate-900">${r[1]}</span><div class="mt-0.5">${cite(r[2])}</div></dd></div>`).join("")}
-          </dl>
-        </div>`).join("");
-    }
-
-    function renderOverview() {
-      renderRiskBoard();
-      renderPillars();
-      renderOverviewCharts();
-      renderCommentary();
-    }
-
-    function renderOverviewCharts() {
-      const small = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } };
-      destroyChart("overviewGdpChart");
-      const gdpData = getSeries("GDP_YOY_Q", "24m");
-      state.charts.overviewGdpChart = new Chart(document.getElementById("overviewGdpChart"), {
-        type: "bar",
-        data: { labels: gdpData.map(d => d.period.replace("/20", "/")), datasets: [{ data: gdpData.map(d => d.value), backgroundColor: gdpData.map(d => d.year === 2026 ? "#0F2544" : "#94A3B8"), borderRadius: 4, maxBarThickness: 26 }] },
-        options: { ...small, plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => `GDP: +${formatNum(ctx.parsed.y, 2)}% (${gdpData[ctx.dataIndex].status})` } } }, scales: { y: { beginAtZero: true, max: 11, grid: { color: "#F1F5F9" }, ticks: { callback: v => v + "%" } }, x: { grid: { display: false }, ticks: { font: { size: 10 } } } } }
-      });
-
-      destroyChart("overviewCpiChart");
-      const cpiData = getSeries("CPI_YOY_M", "24m");
-      state.charts.overviewCpiChart = new Chart(document.getElementById("overviewCpiChart"), {
-        type: "line",
-        data: { labels: cpiData.map(d => d.period), datasets: [
-          { data: cpiData.map(d => d.value), borderColor: "#0F766E", backgroundColor: "rgba(15,118,110,0.08)", fill: true, tension: 0.25, pointRadius: 2 },
-          { data: cpiData.map(() => 4.5), borderColor: "#B91C1C", borderDash: [6, 4], borderWidth: 1.2, pointRadius: 0 } ] },
-        options: { ...small, plugins: { legend: { display: false }, tooltip: { filter: i => i.datasetIndex === 0, callbacks: { label: ctx => `CPI YoY: +${formatNum(ctx.parsed.y, 2)}%` } } }, scales: { y: { suggestedMin: 2, suggestedMax: 6, grid: { color: "#F1F5F9" }, ticks: { callback: v => v + "%" } }, x: { grid: { display: false }, ticks: { maxTicksLimit: 6, font: { size: 10 } } } } }
-      });
-
-      destroyChart("overviewCreditChart");
-      const cr = getSeries("CREDIT_YTD", "ytd");
-      state.charts.overviewCreditChart = new Chart(document.getElementById("overviewCreditChart"), {
-        type: "line",
-        data: { labels: cr.map(d => d.period.slice(0, 5)), datasets: [
-          { data: cr.map(d => d.value), borderColor: "#0F2544", backgroundColor: "rgba(15,37,68,0.08)", fill: true, tension: 0.2, pointRadius: 3 },
-          { data: cr.map(() => 15), borderColor: "#B91C1C", borderDash: [6, 4], borderWidth: 1.2, pointRadius: 0 } ] },
-        options: { ...small, plugins: { legend: { display: false }, tooltip: { filter: i => i.datasetIndex === 0, callbacks: { label: ctx => `Tín dụng: +${formatNum(ctx.parsed.y, 2)}%` } } }, scales: { y: { beginAtZero: true, suggestedMax: 16, grid: { color: "#F1F5F9" }, ticks: { callback: v => v + "%" } }, x: { grid: { display: false }, ticks: { font: { size: 10 } } } } }
-      });
-    }
-
-    function renderCommentary() {
-      const items = [
-        {
-          tag: "Tăng trưởng thực",
-          fact: `GDP quý III/2026 ước tăng 9,95% (quý I: 8,15%, quý II: 8,81%); 9 tháng tăng 9,01% ${cite("nsoQ3")}. IIP tháng 11 tăng 18,6%, 11 tháng tăng 13,0%; bán lẻ tháng 11 tăng 16,7% (danh nghĩa) ${cite("nsoT11")}.`,
-          assessment: `IMF: hoạt động kinh tế vượt mức tiềm năng ${cite("imf", "danhgia")}.`
-        },
-        {
-          tag: "Lạm phát",
-          fact: `CPI tháng 11 giảm 1,41% so tháng trước, tăng 3,14% so cùng kỳ (tháng 10: 5,09%); bình quân 11 tháng tăng 4,44%, dưới mục tiêu 4,5%; lạm phát cơ bản bình quân 4,19% ${cite("nsoT11")}.`,
-          assessment: `IMF (13/11, trước khi có số liệu tháng 11) dự báo lạm phát 2026–2027 vượt mục tiêu; ưu tiên ổn định giá ${cite("imf", "danhgia")}.`
-        },
-        {
-          tag: "Đối ngoại & tỷ giá",
-          fact: `Tháng 11 xuất siêu 4,24 tỷ USD; 11 tháng nhập siêu 7,81 tỷ USD; FDI đăng ký 58,11 tỷ USD (+72,5%), thực hiện 26,80 tỷ USD (+13,6%) ${cite("nsoT11")}. Tỷ giá trung tâm 25.700 VND/USD ngày 03/12, cao nhất từ trước đến nay ${cite("fx")}.`,
-          assessment: `IMF: cán cân vãng lai chuyển sang thâm hụt; khuyến nghị tỷ giá linh hoạt hơn và tích lũy dần dự trữ ngoại hối ${cite("imf", "danhgia")}. NHNN cho biết sẵn sàng can thiệp khi cần ${cite("fx")}.`
-        },
-        {
-          tag: "Tín dụng & thanh khoản",
-          fact: `Tín dụng đến cuối tháng 11 tăng 14,4% so cuối 2025 ${cite("credit3011")}. Đến 26/10 tín dụng tăng 11,94%, huy động 11,7% ${cite("dep2610")}. Lãi suất qua đêm 6,1% ngày 27/11; tuần 23–27/11 NHNN bơm ròng 120.228 tỷ đồng ${cite("interbank")}. Thông tư 50/2026/TT-NHNN có hiệu lực từ 01/12/2026 ${cite("tt50")}.`,
-          assessment: `IMF: hướng tới tín dụng cuối năm khoảng 15%, cho vay tương xứng vốn và nguồn vốn ổn định, tránh nới lỏng thêm quy định ${cite("imf", "danhgia")}. AMRO: tín dụng tăng kéo dài làm căng thanh khoản, đẩy chi phí vốn ${cite("amroBlog", "danhgia")}.`
-        },
-        {
-          tag: "Chất lượng tài sản & bất động sản",
-          fact: `Nợ xấu nội bảng loại trừ 5 NH đặc biệt tăng từ 1,55% (31/05) ${cite("npl5")} lên 1,66% (31/08) ${cite("npl8")}; toàn hệ thống giảm từ 3,44% (31/12/2025) xuống 3,31% (30/06) ${cite("npl6")}. Tín dụng BĐS chiếm 25,73% dư nợ, nợ xấu BĐS 2,3% (05/2026) ${cite("re")}.`,
-          assessment: `NHNN yêu cầu không hạ chuẩn cho vay, không đánh đổi an toàn lấy tăng trưởng quy mô (VB 9608, 18/10/2026) ${cite("vb9608")}. AMRO khuyến nghị tăng cường giám sát an toàn vĩ mô với BĐS và cho vay hộ gia đình ${cite("amroBlog", "danhgia")}.`
-        },
-        {
-          tag: "Góc nhìn quốc tế",
-          fact: `Dự báo GDP 2026: IMF 9,2% (2027: 8,9%) ${cite("imf")}; ADB 7,8% ${cite("adb")}; AMRO khoảng 7,5% ${cite("amroBlog")}; WB 7,4% ${cite("wb")}. Moody's nâng lên Ba1 ngày 27/11 ${cite("moodys")}; S&P BB+ ${cite("sp")}; Fitch BB+, triển vọng ổn định ${cite("fitch")}.`,
-          assessment: `IMF khuyến nghị củng cố bộ đệm vốn và thanh khoản, đẩy nhanh chuyển sang Basel III, từng bước hướng tới khung an toàn vĩ mô hiện đại ${cite("imf", "danhgia")}. Moody's: hạng vẫn dưới mức đầu tư do điểm yếu khu vực ngân hàng ${cite("moodys")}.`
-        }
-      ];
-
-      document.getElementById("macroCommentaryGrid").innerHTML = items.map(item => `
-        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 flex flex-col justify-between">
-          <div class="space-y-2 text-xs leading-relaxed">
-            <span class="font-bold text-slate-900 uppercase tracking-wide text-[11px]">${item.tag}</span>
-            <p class="text-slate-800"><span class="font-semibold text-blue-900">Dữ kiện:</span> ${item.fact}</p>
-            <p class="text-slate-600"><span class="font-semibold text-slate-800">Đánh giá &amp; rủi ro:</span> ${item.assessment}</p>
-          </div>
-
-        </div>
-      `).join("");
-    }
-
-    // =========================================================================
-    // 5. RENDER GROUP DETAIL VIEW
-    // =========================================================================
-    function renderDetailView() {
-      renderMacroKpis();
-      // Update active pill/range styling
-      document.querySelectorAll("#groupFilterBar .pill-btn").forEach(btn => {
-        const isActive = btn.getAttribute("data-group") === state.activeGroup;
-        btn.classList.toggle("active", isActive);
-        btn.classList.toggle("text-slate-700", !isActive);
-      });
-      document.querySelectorAll("#rangeFilterBar .range-btn").forEach(btn => {
-        const isActive = btn.getAttribute("data-range") === state.timeRange;
-        btn.classList.toggle("active", isActive);
-        btn.classList.toggle("text-slate-700", !isActive);
-      });
-
-      const container = document.getElementById("detailChartsContainer");
-      // Destroy previous detail charts
-      ["detailChart1", "detailChart2"].forEach(destroyChart);
-
-      if (state.activeGroup === "growth") {
-        const gdpQ = getSeries("GDP_YOY_Q", state.timeRange);
-        const iipM = getSeries("IIP_YOY_M", state.timeRange);
-        container.innerHTML = `
-          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-            <h3 class="text-sm font-bold text-slate-900">GDP thực theo quý (YoY, %)</h3>
-            <p class="text-xs text-slate-500 mb-3">Tách riêng từng quý • GDP cả năm: 2024 (+7,09%), 2025 (+8,02%), 9T/2026 (+9,01%)</p>
-            <div class="relative h-72"><canvas id="detailChart1"></canvas></div>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-            <h3 class="text-sm font-bold text-slate-900">Chỉ số sản xuất công nghiệp IIP theo tháng (YoY, %)</h3>
-            <p class="text-xs text-slate-500 mb-3">Tháng 08/2026 để trống do chưa xác minh chỉ số toàn ngành (không điền 0, không nối nét giả)</p>
-            <div class="relative h-72"><canvas id="detailChart2"></canvas></div>
-          </div>
-          <div class="lg:col-span-2 bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-            <h3 class="text-sm font-bold text-slate-900 mb-2">Cầu nội địa — Tổng mức bán lẻ hàng hóa &amp; doanh thu dịch vụ tiêu dùng</h3>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
-              ${["RETAIL_YOY_M|11/2026|Tháng 11/2026", "RETAIL_YOY_CUM|11T/2026|11 tháng 2026", "RETAIL_YOY_CUM|Năm 2025|Năm 2025", "RETAIL_YOY_CUM|Năm 2024|Năm 2024"].map(k => {
-                const [c, per, lab] = k.split("|");
-                const r = RECORDS.find(x => x.code === c && x.period === per);
-                return `<div class="p-3 rounded-lg bg-slate-50 border border-slate-200"><div class="text-slate-500">${lab}</div><div class="text-lg font-bold tabular-nums text-slate-900">+${formatNum(r?.value, 1)}%</div><div class="text-[11px] text-slate-500">${r?.note || "Danh nghĩa, so cùng kỳ"}</div></div>`;
-              }).join("")}
-            </div>
-          </div>
-        `;
-        state.charts.detailChart1 = new Chart(document.getElementById("detailChart1"), {
-          type: "bar",
-          data: {
-            labels: gdpQ.map(d => d.period),
-            datasets: [{ label: "GDP quý (% YoY)", data: gdpQ.map(d => d.value), backgroundColor: "#0F2544", borderRadius: 5 }]
-          },
-          options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { callback: v => v + "%" } } } }
-        });
-        state.charts.detailChart2 = new Chart(document.getElementById("detailChart2"), {
-          type: "line",
-          data: {
-            labels: iipM.map(d => d.period),
-            datasets: [{
-              label: "IIP tháng (% YoY)",
-              data: iipM.map(d => d.value),
-              borderColor: "#1D4ED8",
-              backgroundColor: "rgba(29, 78, 216, 0.1)",
-              fill: false,
-              spanGaps: false,
-              pointRadius: 4,
-              tension: 0.2
-            }]
-          },
-          options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { callback: v => v + "%" } } } }
-        });
-      } else if (state.activeGroup === "inflation") {
-        const cpiYoy = getSeries("CPI_YOY_M", state.timeRange);
-        const cpiMom = getSeries("CPI_MOM_M", state.timeRange);
-        const cpiYtd = getSeries("CPI_YTD_AVG", state.timeRange);
-        const coreYtd = getSeries("CORE_INF_YTD", state.timeRange);
-        container.innerHTML = `
-          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-            <h3 class="text-sm font-bold text-slate-900">CPI tháng YoY (%) &amp; MoM (%)</h3>
-            <p class="text-xs text-slate-500 mb-3">Tách chuỗi riêng; T07/2026 MoM để trống vì chưa xác minh số toàn quốc</p>
-            <div class="relative h-72"><canvas id="detailChart1"></canvas></div>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-            <h3 class="text-sm font-bold text-slate-900">CPI bình quân YTD vs Lạm phát cơ bản YTD (%)</h3>
-            <p class="text-xs text-slate-500 mb-3">So sánh xu hướng lạm phát chung và lạm phát cơ bản bình quân lũy kế</p>
-            <div class="relative h-72"><canvas id="detailChart2"></canvas></div>
-          </div>
-        `;
-        const momMap = new Map(cpiMom.map(d => [d.period, d.value]));
-        state.charts.detailChart1 = new Chart(document.getElementById("detailChart1"), {
-          type: "line",
-          data: {
-            labels: cpiYoy.map(d => d.period),
-            datasets: [
-              { label: "CPI YoY (%)", data: cpiYoy.map(d => d.value), borderColor: "#0F766E", tension: 0.25, pointRadius: 3 },
-              { label: "CPI MoM (%)", data: cpiYoy.map(d => momMap.has(d.period) ? momMap.get(d.period) : null), borderColor: "#D97706", borderDash: [4, 3], spanGaps: false, tension: 0.2, pointRadius: 3 }
-            ]
-          },
-          options: { responsive: true, maintainAspectRatio: false, scales: { y: { ticks: { callback: v => v + "%" } } } }
-        });
-        state.charts.detailChart2 = new Chart(document.getElementById("detailChart2"), {
-          type: "line",
-          data: {
-            labels: cpiYtd.map(d => d.period),
-            datasets: [
-              { label: "CPI bình quân YTD (%)", data: cpiYtd.map(d => d.value), borderColor: "#0F2544", tension: 0.2, pointRadius: 4 },
-              { label: "Lạm phát cơ bản YTD (%)", data: coreYtd.map(d => d.value), borderColor: "#059669", tension: 0.2, pointRadius: 4 }
-            ]
-          },
-          options: { responsive: true, maintainAspectRatio: false, scales: { y: { suggestedMin: 2, suggestedMax: 5, ticks: { callback: v => v + "%" } } } }
-        });
-      } else {
-        // trade / external sector
-        if (state.activeGroup !== "trade") state.activeGroup = "trade";
-        const tradeBal = getSeries("TRADE_BAL_CUM", state.timeRange);
-        const fdiReg = getSeries("FDI_REG_CUM", state.timeRange);
-        const fdiDisb = getSeries("FDI_DISB_CUM", state.timeRange);
-        const fx = getSeries("FX_CENTRAL", "all");
-        const exp11 = RECORDS.find(r => r.code === "EXPORT_CUM" && r.period === "11T/2026");
-        const imp11 = RECORDS.find(r => r.code === "IMPORT_CUM" && r.period === "11T/2026");
-        container.innerHTML = `
-          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-            <h3 class="text-sm font-bold text-slate-900">Cán cân thương mại lũy kế/năm (tỷ USD)</h3>
-            <p class="text-xs text-slate-500 mb-3">Riêng T9 (+1,30), T10 (+7,31), T11/2026 (+4,24 tỷ USD) xuất siêu 3 tháng liên tiếp</p>
-            <div class="relative h-72"><canvas id="detailChart1"></canvas></div>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-            <h3 class="text-sm font-bold text-slate-900">Vốn FDI đăng ký và thực hiện (tỷ USD)</h3>
-            <p class="text-xs text-slate-500 mb-3">Hai chỉ tiêu độc lập, không cộng gộp • Nguồn: Cục Thống kê / Cục ĐTNN</p>
-            <div class="relative h-72"><canvas id="detailChart2"></canvas></div>
-          </div>
-          <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-              <div class="text-xs font-semibold text-slate-600">Xuất khẩu 11T/2026</div>
-              <div class="text-2xl font-bold tabular-nums text-slate-900 mt-1">${formatNum(exp11?.value, 2)} tỷ USD</div>
-              <div class="text-[11px] text-slate-500 mt-1">${exp11?.note || ""} • Cục Thống kê</div>
-            </div>
-            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-              <div class="text-xs font-semibold text-slate-600">Nhập khẩu 11T/2026</div>
-              <div class="text-2xl font-bold tabular-nums text-slate-900 mt-1">${formatNum(imp11?.value, 2)} tỷ USD</div>
-              <div class="text-[11px] text-slate-500 mt-1">${imp11?.note || ""} • Cục Thống kê</div>
-            </div>
-            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-              <div class="text-xs font-semibold text-slate-600">Tỷ giá trung tâm VND/USD (${fx[0]?.period || ""})</div>
-              <div class="text-2xl font-bold tabular-nums text-slate-900 mt-1">${formatNum(fx[0]?.value, 0)}</div>
-              <div class="text-[11px] text-slate-500 mt-1">${fx[0]?.note || ""} • <a href="${URLS.VNFINANCE_FX}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline">VietnamFinance dẫn NHNN &#8599;</a></div>
-            </div>
-          </div>
-        `;
-        state.charts.detailChart1 = new Chart(document.getElementById("detailChart1"), {
-          type: "bar",
-          data: {
-            labels: tradeBal.map(d => d.period),
-            datasets: [{ label: "Cán cân thương mại (tỷ USD)", data: tradeBal.map(d => d.value), backgroundColor: tradeBal.map(d => d.value >= 0 ? "#047857" : "#B91C1C"), borderRadius: 5 }]
-          },
-          options: { responsive: true, maintainAspectRatio: false, scales: { y: { ticks: { callback: v => v + " tỷ" } } } }
-        });
-        const periodsFdi = Array.from(new Set([...fdiReg.map(d => d.period), ...fdiDisb.map(d => d.period)]));
-        const regMap = new Map(fdiReg.map(d => [d.period, d.value]));
-        const disbMap = new Map(fdiDisb.map(d => [d.period, d.value]));
-        state.charts.detailChart2 = new Chart(document.getElementById("detailChart2"), {
-          type: "bar",
-          data: {
-            labels: periodsFdi,
-            datasets: [
-              { label: "FDI đăng ký (tỷ USD)", data: periodsFdi.map(p => regMap.get(p) ?? null), backgroundColor: "#1E3A5F", borderRadius: 4 },
-              { label: "FDI thực hiện (tỷ USD)", data: periodsFdi.map(p => disbMap.get(p) ?? null), backgroundColor: "#0EA5E9", borderRadius: 4 }
-            ]
-          },
-          options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, ticks: { callback: v => v + " tỷ" } } } }
-        });
-      }
-    }
-
-    // =========================================================================
-    // 6. RENDER DATA TABLE & CSV EXPORT
-    // =========================================================================
-    function populateIndicatorFilter() {
-      const sel = document.getElementById("filterIndicator");
-      Object.values(INDICATORS).forEach(ind => {
-        const opt = document.createElement("option");
-        opt.value = ind.code;
-        opt.textContent = `${ind.code} — ${ind.name}`;
-        sel.appendChild(opt);
-      });
-    }
-
-    function getFilteredRecords() {
-      const q = document.getElementById("filterSearch").value.trim().toLowerCase();
-      const grp = document.getElementById("filterGroup").value;
-      const indCode = document.getElementById("filterIndicator").value;
-      const st = document.getElementById("filterStatus").value;
-      return RECORDS.filter(r => {
-        const meta = INDICATORS[r.code];
-        if (grp !== "all" && meta.group !== grp) return false;
-        if (indCode !== "all" && r.code !== indCode) return false;
-        if (st !== "all" && r.status !== st) return false;
-        if (q) {
-          const hay = `${r.code} ${meta.name} ${r.period} ${r.org} ${r.status} ${r.note}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-    }
-
-    function renderDataTable() {
-      const rows = getFilteredRecords();
-      document.getElementById("tableCountLabel").textContent = `Đang hiển thị ${rows.length} / ${RECORDS.length} bản ghi kiểm chứng`;
-      const tbody = document.getElementById("dataTableBody");
-      if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-500">Không có bản ghi nào khớp bộ lọc hiện tại.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = rows.map(r => {
-        const meta = INDICATORS[r.code];
-        const valText = r.value === null ? `<span class="text-rose-700 font-medium">Chưa xác minh</span>` : `<span class="font-semibold text-slate-900 tabular-nums">${formatNum(r.value, r.code === "FX_CENTRAL" ? 0 : 2)}</span>`;
-        return `
-          <tr class="hover:bg-slate-50">
-            <td class="py-2 px-3 font-mono text-[11px] text-slate-700 whitespace-nowrap">${r.code}</td>
-            <td class="py-2 px-3 font-medium text-slate-900">${meta.name}</td>
-            <td class="py-2 px-3 whitespace-nowrap text-slate-800">${r.period}</td>
-            <td class="py-2 px-3 text-right whitespace-nowrap">${valText}</td>
-            <td class="py-2 px-3 whitespace-nowrap text-slate-600">${meta.unit}</td>
-            <td class="py-2 px-3 text-slate-600 max-w-[200px]">${meta.method}</td>
-            <td class="py-2 px-3 whitespace-nowrap">
-              <span class="px-1.5 py-0.5 rounded border text-[10px] font-medium ${statusBadgeClass(r.status)}">${r.status} (${r.version})</span>
-            </td>
-            <td class="py-2 px-3 whitespace-nowrap text-slate-700">${r.org}</td>
-            <td class="py-2 px-3 whitespace-nowrap text-slate-600">${r.pubDate}</td>
-            <td class="py-2 px-3 whitespace-nowrap">
-              <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline font-medium">Mở nguồn &#8599;</a>
-            </td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function exportFilteredCsv() {
-      const rows = getFilteredRecords();
-      const headers = ["Ma_Chi_Tieu", "Ten_Chi_Tieu", "Ky_Bao_Cao", "Gia_Tri", "Don_Vi", "Phuong_Phap_So_Sanh", "Trang_Thai", "Phien_Ban", "To_Chuc_Cong_Bo", "Ngay_Cong_Bo", "Thoi_Diem_Thu_Thap", "Duong_Dan_Nguon", "Ghi_Chu"];
-      const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const csvLines = [headers.join(",")];
-      rows.forEach(r => {
-        const meta = INDICATORS[r.code];
-        csvLines.push([
-          r.code, meta.name, r.period, r.value === null ? "Chưa xác minh" : r.value,
-          meta.unit, meta.method, r.status, r.version, r.org, r.pubDate, r.collectedAt, r.url, r.note
-        ].map(esc).join(","));
-      });
-      const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = `vietnam_macro_monitor_${rows.length}_records.csv`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(link.href);
-      showToast(`Đã tải xuống ${rows.length} bản ghi định dạng CSV.`);
-    }
-
-    // =========================================================================
-    // 7. SOURCES & METHODOLOGY
-    // =========================================================================
-    function renderMethodologyView() {
-      document.getElementById("sourceRegistryBody").innerHTML = SOURCES.map(s => `
-        <tr class="hover:bg-slate-50">
-          <td class="py-2.5 px-3 font-medium text-slate-900">
-            <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline">${s.name} &#8599;</a>
-          </td>
-          <td class="py-2.5 px-3 text-slate-700">${s.scope}</td>
-          <td class="py-2.5 px-3 text-slate-600">${s.type}</td>
-          <td class="py-2.5 px-3 tabular-nums text-slate-600 whitespace-nowrap">${s.lastChecked}</td>
-        </tr>
-      `).join("");
-
-      document.getElementById("revisionTableBody").innerHTML = REVISIONS.map(r => `
-        <tr class="hover:bg-slate-50">
-          <td class="py-2.5 px-3 font-medium text-slate-900">${r.indicator}</td>
-          <td class="py-2.5 px-3 font-medium text-slate-700 whitespace-nowrap">${r.period}</td>
-          <td class="py-2.5 px-3 text-slate-600">${r.v1}</td>
-          <td class="py-2.5 px-3 font-semibold text-slate-900">${r.v2}</td>
-          <td class="py-2.5 px-3 text-slate-600">${r.note}</td>
-          <td class="py-2.5 px-3 whitespace-nowrap"><a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline font-medium">${r.urlLabel} &#8599;</a></td>
-        </tr>
-      `).join("");
-
-      document.getElementById("methodologyGrid").innerHTML = Object.values(INDICATORS).map(ind => `
-        <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <span class="font-bold text-slate-900">${ind.name}</span>
-            <span class="font-mono text-[10px] px-1.5 py-0.5 bg-white border border-slate-200 rounded text-slate-600">${ind.code}</span>
-          </div>
-          <p class="text-slate-600 mb-1.5">${ind.desc}</p>
-          <div class="text-[11px] text-slate-500 flex flex-wrap gap-x-3 gap-y-0.5">
-            <span><strong>Đơn vị:</strong> ${ind.unit}</span>
-            <span><strong>Tần suất:</strong> ${ind.freq}</span>
-            <span><strong>So sánh:</strong> ${ind.method}</span>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    // =========================================================================
-    // 8. TAB SWITCHING & INTERACTIVE EVENTS
-    // =========================================================================
-    const TAB_IDS = ["overview", "details", "banking", "intl", "table"];
-    // Tab cũ đã gộp: giữ địa chỉ #analytics, #methodology cho liên kết đã lưu
-    const TAB_ALIASES = { analytics: ["details", "analyticsBlock"], methodology: ["table", "methodologyBlock"] };
-
-    function switchTab(tabName) {
-      let anchor = null;
-      if (TAB_ALIASES[tabName]) [tabName, anchor] = TAB_ALIASES[tabName];
-      if (!TAB_IDS.includes(tabName)) tabName = "overview";
-      state.activeTab = tabName;
-      TAB_IDS.forEach(t => {
-        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName);
-      });
-      document.querySelectorAll("nav .tab-btn").forEach(btn => {
-        const isActive = btn.getAttribute("data-tab") === tabName;
-        btn.classList.toggle("active", isActive);
-        btn.classList.toggle("text-slate-200", !isActive);
-      });
-      if (location.hash !== "#" + tabName) history.replaceState(null, "", "#" + tabName);
-      window.scrollTo({ top: 0 });
-      if (tabName === "overview") renderOverview();
-      if (tabName === "banking") renderBankingView();
-      if (tabName === "intl") renderIntlView();
-      if (tabName === "details") { renderDetailView(); renderAnalyticsView(); }
-      if (tabName === "table") { renderDataTable(); renderMethodologyView(); }
-      if (anchor) setTimeout(() => document.getElementById(anchor).scrollIntoView({ behavior: "smooth", block: "start" }), 50);
-    }
-
-    // Bind listeners on DOM ready
-    document.addEventListener("DOMContentLoaded", () => {
-      populateIndicatorFilter();
-      renderOverview();
-
-      document.querySelectorAll("nav .tab-btn").forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
-      });
-
-      document.addEventListener("click", e => {
-        const g = e.target.closest("[data-jump-group]");
-        if (g) { state.activeGroup = g.getAttribute("data-jump-group"); switchTab("details"); return; }
-        const t = e.target.closest("[data-jump-tab]");
-        if (t) { switchTab(t.getAttribute("data-jump-tab")); return; }
-        const tb = e.target.closest("[data-jump-table]");
-        if (tb) {
-          document.getElementById("filterSearch").value = "";
-          document.getElementById("filterGroup").value = "all";
-          document.getElementById("filterStatus").value = "all";
-          document.getElementById("filterIndicator").value = tb.getAttribute("data-jump-table");
-          switchTab("table");
-        }
-      });
-
-      document.querySelectorAll("#groupFilterBar .pill-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.activeGroup = btn.getAttribute("data-group");
-          renderDetailView();
-        });
-      });
-
-      document.querySelectorAll("#rangeFilterBar .range-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.timeRange = btn.getAttribute("data-range");
-          renderDetailView();
-        });
-      });
-
-      ["filterSearch", "filterGroup", "filterIndicator", "filterStatus"].forEach(id => {
-        document.getElementById(id).addEventListener("input", renderDataTable);
-        document.getElementById(id).addEventListener("change", renderDataTable);
-      });
-
-      document.getElementById("exportCsvBtn").addEventListener("click", exportFilteredCsv);
-      document.getElementById("copyBriefBtn").addEventListener("click", copyExecutiveBrief);
-      document.getElementById("overlayPresetSelect").addEventListener("change", renderOverlayChart);
-      document.getElementById("toggleBenchmarkLine").addEventListener("change", renderOverlayChart);
-      document.getElementById("compIndicator").addEventListener("change", () => {
-        populateComparatorPeriods();
-        renderComparatorResult();
-      });
-      document.getElementById("compPeriodA").addEventListener("change", renderComparatorResult);
-      document.getElementById("compPeriodB").addEventListener("change", renderComparatorResult);
-
-      const initialTab = location.hash.replace("#", "");
-      if (initialTab && initialTab !== "overview") switchTab(initialTab);
-    });
-
-    // =========================================================================
-    // 9. ADVANCED ANALYTICS, PERIOD COMPARATOR, BRIEF EXPORT & CSV SYNC
-    // =========================================================================
-    function renderAnalyticsView() {
-      renderOverlayChart();
-      renderCpiHeatmap();
-      initComparatorControls();
-      renderComparatorResult();
-    }
-
-    function renderOverlayChart() {
-      destroyChart("overlayChart");
-      const preset = document.getElementById("overlayPresetSelect").value;
-      const showTarget = document.getElementById("toggleBenchmarkLine").checked;
-      const foot = document.getElementById("overlayFootnote");
-      let labels = [], datasets = [], scales = {};
-
-      if (preset === "cpi_yoy_mom") {
-        const yoy = getSeries("CPI_YOY_M", "ytd");
-        const momMap = new Map(getSeries("CPI_MOM_M", "ytd").map(d => [d.period, d.value]));
-        labels = yoy.map(d => d.period);
-        datasets = [
-          { label: "CPI YoY (% — trục trái)", data: yoy.map(d => d.value), borderColor: "#0F2544", backgroundColor: "rgba(15,37,68,0.08)", yAxisID: "y", tension: 0.25, pointRadius: 3.5 },
-          { label: "CPI MoM (% — trục phải)", data: labels.map(p => momMap.has(p) ? momMap.get(p) : null), borderColor: "#D97706", backgroundColor: "rgba(217,119,6,0.12)", yAxisID: "y1", spanGaps: false, tension: 0.2, pointRadius: 3.5, borderDash: [4, 3] }
-        ];
-        if (showTarget) {
-          datasets.push({ label: "Ngưỡng tham chiếu CPI (4,5%)", data: labels.map(() => 4.5), borderColor: "#B91C1C", borderWidth: 1.5, borderDash: [6, 4], pointRadius: 0, yAxisID: "y" });
-        }
-        scales = {
-          y: { type: "linear", position: "left", title: { display: true, text: "YoY (%)" }, suggestedMin: 2, suggestedMax: 6 },
-          y1: { type: "linear", position: "right", title: { display: true, text: "MoM (%)" }, grid: { drawOnChartArea: false }, suggestedMin: -2, suggestedMax: 2 }
-        };
-        foot.textContent = "Ghi chú: CPI MoM T07/2026 để trống minh bạch do chưa xác minh số liệu toàn quốc; đường 4,5% là ngưỡng tham chiếu điều hành.";
-      } else if (preset === "cpi_vs_core") {
-        const cpi = getSeries("CPI_YTD_AVG", "24m");
-        const coreMap = new Map(getSeries("CORE_INF_YTD", "24m").map(d => [d.period, d.value]));
-        labels = cpi.map(d => d.period);
-        datasets = [
-          { label: "CPI bình quân YTD (%)", data: cpi.map(d => d.value), borderColor: "#0F2544", tension: 0.2, pointRadius: 4, yAxisID: "y" },
-          { label: "Lạm phát cơ bản YTD (%)", data: labels.map(p => coreMap.get(p) ?? null), borderColor: "#059669", tension: 0.2, pointRadius: 4, yAxisID: "y" }
-        ];
-        if (showTarget) {
-          datasets.push({ label: "Ngưỡng tham chiếu CPI (4,5%)", data: labels.map(() => 4.5), borderColor: "#B91C1C", borderWidth: 1.5, borderDash: [6, 4], pointRadius: 0, yAxisID: "y" });
-        }
-        scales = { y: { suggestedMin: 2.5, suggestedMax: 5.0, ticks: { callback: v => v + "%" } } };
-        foot.textContent = "Ghi chú: So sánh khoảng cách giữa lạm phát toàn phần và lạm phát cơ bản bình quân lũy kế (24 tháng gần nhất).";
-      } else if (preset === "fdi_reg_disb") {
-        const reg = getSeries("FDI_REG_CUM", "24m");
-        const disbMap = new Map(getSeries("FDI_DISB_CUM", "24m").map(d => [d.period, d.value]));
-        labels = reg.map(d => d.period);
-        datasets = [
-          { type: "bar", label: "FDI Đăng ký (tỷ USD)", data: reg.map(d => d.value), backgroundColor: "#1E3A5F", borderRadius: 4, yAxisID: "y" },
-          { type: "bar", label: "FDI Thực hiện (tỷ USD)", data: labels.map(p => disbMap.get(p) ?? null), backgroundColor: "#0EA5E9", borderRadius: 4, yAxisID: "y" }
-        ];
-        scales = { y: { beginAtZero: true, ticks: { callback: v => v + " tỷ" } } };
-        foot.textContent = "Ghi chú: Vốn FDI đăng ký và vốn thực hiện tách riêng hoàn toàn; kỳ 6T/2025 và 10T/2025 chưa nạp số thực hiện tương ứng nên để trống.";
-      } else {
-        const gdp = getSeries("GDP_YOY_Q", "24m");
-        labels = gdp.map(d => d.period);
-        datasets = [
-          { type: "bar", label: "GDP thực theo quý (% YoY)", data: gdp.map(d => d.value), backgroundColor: gdp.map(d => d.year === 2026 ? "#0F2544" : "#94A3B8"), borderRadius: 5, yAxisID: "y" }
-        ];
-        if (showTarget) {
-          datasets.push({ type: "line", label: "Mục tiêu tăng trưởng 2026 (≥10%)", data: labels.map(() => 10.0), borderColor: "#047857", borderWidth: 2, borderDash: [6, 4], pointRadius: 0, yAxisID: "y" });
-        }
-        scales = { y: { beginAtZero: true, max: 11, ticks: { callback: v => v + "%" } } };
-        foot.textContent = "Ghi chú: GDP thực từng quý độc lập (không cộng dồn lũy kế) trong 24 tháng gần nhất.";
-      }
-
-      state.charts.overlayChart = new Chart(document.getElementById("overlayChart"), {
-        type: "line",
-        data: { labels, datasets },
-        options: { responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, scales }
-      });
-    }
-
-    function renderCpiHeatmap() {
-      const cpiAll = getSeries("CPI_YOY_M", "all");
-      const lookup = new Map(cpiAll.map(r => [r.period, r.value]));
-      const years = [2025, 2026];
-      const cellStyle = v => {
-        if (v === undefined || v === null) return "bg-slate-100 text-slate-400";
-        if (v > 4.5) return "bg-rose-100 text-rose-900 font-semibold";
-        if (v >= 3.5) return "bg-amber-100 text-amber-900 font-medium";
-        return "bg-emerald-100 text-emerald-900";
-      };
-      document.getElementById("cpiHeatmapBody").innerHTML = years.map(y => {
-        const tds = [];
-        for (let m = 1; m <= 12; m++) {
-          const key = `${String(m).padStart(2, "0")}/${y}`;
-          const val = lookup.get(key);
-          tds.push(`<td class="py-2 px-1 tabular-nums border border-white rounded ${cellStyle(val)}" title="${key}">${val !== undefined ? formatNum(val, 2) : "—"}</td>`);
-        }
-        return `<tr><td class="py-2 px-2 text-left font-bold text-slate-800">${y}</td>${tds.join("")}</tr>`;
-      }).join("");
-    }
-
-    function initComparatorControls() {
-      const indSel = document.getElementById("compIndicator");
-      if (indSel.options.length === 0) {
-        const eligible = Object.values(INDICATORS).filter(ind => RECORDS.filter(r => r.code === ind.code && r.value !== null).length >= 2);
-        eligible.forEach(ind => {
-          const opt = document.createElement("option");
-          opt.value = ind.code;
-          opt.textContent = `${ind.name} (${ind.unit})`;
-          indSel.appendChild(opt);
-        });
-        indSel.value = "GDP_YOY_Q";
-        populateComparatorPeriods();
-      }
-    }
-
-    function populateComparatorPeriods() {
-      const code = document.getElementById("compIndicator").value;
-      const rows = RECORDS.filter(r => r.code === code && r.value !== null);
-      const selA = document.getElementById("compPeriodA");
-      const selB = document.getElementById("compPeriodB");
-      selA.innerHTML = "";
-      selB.innerHTML = "";
-      rows.forEach((r, idx) => {
-        const o1 = document.createElement("option"); o1.value = idx; o1.textContent = r.period; selA.appendChild(o1);
-        const o2 = document.createElement("option"); o2.value = idx; o2.textContent = r.period; selB.appendChild(o2);
-      });
-      if (rows.length >= 2) {
-        selA.value = String(Math.max(0, rows.length - 2));
-        selB.value = String(rows.length - 1);
-      }
-    }
-
-    function renderComparatorResult() {
-      const code = document.getElementById("compIndicator").value;
-      const meta = INDICATORS[code];
-      const rows = RECORDS.filter(r => r.code === code && r.value !== null);
-      const rA = rows[Number(document.getElementById("compPeriodA").value)];
-      const rB = rows[Number(document.getElementById("compPeriodB").value)];
-      const box = document.getElementById("compResultBox");
-      if (!rA || !rB) {
-        box.innerHTML = `<span class="text-slate-500">Chưa đủ 2 kỳ dữ liệu xác minh để so sánh.</span>`;
-        return;
-      }
-      const diff = rB.value - rA.value;
-      const diffUnit = meta.unit === "%" ? "đpt" : meta.unit;
-      const sign = diff > 0 ? "+" : "";
-      const diffColor = diff > 0 ? "text-emerald-800 bg-emerald-50 border-emerald-200" : (diff < 0 ? "text-rose-800 bg-rose-50 border-rose-200" : "text-slate-700 bg-slate-100 border-slate-200");
-      box.innerHTML = `
-        <div class="grid grid-cols-3 gap-2 items-center text-center mb-3">
-          <div class="p-2.5 rounded-lg bg-white border border-slate-200">
-            <div class="text-[11px] text-slate-500">Kỳ A: ${rA.period}</div>
-            <div class="text-lg font-bold text-slate-900 tabular-nums">${formatNum(rA.value, 2)} ${meta.unit}</div>
-            <a href="${rA.url}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-blue-800 hover:underline">${rA.status} &#8599;</a>
-          </div>
-          <div class="p-2.5 rounded-lg border ${diffColor}">
-            <div class="text-[10px] uppercase font-semibold">Chênh lệch (B - A)</div>
-            <div class="text-base font-bold tabular-nums">${sign}${formatNum(diff, 2)} ${diffUnit}</div>
-          </div>
-          <div class="p-2.5 rounded-lg bg-white border border-slate-200">
-            <div class="text-[11px] text-slate-500">Kỳ B: ${rB.period}</div>
-            <div class="text-lg font-bold text-slate-900 tabular-nums">${formatNum(rB.value, 2)} ${meta.unit}</div>
-            <a href="${rB.url}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-blue-800 hover:underline">${rB.status} &#8599;</a>
-          </div>
-        </div>
-        <div class="text-[11px] text-slate-600">Phương pháp: <strong>${meta.method}</strong> • So sánh cùng đơn vị, cùng phạm vi thống kê.</div>
-      `;
-    }
-
-    function copyExecutiveBrief() {
-      const brief = [
-        "BẢN TIN KINH TẾ VĨ MÔ VIỆT NAM — CẬP NHẬT 04/12/2026",
-        "(Biên soạn: Nguyễn Công Hùng | Nguồn: Cục Thống kê - Bộ Tài chính, đối chiếu NHNN, IMF, WB, ADB, AMRO | Tài liệu tham khảo)",
-        "",
-        "1. TĂNG TRƯỞNG & SẢN XUẤT:",
-        "- GDP quý III/2026 ước tăng +9,95% YoY (Q1: +8,15%; Q2: +8,81%); lũy kế 9T/2026 đạt +9,01% YoY.",
-        "- Chỉ số sản xuất công nghiệp (IIP) tháng 11/2026 tăng +18,6% YoY (+3,6% MoM); lũy kế 11T/2026 tăng +13,0% YoY (cao nhất cùng kỳ từ 2019).",
-        "- Tổng mức bán lẻ & DV tiêu dùng T11/2026 tăng +16,7% YoY (11T: +13,9% danh nghĩa; +8,4% loại trừ giá).",
-        "",
-        "2. LẠM PHÁT:",
-        "- CPI tháng 11/2026 giảm -1,41% MoM và tăng +3,14% YoY (dịu lại từ +5,09% của T10).",
-        "- CPI bình quân 11T/2026 tăng +4,44% YoY; lạm phát cơ bản bình quân tăng +4,19% (riêng T11: +3,68% YoY).",
-        "",
-        "3. THƯƠNG MẠI & FDI:",
-        "- Cán cân thương mại T11/2026 xuất siêu +4,24 tỷ USD (tháng thứ 3 liên tiếp xuất siêu); lũy kế 11T/2026 nhập siêu -7,81 tỷ USD (tổng XNK đạt 1.137,17 tỷ USD).",
-        "- Vốn FDI 11T/2026: Đăng ký đạt 58,11 tỷ USD (+72,5% YoY); Thực hiện đạt 26,80 tỷ USD (+13,6% YoY).",
-        "",
-        "4. TIỀN TỆ & NGÂN HÀNG (NHNN, trích qua báo chí ngành):",
-        "- Tăng trưởng tín dụng đến cuối T11/2026 đạt +14,4% so với cuối năm 2025.",
-        "- Tỷ giá trung tâm VND/USD ngày 03/12/2026: 25.700 VND/USD.",
-        "- Nợ xấu nội bảng (loại trừ 5 NH đặc biệt) 31/08/2026: 1,66%; toàn hệ thống 30/06/2026: 3,31%.",
-        "- LDR toàn hệ thống 30/09/2026: 76,07%; vốn ngắn hạn cho vay trung, dài hạn: 28,25%.",
-        "- Thông tư 50/2026/TT-NHNN có hiệu lực 01/12/2026: trần LDR 95%, lộ trình LCR/NSFR từ 01/10/2028.",
-        "",
-        "5. GÓC NHÌN TỔ CHỨC QUỐC TẾ:",
-        "- Dự báo GDP 2026: IMF 9,2% (Article IV, 13/11/2026); ADB 7,8% (09/2026); AMRO ~7,5% (09/2026); WB 7,4% (10/2026).",
-        "- IMF khuyến nghị ưu tiên ổn định giá, tín dụng cuối năm khoảng 15%, củng cố vốn – thanh khoản ngân hàng, đẩy nhanh Basel III, tránh nới lỏng thêm quy định.",
-        "- AMRO khuyến nghị bình thường hóa chính sách tiền tệ (duy trì thanh khoản phù hợp), tăng cường giám sát an toàn vĩ mô đối với bất động sản và cho vay hộ gia đình.",
-        "- Moody's nâng hạng tín nhiệm quốc gia lên Ba1 (ổn định) ngày 27/11/2026; S&P: BB+; Fitch: BB+ (ổn định).",
-        "",
-        "Nguồn chính: " + URLS.NSO_T11_2026
-      ].join("\n");
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(brief).then(() => showToast("Đã sao chép Bản tin vĩ mô sẵn sàng dán vào Email/Google Docs.")).catch(() => fallbackCopy(brief));
-      } else {
-        fallbackCopy(brief);
-      }
-    }
-
-    // =========================================================================
-    // 10. INTERNATIONAL ORGANISATIONS VIEW
-    // =========================================================================
-    const ORG_COLORS = { "IMF": "#0F2544", "World Bank": "#0369A1", "ADB": "#0F766E", "AMRO": "#B45309" };
-
-    function fmtForecast(v) {
-      if (v === null || v === undefined) return '<span class="text-slate-400">—</span>';
-      if (typeof v === "string") return `<span class="text-rose-800 font-medium">${v}</span>`;
-      return `<span class="font-semibold text-slate-900 tabular-nums">${formatNum(v, 1)}</span>`;
-    }
-
-    function renderIntlView() {
-      // Forecast table
-      document.getElementById("intlForecastBody").innerHTML = INTL_FORECASTS.map(f => `
-        <tr class="hover:bg-slate-50 ${f.latest ? "" : "text-slate-500"}">
-          <td class="py-2 px-2.5">
-            <div class="flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full shrink-0" style="background:${ORG_COLORS[f.org]}"></span>
-              <span class="font-semibold text-slate-900">${f.org}</span>
-              ${f.latest ? "" : '<span class="text-[10px] px-1 rounded bg-slate-100 border border-slate-200">bản trước</span>'}
-            </div>
-            <div class="text-[11px] text-slate-500 mt-0.5">${f.pub}</div>
-          </td>
-          <td class="py-2 px-2.5 whitespace-nowrap tabular-nums">${f.date}</td>
-          <td class="py-2 px-2.5 text-right whitespace-nowrap">${fmtForecast(f.gdp26)}</td>
-          <td class="py-2 px-2.5 text-right whitespace-nowrap">${fmtForecast(f.gdp27)}</td>
-          <td class="py-2 px-2.5 text-right whitespace-nowrap">${fmtForecast(f.cpi26)}</td>
-          <td class="py-2 px-2.5 text-right whitespace-nowrap">${fmtForecast(f.cpi27)}</td>
-          <td class="py-2 px-2.5 whitespace-nowrap">
-            <a href="${f.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline font-medium">Mở &#8599;</a>
-            <div><span class="text-[10px] px-1.5 py-0.5 rounded border ${statusBadgeClass(f.status)}">${f.status === "Chính thức" ? "Gốc" : "Thứ cấp"}</span></div>
-          </td>
-        </tr>`).join("");
-
-      // Forecast chart
-      destroyChart("intlForecastChart");
-      const fc = INTL_FORECASTS.slice().sort((a, b) => b.gdp26 - a.gdp26);
-      const actual9m = RECORDS.find(r => r.code === "GDP_YOY_CUM" && r.period === "9T/2026");
-      state.charts.intlForecastChart = new Chart(document.getElementById("intlForecastChart"), {
-        type: "bar",
-        data: {
-          labels: fc.map(f => f.short),
-          datasets: [
-            { type: "bar", label: "Dự báo GDP 2026 (%)", data: fc.map(f => f.gdp26), backgroundColor: fc.map(f => ORG_COLORS[f.org] + (f.latest ? "" : "66")), borderRadius: 5, maxBarThickness: 38, order: 2 },
-            { type: "line", label: "Thực hiện 9T/2026 (NSO)", data: fc.map(() => actual9m ? actual9m.value : null), borderColor: "#B91C1C", borderWidth: 1.5, borderDash: [6, 4], pointRadius: 0, order: 1 }
-          ]
-        },
-        options: {
-          responsive: true, maintainAspectRatio: false,
-          plugins: {
-            legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } },
-            tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${formatNum(ctx.parsed.y, ctx.datasetIndex === 0 ? 1 : 2)}%` } }
-          },
-          scales: {
-            y: { beginAtZero: true, suggestedMax: 10, grid: { color: "#F1F5F9" }, ticks: { callback: v => v + "%" } },
-            x: { grid: { display: false }, ticks: { font: { size: 10 } } }
-          }
-        }
-      });
-
-      // Topic filter
-      const bar = document.getElementById("intlTopicBar");
-      const chip = (key, label) => `<button type="button" data-intl-topic="${key}" class="pill-btn ${state.intlTopic === key ? "active" : "text-slate-700 hover:bg-slate-50"} px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-200">${label}</button>`;
-      bar.innerHTML = chip("all", "Tất cả") + INTL_TOPICS.map(t => chip(t.key, t.label)).join("");
-      bar.querySelectorAll("[data-intl-topic]").forEach(b => b.addEventListener("click", () => {
-        state.intlTopic = b.getAttribute("data-intl-topic");
-        renderIntlView();
-      }));
-
-      const cell = v => v ? `<td class="py-2.5 px-3 text-slate-700 leading-relaxed">${v}</td>` : `<td class="py-2.5 px-3 text-slate-300">—</td>`;
-      document.getElementById("intlMatrixBody").innerHTML = INTL_TOPICS
-        .filter(t => state.intlTopic === "all" || state.intlTopic === t.key)
-        .map(t => {
-          const m = INTL_MATRIX[t.key];
-          return `<tr class="hover:bg-slate-50"><td class="py-2.5 px-3 font-semibold text-slate-900">${t.label}</td>${cell(m.imf)}${cell(m.amro)}${cell(m.wb)}${cell(m.adb)}</tr>`;
-        }).join("");
-
-      // Ratings
-      const ladder = ["BB", "BB+", "BBB-"];
-      document.getElementById("intlRatings").innerHTML = INTL_RATINGS.map(r => `
-        <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="font-bold text-slate-900 w-20">${r.agency}</span>
-              <span class="text-lg font-bold tabular-nums ${r.change === "up" ? "text-emerald-800" : "text-slate-900"}">${r.rating}${r.change === "up" ? " ↑" : ""}</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded border bg-white border-slate-200 text-slate-600">${r.outlook}</span>
-            </div>
-            <span class="text-[10px] font-medium px-1.5 py-0.5 rounded border bg-amber-50 border-amber-200 text-amber-800 whitespace-nowrap">Cách hạng đầu tư ${r.notches} bậc</span>
-          </div>
-          <div class="text-[11px] text-slate-500 mt-1">${r.date}</div>
-          <p class="text-slate-600 mt-1 leading-relaxed">${r.note}</p>
-          <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-800 hover:underline font-medium">Nguồn đối chiếu &#8599;</a>
-        </div>`).join("");
-
-      // Ấn phẩm mới nhất & trang Việt Nam
-      document.getElementById("intlOrgCards").innerHTML = INTL_ORGS.map(g => `
-        <div class="rounded-lg border border-slate-200 border-t-4 ${g.color} p-3.5 bg-white flex flex-col gap-2 text-xs">
-          <div class="font-bold text-slate-900">${g.org}</div>
-          <div>
-            <div class="text-[11px] text-slate-500 tabular-nums">${g.latest.date}</div>
-            <a href="${g.latest.url}" target="_blank" rel="noopener noreferrer" class="font-semibold text-blue-800 hover:underline">${g.latest.title} &#8599;</a>
-            <p class="text-slate-600 mt-0.5 leading-relaxed">${g.latest.desc}</p>
-          </div>
-          <div class="text-[11px] text-slate-500"><span class="font-medium text-slate-600">Kỳ tiếp theo:</span> ${g.next}</div>
-          <ul class="mt-auto pt-2 border-t border-slate-100 space-y-1">
-            ${g.links.map(i => `<li><a href="${i.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline">${i.label} &#8599;</a></li>`).join("")}
-          </ul>
-        </div>`).join("");
-    }
-
-    // =========================================================================
-    // 11. BANKING VIEW
-    // =========================================================================
-    function renderBankingView() {
-      document.getElementById("bankKpiGrid").innerHTML = BANK_KPIS.map(c => `
-        <div class="bg-white border border-slate-200 border-t-4 ${c.accent} rounded-xl p-4 shadow-sm flex flex-col justify-between">
-          <div>
-            <div class="flex items-start justify-between gap-2 mb-2">
-              <span class="text-xs font-semibold text-slate-600 leading-snug">${c.title}</span>
-              <span class="text-[10px] font-medium px-1.5 py-0.5 rounded border shrink-0 ${statusBadgeClass(c.status)}">${c.status === "Nguồn thứ cấp đối chiếu" ? "Qua báo chí" : c.status}</span>
-            </div>
-            <div class="text-2xl font-bold text-slate-900 tabular-nums tracking-tight">${c.value}</div>
-            <div class="text-xs font-medium text-slate-700 mt-0.5">${c.period}</div>
-            <div class="text-[11px] text-slate-500 mt-1.5">${c.sub}</div>
-          </div>
-          <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px]">
-            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline font-medium">${c.src} &#8599;</a>
-          </div>
-        </div>`).join("");
-
-      // Credit chart
-      destroyChart("bankCreditChart");
-      const cr = getSeries("CREDIT_YTD", "ytd");
-      state.charts.bankCreditChart = new Chart(document.getElementById("bankCreditChart"), {
-        type: "line",
-        data: {
-          labels: cr.map(d => d.period.slice(0, 5)),
-          datasets: [
-            { label: "Tín dụng (% so cuối 2025)", data: cr.map(d => d.value), borderColor: "#0F2544", backgroundColor: "rgba(15,37,68,0.08)", fill: true, tension: 0.2, pointRadius: 4 },
-            { label: "Định hướng ~15%", data: cr.map(() => 15), borderColor: "#B91C1C", borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0 }
-          ]
-        },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } }, tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${formatNum(ctx.parsed.y, 2)}%` } } }, scales: { y: { beginAtZero: true, suggestedMax: 16, ticks: { callback: v => v + "%" } }, x: { grid: { display: false } } } }
-      });
-
-      // NPL chart
-      destroyChart("bankNplChart");
-      const all = getSeries("NPL_ONBS", "all"), ex5 = getSeries("NPL_EX5", "all");
-      const labels = Array.from(new Set([...all, ...ex5].map(d => d.period))).sort((a, b) => a.split("/").reverse().join("").localeCompare(b.split("/").reverse().join("")));
-      const mA = new Map(all.map(d => [d.period, d.value])), mE = new Map(ex5.map(d => [d.period, d.value]));
-      state.charts.bankNplChart = new Chart(document.getElementById("bankNplChart"), {
-        type: "bar",
-        data: {
-          labels: labels.map(l => l.slice(3)),
-          datasets: [
-            { label: "Toàn hệ thống", data: labels.map(l => mA.get(l) ?? null), backgroundColor: "#B91C1C", borderRadius: 4, maxBarThickness: 34 },
-            { label: "Loại trừ 5 NH đặc biệt", data: labels.map(l => mE.get(l) ?? null), backgroundColor: "#F59E0B", borderRadius: 4, maxBarThickness: 34 }
-          ]
-        },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 12, font: { size: 11 } } } }, scales: { y: { beginAtZero: true, suggestedMax: 4, ticks: { callback: v => v + "%" } }, x: { grid: { display: false } } } }
-      });
-
-      // Rates
-      const P = BANK_RATES.policy;
-      const rateRow = (name, value, sub) => `
-        <tr>
-          <td class="py-2 pr-2"><div class="font-medium text-slate-900">${name}</div>${sub || ""}</td>
-          <td class="py-2 text-right text-base font-bold tabular-nums text-slate-900 whitespace-nowrap align-top">${value}</td>
-        </tr>`;
-      document.getElementById("bankRatesBody").innerHTML =
-        `<tr><td colspan="2" class="pt-1 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Lãi suất điều hành</td></tr>` +
-        P.rows.map(r => rateRow(r.name, r.value)).join("") +
-        `<tr><td colspan="2" class="pb-3 pt-1.5 text-[11px] text-slate-600 leading-relaxed">
-          <div>Căn cứ: ${P.basis.doc} ${cite(P.basis.src)}</div>
-          <div class="mt-1">${P.confirm.text} ${cite(P.confirm.src)}</div>
-        </td></tr>` +
-        `<tr><td colspan="2" class="pt-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">Lãi suất thị trường</td></tr>` +
-        BANK_RATES.market.map(r => rateRow(r.name, r.value, `<div class="text-[11px] text-slate-500 mt-0.5">${r.note} ${cite(r.src)}</div>`)).join("");
-
-      // Ratio bars
-      document.getElementById("bankRatioBars").innerHTML = BANK_RATIOS.map(r => {
-        const max = r.limit * 1.15;
-        const pct = Math.min(100, r.value / max * 100), lim = r.limit / max * 100;
-        const usage = r.value / r.limit;
-        const color = usage >= 0.9 ? "bg-rose-600" : usage >= 0.75 ? "bg-amber-500" : "bg-emerald-600";
-        return `
-        <div class="text-xs">
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-medium text-slate-800">${r.name}</span>
-            <span class="font-bold tabular-nums text-slate-900">${formatNum(r.value, 2)}%</span>
-          </div>
-          <div class="relative h-3 rounded bg-slate-100">
-            <div class="absolute inset-y-0 left-0 rounded ${color}" style="width:${pct}%"></div>
-            <div class="absolute -top-1 -bottom-1 w-0.5 bg-slate-900" style="left:${lim}%" title="${r.limitLabel}"></div>
-          </div>
-          <div class="text-[11px] text-slate-500 mt-1">${r.limitLabel} • Đã dùng ${formatNum(usage * 100, 0)}% giới hạn <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline">&#8599;</a></div>
-        </div>`;
-      }).join("");
-
-      // Timeline
-      const tagColor = t => ({ "Basel III": "bg-blue-50 text-blue-900 border-blue-200", "Tỷ lệ an toàn": "bg-indigo-50 text-indigo-900 border-indigo-200", "Thanh khoản": "bg-sky-50 text-sky-900 border-sky-200", "Nợ xấu": "bg-rose-50 text-rose-900 border-rose-200", "Chất lượng tín dụng": "bg-rose-50 text-rose-900 border-rose-200", "Tái cơ cấu": "bg-amber-50 text-amber-900 border-amber-200" }[t] || "bg-slate-50 text-slate-700 border-slate-200");
-      const toDate = d => { const [dd, mm, yy] = d.split("/").map(Number); return new Date(yy, mm - 1, dd); };
-      const today = new Date(); today.setHours(0, 0, 0, 0);
-      // Chỉ hiển thị văn bản ban hành trong 12 tháng gần nhất (cuốn chiếu theo ngày xem)
-      const regFrom = new Date(today.getFullYear() - 1, today.getMonth(), today.getDate());
-      const regs = BANK_REGS.filter(r => toDate(r.issued) >= regFrom);
-      document.getElementById("bankRegTimeline").innerHTML = regs.map(r => {
-        const st = CITE_STYLE[r.src.type];
-        let eff = "";
-        if (r.effective) {
-          const inForce = toDate(r.effective) <= today;
-          eff = `<span class="text-[10px] px-1.5 py-0.5 rounded border ${inForce ? "bg-slate-50 text-slate-700 border-slate-200" : "bg-orange-50 text-orange-800 border-orange-200"}">${inForce ? "Hiệu lực từ" : "Sắp hiệu lực"} ${r.effective}</span>`;
-        } else if (r.effNote) {
-          eff = `<span class="text-[10px] px-1.5 py-0.5 rounded border bg-slate-50 text-slate-700 border-slate-200">${r.effNote}</span>`;
-        }
-        const alt = r.alt ? ` <a href="${r.alt.url}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-slate-500 hover:text-blue-800 underline decoration-dotted">${r.alt.name}&nbsp;&#8599;</a>` : "";
-        return `
-        <li class="ml-4">
-          <span class="absolute -left-[7px] mt-1.5 w-3 h-3 rounded-full bg-white border-2 border-blue-900"></span>
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="font-semibold tabular-nums text-slate-500" title="Ngày ban hành">Ban hành ${r.issued}</span>
-            ${eff}
-            <span class="text-[10px] px-1.5 py-0.5 rounded border ${tagColor(r.tag)}">${r.tag}</span>
-          </div>
-          <p class="text-sm font-semibold text-slate-900 mt-0.5">${r.title}</p>
-          <p class="text-xs text-slate-600">${r.body}</p>
-          <div class="mt-1 flex flex-wrap items-center gap-1.5">
-            <a href="${r.src.url}" target="_blank" rel="noopener noreferrer" title="${st.tag}: ${r.src.name}" class="cite inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded border ${st.cls} hover:underline"><b>${st.tag}</b> · ${r.src.name}&nbsp;&#8599;</a>${alt}
-            ${r.note ? `<span class="text-[10px] text-slate-400 italic">${r.note}</span>` : ""}
-          </div>
-        </li>`;
-      }).join("");
-
-      // Basel roadmap
-      document.getElementById("baselHead").innerHTML = `<th class="py-2 px-3 text-left font-semibold">Chỉ tiêu</th>` + BASEL_ROADMAP.dates.map(d => `<th class="py-2 px-2 font-semibold tabular-nums">${d}</th>`).join("");
-      document.getElementById("baselBody").innerHTML = BASEL_ROADMAP.rows.map(r => `<tr><td class="py-2 px-3 text-left font-semibold text-slate-900">${r.name}</td>${r.values.map(v => `<td class="py-2 px-2 tabular-nums ${v === "100%" ? "bg-emerald-50 text-emerald-900 font-semibold" : "text-slate-700"}">${v}</td>`).join("")}</tr>`).join("") +
-        `<tr><td colspan="${BASEL_ROADMAP.dates.length + 1}" class="py-2 px-3 text-left text-[11px] text-slate-500">LCR: tối thiểu 50% từ 01/10/2028, tăng 10 đpt mỗi năm. NSFR: 90% → 95% → 100%. Ngân hàng đủ điều kiện có thể đăng ký áp dụng sớm. <a href="${BASEL_ROADMAP.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline">Nguồn &#8599;</a></td></tr>`;
-
-      // Links
-      document.getElementById("bankLinks").innerHTML = BANK_LINKS.map(l => `
-        <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-lg border border-slate-200 bg-slate-50 hover:border-blue-800">
-          <div class="text-xs font-semibold text-blue-800">${l.label} &#8599;</div>
-          <div class="text-[11px] text-slate-500 mt-0.5">${l.desc}</div>
-        </a>`).join("");
-    }
-
-    function fallbackCopy(text) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        showToast("Đã sao chép vào bộ nhớ tạm.");
-      } catch (e) {
-        showToast("Không thể sao chép tự động trên trình duyệt này.");
-      }
-      document.body.removeChild(ta);
-    }
-  </script>
+  <script src="contract_snapshot.js"></script>
+  <script src="loader.js"></script>
 </body>
 </html>
