@@ -1,0 +1,734 @@
+{
+  "schema_version": "1.2",
+  "rules_version": "1.1",
+  "snapshot_id": "SNAP-20261211113232",
+  "slot": "2026-12-11-AM",
+  "generated_at": "2026-12-11T11:32:32+07:00",
+  "last_success_at": null,
+  "previous_snapshot_at": null,
+  "status": "partial",
+  "stale": true,
+  "is_demo": false,
+  "approved_count": 3,
+  "source_health_summary": {
+    "total_sources": 48,
+    "ok": 32,
+    "error": 13,
+    "blocked": 2,
+    "not_checked": 1
+  },
+  "source_status": [
+    {
+      "source_id": "BLS_ARCH",
+      "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+      "status": "error",
+      "checked_at": "2026-12-11T07:39:09+07:00",
+      "result": "error",
+      "note": "Bản lưu không mở được. Đã đọc PDF BLS."
+    },
+    {
+      "source_id": "BLS1",
+      "url": "https://www.bls.gov/news.release/pdf/cpi.pdf",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:39:19+07:00",
+      "result": "new",
+      "note": "CPI giảm 0,1% theo tháng, tăng 3,7% theo năm. CPI lõi tăng 0,2% và 2,9% tương ứng. Giá xăng giảm 8,6% theo tháng."
+    },
+    {
+      "source_id": "BTC1",
+      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/19939.-bcgn-03.12.signed.pdf",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:37:09+07:00",
+      "result": "new",
+      "note": "Lũy kế 03/12 đạt 823.016,8 tỷ đồng, tương ứng 85% kế hoạch Thủ tướng giao. Tăng 47.580,7 tỷ đồng từ mốc 26/11."
+    },
+    {
+      "source_id": "BTC2",
+      "url": "https://vanban.chinhphu.vn/?docid=220556&pageid=27160",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:37:10+07:00",
+      "result": "new",
+      "note": "Công văn 19939/BTC-ĐTPT ngày 09/12/2026 báo cáo lũy kế đến 03/12."
+    },
+    {
+      "source_id": "FOMC1",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:39:09+07:00",
+      "result": "new",
+      "note": "Tăng 25 điểm cơ bản lên 4,00–4,25% trước khi công bố CPI."
+    },
+    {
+      "source_id": "FX1",
+      "url": "https://ca.marketscreener.com/news/dollar-nears-21-month-highs-after-us-inflation-data-ce7850d8d98cf720",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:39:30+07:00",
+      "result": "new",
+      "note": "Chỉ số USD ở 105, tăng 0,4% tại thời điểm bài viết."
+    },
+    {
+      "source_id": "FX2",
+      "url": "https://www.reuters.com/markets/us/view-soft-inflation-report-does-little-reduce-inflation-concerns-2026-12-10/",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:39:30+07:00",
+      "result": "new",
+      "note": "Dự báo theo khảo sát là giảm 0,1% theo tháng. Lợi suất Mỹ 2 năm tăng 6 điểm cơ bản lên 4,84% tại mốc bài viết."
+    },
+    {
+      "source_id": "GOV59",
+      "url": "https://vanban.chinhphu.vn/?docid=220562&pageid=27160",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:34:42+07:00",
+      "result": "new",
+      "note": "Thông tư 59/2026/TT-NHNN sửa đổi biểu phí dịch vụ thanh toán qua NHNN, hiệu lực 09/12/2026."
+    },
+    {
+      "source_id": "INTL_ADB",
+      "url": "https://www.adb.org/where-we-work/viet-nam/economy",
+      "status": "no_new",
+      "checked_at": "2026-12-11T07:34:20+07:00",
+      "result": "no_new",
+      "note": "Dự báo GDP 9,0% năm 2026 và 8,2% năm 2027 đã có ở phiên trước."
+    },
+    {
+      "source_id": "INTL_AMRO",
+      "url": "https://amro-asia.org/",
+      "status": "error",
+      "checked_at": "2026-12-11T07:34:03+07:00",
+      "result": "error",
+      "note": "Trang chủ và mục tin không mở được."
+    },
+    {
+      "source_id": "INTL_BCBS",
+      "url": "https://www.bis.org/bcbs/",
+      "status": "no_new",
+      "checked_at": "2026-12-11T07:34:20+07:00",
+      "result": "no_new",
+      "note": "Dự thảo về quản trị rủi ro thanh khoản ngày 08/12 ngoài cửa sổ."
+    },
+    {
+      "source_id": "INTL_BIS",
+      "url": "https://www.bis.org/press/index.htm",
+      "status": "error",
+      "checked_at": "2026-12-11T06:46:10+07:00",
+      "name": "BIS/BCBS",
+      "group": "intl",
+      "result": "error",
+      "note": "Lỗi tải trang (client_error)."
+    },
+    {
+      "source_id": "INTL_BIS",
+      "url": "https://www.bis.org/",
+      "status": "no_new",
+      "checked_at": "2026-12-11T07:33:47+07:00",
+      "result": "no_new",
+      "note": "Phần tin đã đọc có báo cáo quý 07/12, ngoài cửa sổ."
+    },
+    {
+      "source_id": "INTL_BLS",
+      "url": "https://www.bls.gov/news.release/cpi.nr0.htm?ftag=MSF0951a18",
+      "status": "ok",
+      "checked_at": "2026-12-11T06:48:32+07:00",
+      "name": "U.S. Bureau of Labor Statistics – CPI tháng 11/2026",
+      "group": "intl",
+      "result": "new",
+      "note": "Thông cáo CPI tháng 11/2026 công bố 10/12/2026 08:30 ET (20:30 ICT). Bản lưu 2026-12-10 15:33 UTC, sau giờ công bố."
+    },
+    {
+      "source_id": "INTL_BOJ",
+      "url": "https://www.boj.or.jp/en/whatsnew/index.htm",
+      "status": "ok",
+      "checked_at": "2026-12-11T06:49:16+07:00",
+      "name": "Bank of Japan – What's new",
+      "group": "intl",
+      "result": "new",
+      "note": "Bản lưu 2026-12-10 21:41 UTC. Ngày 9–10/12 chỉ có số liệu thống kê (Money Stock, CGPI tháng 11) và nghiên cứu; không có quyết định chính sách. Họp chính sách 17–18/12."
+    },
+    {
+      "source_id": "INTL_BOJ",
+      "url": "https://www.boj.or.jp/",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:34:21+07:00",
+      "result": "new",
+      "note": "Ngày 10/12 đăng chỉ số giá hàng hóa doanh nghiệp Nhật Bản tháng 11."
+    },
+    {
+      "source_id": "INTL_ECB",
+      "url": "https://www.ecb.europa.eu/press/pr/html/index.en.html",
+      "status": "error",
+      "checked_at": "2026-12-11T06:46:10+07:00",
+      "name": "ECB – thông cáo báo chí",
+      "group": "intl",
+      "result": "error",
+      "note": "Danh sách thông cáo không tải được (chỉ hiện một mục năm 2025). Theo lịch ECB, họp chính sách 16–17/12/2026, ngoài cửa sổ."
+    },
+    {
+      "source_id": "INTL_ECB",
+      "url": "https://www.ecb.europa.eu/",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:33:46+07:00",
+      "result": "new",
+      "note": "Bài phát biểu 09/12 về trí tuệ nhân tạo và rủi ro mật mã, chưa đánh giá định lượng."
+    },
+    {
+      "source_id": "INTL_FED",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases.htm",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:34:03+07:00",
+      "result": "new",
+      "note": "Trang thông cáo, đã mở quy tắc vốn 10/12 và quan điểm của bà Cook."
+    },
+    {
+      "source_id": "INTL_FSB",
+      "url": "https://www.fsb.org/",
+      "status": "ok",
+      "checked_at": "2026-12-11T06:48:32+07:00",
+      "name": "FSB",
+      "group": "intl",
+      "result": "new",
+      "note": "Bản lưu 2026-12-10 06:43 UTC. Ngày 09/12 có phát biểu khai mạc về token hóa và tin họp Nhóm tư vấn khu vực CIS; không trọng yếu với ngân hàng Việt Nam."
+    },
+    {
+      "source_id": "INTL_IMF",
+      "url": "https://www.imf.org/en/Countries/VNM",
+      "status": "no_new",
+      "checked_at": "2026-12-11T07:36:04+07:00",
+      "result": "no_new",
+      "note": "Trang quốc gia không cho thấy báo cáo mới trong phần đọc được. Trang gốc lỗi, đã mở /en/home và mục Việt Nam."
+    },
+    {
+      "source_id": "INTL_PBOC",
+      "url": "https://www.pbc.gov.cn/en/3688006/index.html",
+      "status": "blocked",
+      "checked_at": "2026-12-11T06:49:16+07:00",
+      "name": "PBoC",
+      "group": "intl",
+      "result": "blocked",
+      "note": "robots.txt chặn truy cập tự động."
+    },
+    {
+      "source_id": "INTL_PBOC",
+      "url": "https://www.pbc.gov.cn/",
+      "status": "error",
+      "checked_at": "2026-12-11T07:36:04+07:00",
+      "result": "error",
+      "note": "Đọc được tiêu đề nhưng thiếu ngày để kiểm chứng trong 48 giờ."
+    },
+    {
+      "source_id": "INTL_WB",
+      "url": "https://www.worldbank.org/en/country/vietnam",
+      "status": "error",
+      "checked_at": "2026-12-11T06:49:16+07:00",
+      "name": "World Bank – trang Việt Nam",
+      "group": "intl",
+      "result": "error",
+      "note": "Trang trả bản cũ (ngày trang 28/9/2026), không phản ánh tin tháng 12, không kết luận có hay không có tin. Báo cáo VEU 09/12 đã được xử lý ở các run trước."
+    },
+    {
+      "source_id": "INTL_WB",
+      "url": "https://www.worldbank.org/en/news/press-release/2026/12/09/viet-nam-set-for-fastest-growth-in-three-decades-wb",
+      "status": "no_new",
+      "checked_at": "2026-12-11T07:33:46+07:00",
+      "result": "no_new",
+      "note": "Thông cáo 09/12 về Việt Nam đã phản ánh trong lượt 09/12."
+    },
+    {
+      "source_id": "JPPI",
+      "url": "https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:35:04+07:00",
+      "result": "new",
+      "note": "Tháng 11, giá hàng hóa doanh nghiệp nội địa tăng 0,6% theo tháng và 7,7% theo năm. Giá xuất khẩu theo đồng tiền hợp đồng tăng 0,1% theo tháng."
+    },
+    {
+      "source_id": "QD_ERR1",
+      "url": "https://thoibaonganhang.vn/ngan-hang-nang-chuan-an-toan-truoc-yeu-cau-tang-truong-cao-191944.html",
+      "status": "error",
+      "checked_at": "2026-12-11T07:39:08+07:00",
+      "result": "error",
+      "note": "Không mở được URL do Claude dẫn trong phản biện 2601."
+    },
+    {
+      "source_id": "QD_ERR2",
+      "url": "https://vn.investing.com/news/economy-news/nganh-ngan-hang-dat-muc-tieu-100-nha-bang-tiem-can-chuan-basel-iii-vao-2030-2783449",
+      "status": "error",
+      "checked_at": "2026-12-11T07:39:08+07:00",
+      "result": "error",
+      "note": "Không mở được URL do Claude dẫn trong phản biện 2601."
+    },
+    {
+      "source_id": "QD_ERR3",
+      "url": "https://thuonggiaonline.vn/ngan-hang-nha-nuoc-tinh-lap-san-giao-dich-vang-post574998.html",
+      "status": "error",
+      "checked_at": "2026-12-11T07:39:08+07:00",
+      "result": "error",
+      "note": "Không mở được URL do Claude dẫn trong phản biện 2601."
+    },
+    {
+      "source_id": "QD1",
+      "url": "https://thitruongtaichinhtiente.vn/nam-2030-100-ngan-hang-thuong-mai-ap-dung-cac-ty-le-dam-bao-an-toan-tiem-can-chuan-basel-iii-87630.html",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:39:08+07:00",
+      "result": "new",
+      "note": "Bài dẫn mục tiêu đến 2030 áp dụng tỷ lệ an toàn tiệm cận Basel III tại 100% ngân hàng thương mại."
+    },
+    {
+      "source_id": "QD2",
+      "url": "https://thoibaonganhang.vn/nhnn-ban-hanh-ke-hoach-trien-khai-de-an-cai-cach-thi-truong-tai-chinh-191903.html",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:39:20+07:00",
+      "result": "new",
+      "note": "Bài dẫn quyết định 2601 ngày 08/12, mục tiêu thông tin tín dụng ít nhất 75% người trưởng thành."
+    },
+    {
+      "source_id": "QD3",
+      "url": "https://thoibaotaichinhvietnam.vn/den-nam-2030-100-ngan-hang-thuong-mai-tiem-can-chuan-basel-iii-thu-nghiem-tien-ky-thuat-so-208254.html",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:39:20+07:00",
+      "result": "new",
+      "note": "Bài tách nhiệm vụ áp dụng đầy đủ đối với nhóm ngân hàng thương mại cổ phần quy mô lớn."
+    },
+    {
+      "source_id": "SBV59",
+      "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/12/59-nhnn.signed.pdf",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:35:24+07:00",
+      "result": "new",
+      "note": "Thiếu ngoại tệ trên tài khoản tại NHNN để thu phí thì quy đổi phần còn phải thu theo tỷ giá hạch toán ngày thu và ghi nợ tài khoản VND."
+    },
+    {
+      "source_id": "USCAP",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:34:03+07:00",
+      "result": "new",
+      "note": "Quy tắc vốn có hiệu lực 01/01/2028, có chuyển tiếp. Ngân hàng từ 100 tỷ USD tài sản phải phản ánh lãi lỗ chưa thực hiện của một số chứng khoán vào vốn tự có theo quy định."
+    },
+    {
+      "source_id": "USCOOK",
+      "url": "https://www.federalreserve.gov/aboutthefed/boardmeetings/files/cook-statement-20261210.pdf",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:34:03+07:00",
+      "result": "new",
+      "note": "Bà Cook lo ngại mức giảm yêu cầu vốn tại các ngân hàng lớn. Đây là ý kiến cá nhân về quy tắc."
+    },
+    {
+      "source_id": "VN_GOV",
+      "url": "https://chinhphu.vn/",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:34:20+07:00",
+      "result": "new",
+      "note": "Thấy công văn 19939 và Thông tư 59, đã mở hồ sơ và tệp ký."
+    },
+    {
+      "source_id": "VN_HNX",
+      "url": "https://www.tt.hnx.vn/vi-vn/m-trai-phieu/dau-thau-va-ket-qua-dau-thau.html",
+      "status": "not_checked",
+      "checked_at": "2026-12-11T06:49:16+07:00",
+      "name": "HNX",
+      "group": "vn",
+      "result": "not_checked",
+      "note": "Không kiểm trong phiên (các phiên trước lỗi robots.txt)."
+    },
+    {
+      "source_id": "VN_HNX",
+      "url": "https://www.hnx.vn/",
+      "status": "error",
+      "checked_at": "2026-12-11T07:34:03+07:00",
+      "result": "error",
+      "note": "Không mở được cả hai địa chỉ có và không có www."
+    },
+    {
+      "source_id": "VN_HOSE",
+      "url": "https://www.hsx.vn/",
+      "status": "blocked",
+      "checked_at": "2026-12-11T07:33:47+07:00",
+      "result": "blocked",
+      "note": "Trang yêu cầu JavaScript."
+    },
+    {
+      "source_id": "VN_MOF",
+      "url": "https://www.mof.gov.vn/",
+      "status": "error",
+      "checked_at": "2026-12-11T07:33:46+07:00",
+      "result": "error",
+      "note": "Trang chủ không trả nội dung. Đã đọc công văn qua Cổng Chính phủ."
+    },
+    {
+      "source_id": "VN_NSO",
+      "url": "https://www.nso.gov.vn/",
+      "status": "no_new",
+      "checked_at": "2026-12-11T07:34:20+07:00",
+      "result": "no_new",
+      "note": "Báo cáo tháng 11 và CPI đăng 03/12, ngoài cửa sổ."
+    },
+    {
+      "source_id": "VN_SBV",
+      "url": "https://sbv.gov.vn/vi/trang-chu",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:34:20+07:00",
+      "result": "new",
+      "note": "Mục dự thảo quản lý ngoại hối 10/12. Báo cáo tuần mới nhất thấy là 23–27/11."
+    },
+    {
+      "source_id": "VN_TBNH",
+      "url": "https://thoibaonganhang.vn/tp-ho-chi-minh-tien-gui-ngoai-te-cao-hon-du-no-cho-vay-191918.html",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:35:15+07:00",
+      "result": "new",
+      "note": "Dư nợ xuất khẩu TP.HCM tháng 10 qua báo chí, chưa tìm thấy bản thống kê gốc."
+    },
+    {
+      "source_id": "VN_TPHCM",
+      "url": "https://tphcm.baochinhphu.vn/tin-dung-xuat-khau-tai-tphcm-tang-truong-tich-cuc-101261209224953036.htm",
+      "status": "error",
+      "checked_at": "2026-12-11T07:37:00+07:00",
+      "result": "error",
+      "note": "Chỉ có trích đoạn tin tín dụng xuất khẩu, mở toàn văn lỗi."
+    },
+    {
+      "source_id": "VN_VBMA",
+      "url": "https://vbma.org.vn/",
+      "status": "ok",
+      "checked_at": "2026-12-11T06:49:16+07:00",
+      "name": "VBMA",
+      "group": "vn",
+      "result": "new",
+      "note": "Trang chủ (bản lưu 2026-12-10 06:31 UTC) có mục Kết quả đấu thầu TPCP ngày 09/12/2026; trang chi tiết lỗi robots.txt nên không đọc được số liệu, không đưa thành sự kiện."
+    },
+    {
+      "source_id": "VN_VCCI",
+      "url": "https://vcci.com.vn/tin-tuc/du-bao-ty-gia-usd-vnd-va-lai-suat-lien-ngan-hang-cung-tang-trong-thang-12",
+      "status": "error",
+      "checked_at": "2026-12-11T07:34:03+07:00",
+      "result": "error",
+      "note": "Không mở được bài dự báo tỷ giá và lãi suất."
+    },
+    {
+      "source_id": "VN_VNN",
+      "url": "https://vietnamnet.vn/lai-suat-ngan-hang-hom-nay-10-12-2026-tiet-kiem-giam-chung-chi-tien-gui-8-2-2583682.html",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:34:42+07:00",
+      "result": "new",
+      "note": "Tin lãi suất MBV. Thiếu biểu gốc trong cửa sổ, không suy rộng hệ thống."
+    },
+    {
+      "source_id": "VN_VTC",
+      "url": "https://amp.vtcnews.vn/vi-sao-du-no-cho-vay-xuat-khau-o-tp-hcm-tang-dot-bien-gan-90-ar1056459.html",
+      "status": "ok",
+      "checked_at": "2026-12-11T07:35:06+07:00",
+      "result": "new",
+      "note": "Cùng dẫn NHNN khu vực 2, không phải xác nhận độc lập."
+    }
+  ],
+  "events": [
+    {
+      "event_id": "EVT-D284880072",
+      "version": "v2",
+      "title": "WB cảnh báo áp lực huy động vốn và suy giảm bộ đệm rủi ro tín dụng của ngân hàng Việt Nam",
+      "region": "VN",
+      "event_date": "2026-12-09",
+      "fact": "Báo cáo Cập nhật kinh tế Việt Nam tháng 12/2026 của WB, công bố ngày 09/12, nhận định tín dụng tăng nhanh hơn tiền gửi làm chi phí vốn tăng; chênh lệch tín dụng–tiền gửi khoảng 2.600 nghìn tỷ đồng (20% GDP 2025). WB ghi nhận tỷ lệ nợ quá hạn tăng trong khi tỷ lệ bao phủ nợ xấu giảm, đồng thời dự báo tăng trưởng GDP 2026–2028 lần lượt 9,2%, 8,6%, 8,2%. Đây là đánh giá của WB theo các kỳ dữ liệu trong báo cáo, không phải xác nhận tình trạng thanh khoản tại ngày 09/12.",
+      "sources": [
+        {
+          "source_id": "WB1",
+          "name": "World Bank – Viet Nam Economic Update, December 2026",
+          "url": "https://documents1.worldbank.org/curated/en/099253312042637854/pdf/IDU-b0e6f303-b8f1-4bff-8405-0d68d51d6c7e.pdf",
+          "published_date": "2026-12-09",
+          "checked_at": "2026-12-09T20:19:25+07:00",
+          "tier": "primary",
+          "locator": "Mục Monetary policy and financial sector, tr. in 15–16, Hình 33–39; mục Outlook, bảng dự báo GDP",
+          "evidence": "WB đánh giá chênh lệch tín dụng và tiền gửi khoảng 2.600 nghìn tỷ đồng (20% GDP 2025), lãi suất liên ngân hàng có các đợt tăng đột biến; tỷ lệ nợ quá hạn tăng, dự phòng giảm; dự báo GDP 2026–2028 lần lượt 9,2%, 8,6%, 8,2%."
+        }
+      ],
+      "rules_version": "1.1",
+      "final_score": 93,
+      "materiality_band": "Rất cao",
+      "direction": "negative",
+      "confidence": "medium",
+      "approved_at": "2026-12-11T10:28:10+07:00",
+      "public_summary": "Báo cáo Cập nhật kinh tế Việt Nam tháng 12/2026 của WB, công bố ngày 09/12, nhận định tín dụng tăng nhanh hơn tiền gửi làm chi phí vốn tăng; chênh lệch tín dụng–tiền gửi khoảng 2.600 nghìn tỷ đồng (20% GDP 2025). WB ghi nhận tỷ lệ nợ quá hạn tăng trong khi tỷ lệ bao phủ nợ xấu giảm, đồng thời dự báo tăng trưởng GDP 2026–2028 lần lượt 9,2%, 8,6%, 8,2%. Đây là đánh giá của WB theo các kỳ dữ liệu trong báo cáo, không phải xác nhận tình trạng thanh khoản tại ngày 09/12.",
+      "verification": "verified",
+      "expert_required": true,
+      "channels": [
+        {
+          "code": "funding",
+          "direction": "negative",
+          "mechanism": "Khoảng cách tín dụng–tiền gửi làm tăng nhu cầu thay thế bằng nguồn liên ngân hàng, trái phiếu hoặc nguồn khác, tạo rủi ro tái cấp vốn và chênh lệch kỳ hạn.",
+          "watch": "Chênh tăng trưởng tín dụng/huy động, cơ cấu kỳ hạn, vốn thị trường 2, IB_ON, LDR theo đúng định nghĩa."
+        },
+        {
+          "code": "interest",
+          "direction": "negative",
+          "mechanism": "Cạnh tranh tiền gửi có thể đẩy chi phí nguồn vốn tăng; không mặc định chi phí tăng đồng nhất tại mọi ngân hàng.",
+          "watch": "Lãi suất huy động thực tế, chi phí vốn bình quân, lãi suất liên ngân hàng."
+        },
+        {
+          "code": "credit_quality",
+          "direction": "negative",
+          "mechanism": "Nợ quá hạn tăng là tín hiệu sớm về khả năng trả nợ; tỷ lệ nợ xấu nội bảng giảm không đủ để bác bỏ dấu hiệu này.",
+          "watch": "Nợ nhóm 2, nợ xấu nội bảng và mở rộng, tỷ lệ bao phủ theo mẫu và kỳ nhất quán."
+        },
+        {
+          "code": "capital",
+          "direction": "negative",
+          "mechanism": "Nếu tổn thất tín dụng hiện thực hóa trong bối cảnh dự phòng mỏng hơn, lợi nhuận giữ lại và khả năng hấp thụ lỗ suy giảm.",
+          "watch": "CAR, vốn cấp 1, dự phòng, tập trung bất động sản."
+        }
+      ],
+      "horizon": [
+        "short",
+        "medium"
+      ],
+      "scores": {
+        "R": 5,
+        "M": 4,
+        "B": 5,
+        "P": 5,
+        "rationale": {
+          "R": "Đánh giá trực tiếp các điều kiện an toàn và thanh khoản toàn hệ thống.",
+          "M": "Chênh lệch huy động–tín dụng lớn và dự phòng giảm gây áp lực lên bộ đệm; chưa có bằng chứng khủng hoảng nên không chấm 5.",
+          "B": "Phạm vi hệ thống theo đánh giá WB; cường độ khác nhau theo từng TCTD.",
+          "P": "Áp lực huy động và dấu hiệu suy giảm bộ đệm đã được WB quan sát ở các kỳ dữ liệu; không hàm ý khủng hoảng hay tổn thất tương lai chắc chắn."
+        }
+      },
+      "macro_refs": [
+        "CREDIT_YTD",
+        "DEPOSIT_YTD",
+        "LDR_SYS",
+        "IB_ON",
+        "NPL_GROSS",
+        "DEP_RATE_NEW"
+      ],
+      "limitations": "Các con số là báo cáo WB với kỳ dữ liệu không đồng nhất; Hình 39 ghi mẫu 28 NHTM khoảng 87% dư nợ hệ thống. Chênh tín dụng–tiền gửi không phải mức thiếu tiền mặt hay vi phạm tỷ lệ an toàn; không đồng nhất với LDR pháp lý. GDP cao và hỗ trợ thanh khoản có thể giảm bớt áp lực. Chưa xác minh số liệu thị trường ngày 09/12.",
+      "source_version": {
+        "run_id": "MANUAL-2026-12-09-PM-chatgpt",
+        "revision": 1,
+        "candidate_id": "chatgpt-20261209pm-001",
+        "sha256": "1ce7c5f3aadd57fdb970ee7313b1666f37a4c43650ab0b8bcfc6ac8bd440e3c5"
+      },
+      "source_basis": "primary",
+      "facts": [
+        {
+          "statement": "WB ước chênh lệch tín dụng–tiền gửi năm 2026 khoảng 2.600 nghìn tỷ đồng, bằng 20% GDP năm 2025; ghi nhận các đợt tăng lãi suất liên ngân hàng và chi phí huy động.",
+          "source_id": "WB1"
+        },
+        {
+          "statement": "Theo phần diễn giải của WB, tỷ lệ nợ quá hạn tăng từ 2,9% cuối 2025 lên 3,3% tháng 6/2026, dù tỷ lệ nợ xấu nội bảng giảm; bộ đệm dự phòng suy giảm.",
+          "source_id": "WB1"
+        },
+        {
+          "statement": "WB dự báo GDP tăng 9,2% năm 2026, 8,6% năm 2027, 8,2% năm 2028.",
+          "source_id": "WB1"
+        }
+      ],
+      "nature": "opinion",
+      "ai_inference": "Nên ưu tiên cảnh báo thanh khoản cơ cấu và bộ đệm tín dụng; phân biệt khả năng tài trợ dài hạn với biến động thanh khoản ngày. Không suy ra thiếu thanh khoản tại mọi ngân hàng hoặc từ nghiệp vụ OMO riêng lẻ."
+    },
+    {
+      "event_id": "EVT-F42D2E88F2",
+      "version": "v1",
+      "title": "ADB cập nhật dự báo GDP Việt Nam 2026 lên 9,0%; lạm phát 4,6%",
+      "region": "VN",
+      "event_date": "2026-12-09",
+      "fact": "ADO tháng 12/2026 của ADB dự báo tăng trưởng GDP Việt Nam 9,0% năm 2026, 8,2% năm 2027; lạm phát 4,6% và 4,2% tương ứng. Báo Điện tử Chính phủ xác nhận thông tin công bố ngày 09/12. Đây là dự báo, không phải số liệu thực hiện.",
+      "sources": [
+        {
+          "source_id": "ADB1",
+          "name": "Asian Development Bank – Economic forecasts for Viet Nam",
+          "url": "https://www.adb.org/where-we-work/viet-nam/economy",
+          "published_date": "2026-12-09",
+          "checked_at": "2026-12-09T20:19:25+07:00",
+          "tier": "primary",
+          "locator": "Economic forecasts for Viet Nam – ADO December 2026",
+          "evidence": "GDP dự báo tăng 9,0% năm 2026 và 8,2% năm 2027; lạm phát dự báo 4,6% và 4,2% tương ứng."
+        },
+        {
+          "source_id": "ADB2",
+          "name": "Báo Điện tử Chính phủ – ADB tăng mạnh dự báo tăng trưởng GDP Việt Nam năm 2026",
+          "url": "https://baochinhphu.vn/adb-tang-manh-du-bao-tang-truong-gdp-viet-nam-nam-2026-102261209103709368.htm",
+          "published_date": "2026-12-09",
+          "checked_at": "2026-12-09T20:19:25+07:00",
+          "tier": "secondary",
+          "locator": "09/12/2026 10:00, mục Việt Nam trở thành điểm sáng tăng trưởng của khu vực",
+          "evidence": "Báo xác nhận ngày công bố ADO tháng 12, dự báo tăng từ 7,8% lên 9%.",
+          "cites": "ADB ADO tháng 12/2026",
+          "origin_group": "ADB"
+        }
+      ],
+      "rules_version": "1.1",
+      "final_score": 64,
+      "materiality_band": "Cao",
+      "direction": "mixed",
+      "confidence": "medium",
+      "approved_at": "2026-12-11T10:27:07+07:00",
+      "public_summary": "ADO tháng 12/2026 của ADB dự báo tăng trưởng GDP Việt Nam 9,0% năm 2026, 8,2% năm 2027; lạm phát 4,6% và 4,2% tương ứng. Báo Điện tử Chính phủ xác nhận thông tin công bố ngày 09/12. Đây là dự báo, không phải số liệu thực hiện.",
+      "verification": "verified",
+      "expert_required": false,
+      "channels": [
+        {
+          "code": "credit_quality",
+          "direction": "positive",
+          "mechanism": "Nếu tăng trưởng chuyển thành dòng tiền bền vững của bên vay, khả năng trả nợ có thể cải thiện.",
+          "watch": "Dòng tiền khách hàng, nợ nhóm 2, nợ xấu theo ngành."
+        },
+        {
+          "code": "policy",
+          "direction": "negative",
+          "mechanism": "Lạm phát dự báo còn đáng kể có thể hạn chế dư địa nới lỏng tiền tệ, tùy diễn biến thực tế và mục tiêu điều hành.",
+          "watch": "CPI, lạm phát cơ bản, tỷ giá, thông điệp NHNN."
+        },
+        {
+          "code": "funding",
+          "direction": "negative",
+          "mechanism": "Nếu đầu tư và tín dụng tăng nhanh hơn huy động, nhu cầu vốn của ngân hàng có thể tăng; đây là điều kiện, không phải kết quả từ dự báo GDP.",
+          "watch": "Tín dụng so với tiền gửi, chi phí huy động và kỳ hạn nguồn vốn."
+        }
+      ],
+      "horizon": [
+        "medium"
+      ],
+      "scores": {
+        "R": 3,
+        "M": 3,
+        "B": 4,
+        "P": 3,
+        "rationale": {
+          "R": "Có cơ chế truyền dẫn rõ từ vĩ mô tới chất lượng tín dụng, vốn và chính sách.",
+          "M": "Tác động tiềm tàng đáng kể nhưng dự báo không phải cú sốc đã xảy ra.",
+          "B": "Nhiều ngành và nhóm ngân hàng chịu ảnh hưởng, không đồng nhất.",
+          "P": "Có cơ sở từ mô hình dự báo ADB; diễn biến thực tế còn bất định."
+        }
+      },
+      "macro_refs": [
+        "GDP_YOY_CUM",
+        "CPI_YTD_AVG"
+      ],
+      "limitations": "Dự báo vĩ mô không chứng minh trực tiếp mức độ an toàn ngân hàng. Không diễn giải 9% là số GDP đã thực hiện; không cộng gộp với điểm báo cáo WB vì các kênh tác động trùng nhau.",
+      "source_version": {
+        "run_id": "MANUAL-2026-12-09-PM-chatgpt",
+        "revision": 1,
+        "candidate_id": "chatgpt-20261209pm-002",
+        "sha256": "df9979b969e401c74dd74bd5ea2093f453378be46907b03be7ccc152e89c839e"
+      },
+      "source_basis": "primary",
+      "facts": [
+        {
+          "statement": "ADB dự báo tăng trưởng GDP Việt Nam 9,0% năm 2026 và 8,2% năm 2027.",
+          "source_id": "ADB1"
+        },
+        {
+          "statement": "ADB dự báo lạm phát Việt Nam 4,6% năm 2026 và 4,2% năm 2027.",
+          "source_id": "ADB1"
+        }
+      ],
+      "nature": "forecast",
+      "ai_inference": "Phân biệt triển vọng tăng trưởng tích cực với sức ép vốn/lạm phát có điều kiện; ưu tiên theo dõi chất lượng tăng trưởng và cơ cấu tín dụng."
+    },
+    {
+      "event_id": "EVT-FFAEA6AE67",
+      "version": "v2",
+      "title": "Fed tăng lãi suất 25 điểm cơ bản",
+      "region": "INTL",
+      "event_date": "2026-12-09",
+      "fact": "Fed tăng biên độ lên 4–4,25%; dự báo trung vị cuối 2027 4,6% (không phải quyết định tương lai). Công bố 02:00 ICT 10/12.",
+      "sources": [
+        {
+          "source_id": "FED0",
+          "name": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2",
+          "published_date": "2026-12-09",
+          "checked_at": "2026-12-10T07:44:19+07:00",
+          "tier": "primary",
+          "locator": "Thông cáo, dòng 13–18",
+          "evidence": "Tăng 25 điểm cơ bản lên 4–4,25%, biểu quyết 12–0."
+        },
+        {
+          "source_id": "FED1",
+          "name": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm",
+          "published_date": "2026-12-09",
+          "checked_at": "2026-12-10T07:44:19+07:00",
+          "tier": "primary",
+          "locator": "Implementation Note, dòng 9–20",
+          "evidence": "Lãi trên dự trữ 4,15%, hiệu lực 10/12."
+        },
+        {
+          "source_id": "FED2",
+          "name": "Federal Reserve",
+          "url": "https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm",
+          "published_date": "2026-12-09",
+          "checked_at": "2026-12-10T07:44:19+07:00",
+          "tier": "primary",
+          "locator": "Bảng 1, dòng 26–36",
+          "evidence": "Trung vị lãi suất cuối 2027 4,6% so với 4,1% dự báo tháng 9; lạm phát PCE 2027 2,4%."
+        }
+      ],
+      "rules_version": "1.1",
+      "final_score": 64,
+      "materiality_band": "Cao",
+      "direction": "negative",
+      "confidence": "medium",
+      "approved_at": "2026-12-11T10:35:09+07:00",
+      "public_summary": "Fed tăng biên độ lên 4–4,25%; dự báo trung vị cuối 2027 4,6% (không phải quyết định tương lai). Công bố 02:00 ICT 10/12.",
+      "verification": "verified",
+      "expert_required": false,
+      "channels": [
+        {
+          "code": "fx",
+          "direction": "negative",
+          "mechanism": "Lãi suất USD cao hơn có thể gây áp lực lên VND nếu các yếu tố khác không đổi.",
+          "watch": "USD/VND, chênh lệch lãi suất cùng kỳ hạn."
+        },
+        {
+          "code": "funding",
+          "direction": "negative",
+          "mechanism": "Can thiệp bán ngoại tệ nếu xảy ra có thể hút VND, tùy nghiệp vụ bù đắp.",
+          "watch": "Lãi suất liên ngân hàng, nghiệp vụ thị trường mở."
+        }
+      ],
+      "horizon": [
+        "short",
+        "medium"
+      ],
+      "scores": {
+        "R": 3,
+        "M": 3,
+        "B": 4,
+        "P": 3,
+        "rationale": {
+          "R": "Cơ chế rõ qua tỷ giá và chi phí vốn.",
+          "M": "Tăng 25 điểm cơ bản và dự báo 2027 cao hơn 50 điểm cơ bản; chưa đo được tác động nội địa.",
+          "B": "Nhiều nhóm ngân hàng có thể chịu tác động.",
+          "P": "Quyết định đã công bố, truyền dẫn nội địa có cơ sở nhưng chưa quan sát."
+        }
+      },
+      "macro_refs": [],
+      "limitations": "Chưa xác minh phản ứng thị trường Việt Nam; không coi dự báo là cam kết.",
+      "source_version": {
+        "run_id": "2026-12-10-AM-chatgpt",
+        "revision": 1,
+        "candidate_id": "chatgpt-20261210am-001",
+        "sha256": "69384e90ad9f502cf8b97dbd37d653111ede7a3078320f22fdc9ab65e907fad8"
+      },
+      "source_basis": "primary",
+      "facts": [
+        {
+          "statement": "Tăng 25 điểm cơ bản lên 4–4,25%, biểu quyết 12–0.",
+          "source_id": "FED0"
+        },
+        {
+          "statement": "Lãi trên dự trữ 4,15%, hiệu lực 10/12.",
+          "source_id": "FED1"
+        },
+        {
+          "statement": "Trung vị lãi suất cuối 2027 4,6% so với 4,1% dự báo tháng 9; lạm phát PCE 2027 2,4%.",
+          "source_id": "FED2"
+        }
+      ],
+      "nature": "fact",
+      "ai_inference": "Áp lực tỷ giá có điều kiện, chưa chứng minh thiếu thanh khoản."
+    }
+  ],
+  "withdrawn": []
+}
