@@ -424,7 +424,7 @@
             <div class="text-[11px] text-slate-600 mt-0.5">${c.sub}</div>
           </div>
           <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-[11px]">
-            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline font-medium truncate max-w-[65%]" onclick="event.stopPropagation()">${c.org} &#8599;</a>
+            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline font-medium truncate max-w-[65%]" onclick="event.stopPropagation()">${c.org}&nbsp;&#8599;</a>
             <span class="text-slate-400 tabular-nums">${c.date}</span>
           </div>
         </div>`).join("");
@@ -488,7 +488,7 @@
             <h3 class="text-sm font-bold text-slate-900">${p.title}</h3>
             <button type="button" data-jump-tab="${p.tab}" class="text-[11px] text-slate-500 hover:text-blue-800">Phân tích chi tiết &rarr;</button>
           </div>
-          <dl class="divide-y divide-slate-100 text-xs flex-1">
+          <dl class="g3-kv divide-y divide-slate-100 text-xs flex-1">
             ${p.rows.map(r => `<div class="flex items-center justify-between gap-2 py-1.5"><dt class="text-slate-600">${r[0]}</dt><dd class="text-right"><span class="font-semibold tabular-nums text-slate-900">${r[1]}</span><div class="mt-0.5">${typeof r[2] === "string" ? cite(r[2]) : cr(r[2])}</div></dd></div>`).join("")}
           </dl>
         </div>`).join("");
@@ -693,7 +693,7 @@
             <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
               <div class="text-xs font-semibold text-slate-600">Tỷ giá trung tâm VND/USD (${fx[0]?.period || ""})</div>
               <div class="text-2xl font-bold tabular-nums text-slate-900 mt-1">${fv(fx[0])}</div>
-              <div class="text-[11px] text-slate-500 mt-1">${fx[0]?.note || ""} • <a href="${fx[0]?.url || "#"}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline">${fx[0]?.org || ""} &#8599;</a></div>
+              <div class="text-[11px] text-slate-500 mt-1">${fx[0]?.note || ""} • <a href="${fx[0]?.url || "#"}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline">${fx[0]?.org || ""}&nbsp;&#8599;</a></div>
             </div>
           </div>
         `;
@@ -778,7 +778,7 @@
             <td class="py-2 px-3 whitespace-nowrap text-slate-700">${r.org}</td>
             <td class="py-2 px-3 whitespace-nowrap text-slate-600">${r.pubDate}</td>
             <td class="py-2 px-3 whitespace-nowrap">
-              <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline font-medium">Mở nguồn &#8599;</a>
+              <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline font-medium">Mở nguồn&nbsp;&#8599;</a>
             </td>
           </tr>
         `;
@@ -815,7 +815,7 @@
       document.getElementById("sourceRegistryBody").innerHTML = SOURCES.map(s => `
         <tr class="hover:bg-slate-50">
           <td class="py-2.5 px-3 font-medium text-slate-900">
-            <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline">${s.name} &#8599;</a>
+            <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline">${s.name}&nbsp;&#8599;</a>
           </td>
           <td class="py-2.5 px-3 text-slate-700">${s.scope}</td>
           <td class="py-2.5 px-3 text-slate-600">${s.type}</td>
@@ -830,7 +830,7 @@
           <td class="py-2.5 px-3 text-slate-600">${r.v1}</td>
           <td class="py-2.5 px-3 font-semibold text-slate-900">${r.v2}</td>
           <td class="py-2.5 px-3 text-slate-600">${r.note}</td>
-          <td class="py-2.5 px-3 whitespace-nowrap"><a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline font-medium">${r.urlLabel} &#8599;</a></td>
+          <td class="py-2.5 px-3 whitespace-nowrap"><a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline font-medium">${r.urlLabel}&nbsp;&#8599;</a></td>
         </tr>
       `).join("");
 
@@ -1121,7 +1121,7 @@
           <div class="p-2.5 rounded-lg bg-white border border-slate-200">
             <div class="text-[11px] text-slate-500">Kỳ A: ${rA.period}</div>
             <div class="text-lg font-bold text-slate-900 tabular-nums">${formatNum(rA.value, 2)} ${meta.unit}</div>
-            <a href="${rA.url}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-blue-800 hover:underline">${rA.status} &#8599;</a>
+            <a href="${rA.url}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-blue-800 hover:underline">${rA.status}&nbsp;&#8599;</a>
           </div>
           <div class="p-2.5 rounded-lg border ${diffColor}">
             <div class="text-[10px] uppercase font-semibold">Chênh lệch (B - A)</div>
@@ -1130,7 +1130,7 @@
           <div class="p-2.5 rounded-lg bg-white border border-slate-200">
             <div class="text-[11px] text-slate-500">Kỳ B: ${rB.period}</div>
             <div class="text-lg font-bold text-slate-900 tabular-nums">${formatNum(rB.value, 2)} ${meta.unit}</div>
-            <a href="${rB.url}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-blue-800 hover:underline">${rB.status} &#8599;</a>
+            <a href="${rB.url}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-blue-800 hover:underline">${rB.status}&nbsp;&#8599;</a>
           </div>
         </div>
         <div class="text-[11px] text-slate-600">Phương pháp: <strong>${meta.method}</strong> • So sánh cùng đơn vị, cùng phạm vi thống kê.</div>
@@ -1175,7 +1175,7 @@
           <td class="py-2 px-2.5 text-right whitespace-nowrap">${fmtForecast(f.cpi26)}</td>
           <td class="py-2 px-2.5 text-right whitespace-nowrap">${fmtForecast(f.cpi27)}</td>
           <td class="py-2 px-2.5 whitespace-nowrap">
-            <a href="${f.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline font-medium">Mở &#8599;</a>
+            <a href="${f.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline font-medium">Mở&nbsp;&#8599;</a>
             <div><span class="text-[10px] px-1.5 py-0.5 rounded border ${statusBadgeClass(f.status)}">${f.status === "Chính thức" ? "Gốc" : "Thứ cấp"}</span></div>
           </td>
         </tr>`).join("");
@@ -1237,7 +1237,7 @@
           </div>
           <div class="text-[11px] text-slate-500 mt-1">${r.date}</div>
           <p class="text-slate-600 mt-1 leading-relaxed">${r.note}</p>
-          <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-800 hover:underline font-medium">Nguồn đối chiếu &#8599;</a>
+          <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-blue-800 hover:underline font-medium">Nguồn đối chiếu&nbsp;&#8599;</a>
         </div>`).join("");
 
       // Ấn phẩm mới nhất & trang Việt Nam
@@ -1246,12 +1246,12 @@
           <div class="font-bold text-slate-900">${g.org}</div>
           <div>
             <div class="text-[11px] text-slate-500 tabular-nums">${g.latest.date}</div>
-            <a href="${g.latest.url}" target="_blank" rel="noopener noreferrer" class="font-semibold text-blue-800 hover:underline">${g.latest.title} &#8599;</a>
+            <a href="${g.latest.url}" target="_blank" rel="noopener noreferrer" class="font-semibold text-blue-800 hover:underline">${g.latest.title}&nbsp;&#8599;</a>
             <p class="text-slate-600 mt-0.5 leading-relaxed">${g.latest.desc}</p>
           </div>
           <div class="text-[11px] text-slate-500"><span class="font-medium text-slate-600">Kỳ tiếp theo:</span> ${g.next}</div>
           <ul class="mt-auto pt-2 border-t border-slate-100 space-y-1">
-            ${g.links.map(i => `<li><a href="${i.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline">${i.label} &#8599;</a></li>`).join("")}
+            ${g.links.map(i => `<li><a href="${i.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline">${i.label}&nbsp;&#8599;</a></li>`).join("")}
           </ul>
         </div>`).join("");
     }
@@ -1272,7 +1272,7 @@
             <div class="text-[11px] text-slate-500 mt-1.5">${c.sub}</div>
           </div>
           <div class="mt-3 pt-2.5 border-t border-slate-100 text-[11px]">
-            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline font-medium">${c.src} &#8599;</a>
+            <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline font-medium">${c.src}&nbsp;&#8599;</a>
           </div>
         </div>`).join("");
 
@@ -1383,12 +1383,12 @@
       // Basel roadmap
       document.getElementById("baselHead").innerHTML = `<th class="py-2 px-3 text-left font-semibold">Chỉ tiêu</th>` + BASEL_ROADMAP.dates.map(d => `<th class="py-2 px-2 font-semibold tabular-nums">${d}</th>`).join("");
       document.getElementById("baselBody").innerHTML = BASEL_ROADMAP.rows.map(r => `<tr><td class="py-2 px-3 text-left font-semibold text-slate-900">${r.name}</td>${r.values.map(v => `<td class="py-2 px-2 tabular-nums ${v === "100%" ? "bg-emerald-50 text-emerald-900 font-semibold" : "text-slate-700"}">${v}</td>`).join("")}</tr>`).join("") +
-        `<tr><td colspan="${BASEL_ROADMAP.dates.length + 1}" class="py-2 px-3 text-left text-[11px] text-slate-500">LCR: tối thiểu 50% từ 01/10/2028, tăng 10 đpt mỗi năm. NSFR: 90% → 95% → 100%. Ngân hàng đủ điều kiện có thể đăng ký áp dụng sớm. <a href="${BASEL_ROADMAP.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline">Nguồn &#8599;</a></td></tr>`;
+        `<tr><td colspan="${BASEL_ROADMAP.dates.length + 1}" class="py-2 px-3 text-left text-[11px] text-slate-500">LCR: tối thiểu 50% từ 01/10/2028, tăng 10 đpt mỗi năm. NSFR: 90% → 95% → 100%. Ngân hàng đủ điều kiện có thể đăng ký áp dụng sớm. <a href="${BASEL_ROADMAP.url}" target="_blank" rel="noopener noreferrer" class="text-blue-800 hover:underline">Nguồn&nbsp;&#8599;</a></td></tr>`;
 
       // Links
       document.getElementById("bankLinks").innerHTML = BANK_LINKS.map(l => `
         <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-lg border border-slate-200 bg-slate-50 hover:border-blue-800">
-          <div class="text-xs font-semibold text-blue-800">${l.label} &#8599;</div>
+          <div class="text-xs font-semibold text-blue-800">${l.label}&nbsp;&#8599;</div>
           <div class="text-[11px] text-slate-500 mt-0.5">${l.desc}</div>
         </a>`).join("");
     }

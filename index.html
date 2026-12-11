@@ -62,6 +62,12 @@
     #newsList .text-\[11px\], #newsList .text-xs, #newsStrip .text-\[11px\], #newsStrip .text-xs, #newsHistory .text-\[11px\], #newsHistory .text-xs { font-size: 15px; line-height: 1.55; }
     #newsList .text-sm, #newsStrip .text-sm, #newsHistory .text-sm { font-size: 16.5px; line-height: 1.55; }
     #newsList .text-base, #newsStrip .text-base, #newsHistory .text-base { font-size: 18px; line-height: 1.5; }
+    /* Ô tóm tắt Tổng quan: khi ô hẹp (máy tính bảng ngang), nhãn một dòng, số liệu và nguồn xuống dòng dưới, không ép nhãn thành nhiều dòng */
+    dl.g3-kv { container-type: inline-size; }
+    @container (max-width: 310px) {
+      dl.g3-kv > div { flex-direction: column; align-items: stretch; gap: 2px; }
+      dl.g3-kv > div > dd { text-align: right; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -136,7 +142,6 @@
             <h2 class="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wide">Điểm thông tin 48 giờ qua</h2>
             <p class="text-xs text-slate-500">Tin trong nước và quốc tế đã duyệt, chấm điểm theo bộ nguyên tắc thống nhất. Đánh giá tham khảo, không chính thức; không cộng điểm thành chỉ số hệ thống.</p>
           </div>
-          <span id="newsStripStamp" class="text-[11px] text-slate-500 tabular-nums shrink-0"></span>
         </div>
         <div id="newsStrip"></div>
       </div>
@@ -159,32 +164,32 @@
       <!-- Three charts -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-          <div class="flex items-start justify-between gap-2 mb-2">
-            <div>
+          <div class="mb-2">
+            <div class="flex items-center justify-between gap-2">
               <h3 class="text-sm font-bold text-slate-900">GDP thực theo quý (YoY, %)</h3>
-              <p class="text-[11px] text-slate-500">Cục Thống kê, mỗi quý một báo cáo • <button type="button" data-jump-table="GDP_YOY_Q" class="text-blue-800 hover:underline">Nguồn từng kỳ &rarr;</button></p>
+              <button type="button" data-jump-group="growth" class="text-[11px] text-slate-500 hover:text-blue-800 shrink-0">Phân tích &rarr;</button>
             </div>
-            <button type="button" data-jump-group="growth" class="text-[11px] text-slate-500 hover:text-blue-800 shrink-0">Phân tích &rarr;</button>
+            <p class="text-[11px] text-slate-500">Cục Thống kê, mỗi quý một báo cáo • <button type="button" data-jump-table="GDP_YOY_Q" class="text-blue-800 hover:underline">Nguồn từng kỳ &rarr;</button></p>
           </div>
           <div class="relative h-60"><canvas id="overviewGdpChart"></canvas></div>
         </div>
         <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-          <div class="flex items-start justify-between gap-2 mb-2">
-            <div>
+          <div class="mb-2">
+            <div class="flex items-center justify-between gap-2">
               <h3 class="text-sm font-bold text-slate-900">CPI theo tháng (YoY, %)</h3>
-              <p class="text-[11px] text-slate-500">Cục Thống kê, mỗi tháng một báo cáo • Đứt nét: <span data-target="cpiAvg"></span>% • <button type="button" data-jump-table="CPI_YOY_M" class="text-blue-800 hover:underline">Nguồn từng kỳ &rarr;</button></p>
+              <button type="button" data-jump-group="inflation" class="text-[11px] text-slate-500 hover:text-blue-800 shrink-0">Phân tích &rarr;</button>
             </div>
-            <button type="button" data-jump-group="inflation" class="text-[11px] text-slate-500 hover:text-blue-800 shrink-0">Phân tích &rarr;</button>
+            <p class="text-[11px] text-slate-500">Cục Thống kê, mỗi tháng một báo cáo • Đứt nét: <span data-target="cpiAvg"></span>% • <button type="button" data-jump-table="CPI_YOY_M" class="text-blue-800 hover:underline">Nguồn từng kỳ &rarr;</button></p>
           </div>
           <div class="relative h-60"><canvas id="overviewCpiChart"></canvas></div>
         </div>
         <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-          <div class="flex items-start justify-between gap-2 mb-2">
-            <div>
+          <div class="mb-2">
+            <div class="flex items-center justify-between gap-2">
               <h3 class="text-sm font-bold text-slate-900">Tín dụng 2026 so cuối 2025 (%)</h3>
-              <p class="text-[11px] text-slate-500">NHNN (qua báo chí ngành) • Đứt nét: ~<span data-target="credit"></span>% • <button type="button" data-jump-table="CREDIT_YTD" class="text-blue-800 hover:underline">Nguồn từng kỳ &rarr;</button></p>
+              <button type="button" data-jump-tab="banking" class="text-[11px] text-slate-500 hover:text-blue-800 shrink-0">Phân tích &rarr;</button>
             </div>
-            <button type="button" data-jump-tab="banking" class="text-[11px] text-slate-500 hover:text-blue-800 shrink-0">Phân tích &rarr;</button>
+            <p class="text-[11px] text-slate-500">NHNN (qua báo chí ngành) • Đứt nét: ~<span data-target="credit"></span>% • <button type="button" data-jump-table="CREDIT_YTD" class="text-blue-800 hover:underline">Nguồn từng kỳ &rarr;</button></p>
           </div>
           <div class="relative h-60"><canvas id="overviewCreditChart"></canvas></div>
         </div>
@@ -212,10 +217,9 @@
         <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-2">
           <div>
             <h2 class="text-sm sm:text-base font-bold text-slate-900 uppercase tracking-wide">Điểm thông tin trong nước &amp; quốc tế</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Cập nhật hai kỳ mỗi ngày (khoảng 09:00 và 15:00), phản biện chéo độc lập, người quản trị duyệt từng phiên bản; cửa sổ 48 giờ, tối đa 10 điểm tin mỗi lượt. <strong class="text-slate-700">Đánh giá tham khảo, không phải nhận định chính thức của cơ quan nào.</strong></p>
+            <p class="text-xs text-slate-500 mt-0.5">Cập nhật hai kỳ mỗi ngày (khoảng 09:00 và 15:00), phản biện chéo độc lập, người quản trị duyệt từng phiên bản; cửa sổ 48 giờ, tối đa 10 điểm tin mỗi lượt. <strong class="text-slate-700">Đánh giá tham khảo, không phải nhận định chính thức của cơ quan nào.</strong> <button type="button" data-jump-tab="methodology" class="text-blue-800 hover:underline whitespace-nowrap">Nguyên tắc chấm điểm &rarr;</button></p>
             <div id="newsMeta" class="mt-1.5"></div>
           </div>
-          <button type="button" data-jump-tab="methodology" class="text-[11px] text-blue-800 hover:underline self-start md:self-end">Nguyên tắc chấm điểm &rarr;</button>
         </div>
         <div class="mt-3 grid grid-cols-2 lg:grid-cols-5 gap-2">
           <label class="text-[11px] font-semibold text-slate-600">Thời gian
@@ -241,9 +245,9 @@
     </section>
 
     <section id="view-banking" class="hidden space-y-6">
-      <div class="bg-sky-50 border border-sky-200 rounded-xl px-4 py-3 text-xs text-sky-900 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+      <div class="bg-sky-50 border border-sky-200 rounded-xl px-4 py-3 text-xs text-sky-900">
         <span><strong>Nguồn:</strong> số liệu do NHNN công bố (họp báo, báo cáo sơ kết, thống kê định kỳ), phần lớn được trích qua báo chí ngành. Mỗi chỉ tiêu có nhãn nguồn và liên kết để đối chiếu với sbv.gov.vn.</span>
-        <span class="shrink-0 tabular-nums" id="bankDataAsOf"></span>
+        <span class="tabular-nums font-semibold whitespace-nowrap" id="bankDataAsOf"></span>
       </div>
 
       <!-- Banking KPI cards -->
@@ -324,9 +328,8 @@
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-4">
           <div>
             <h2 class="text-sm sm:text-base font-bold text-slate-900">Dự báo &amp; xếp hạng tín nhiệm</h2>
-            <p class="text-xs text-slate-500">Mỗi tổ chức một bản dự báo mới nhất, so với số thực hiện <span id="intlActualRef"></span> • Đơn vị: % thay đổi so với năm trước</p>
+            <p class="text-xs text-slate-500">Mỗi tổ chức một bản dự báo mới nhất, so với số thực hiện <span id="intlActualRef"></span> • Đơn vị: % thay đổi so với năm trước • <span class="whitespace-nowrap" id="intlUpdated"></span></p>
           </div>
-          <span class="text-[11px] text-slate-500" id="intlUpdated"></span>
         </div>
         <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
           <div class="xl:col-span-2">
@@ -337,7 +340,7 @@
             <table class="w-full min-w-[620px] text-left border-collapse text-xs">
               <thead>
                 <tr class="bg-slate-50 border-y border-slate-200 text-slate-600">
-                  <th class="py-2 px-2.5 font-semibold">Tổ chức / Ấn phẩm</th>
+                  <th class="py-2 px-2.5 font-semibold" style="min-width:12rem">Tổ chức / Ấn phẩm</th>
                   <th class="py-2 px-2.5 font-semibold whitespace-nowrap">Công bố</th>
                   <th class="py-2 px-2.5 font-semibold text-right whitespace-nowrap">GDP 2026</th>
                   <th class="py-2 px-2.5 font-semibold text-right whitespace-nowrap">GDP 2027</th>
