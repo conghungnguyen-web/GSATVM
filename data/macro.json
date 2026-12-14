@@ -1,7 +1,7 @@
 {
   "meta": {
-    "collected": "14/12/2026 09:29",
-    "checked": "14/12/2026 09:29",
+    "collected": "04/12/2026 09:10",
+    "checked": "04/12/2026 09:10",
     "timezone": "ICT",
     "note": "collected = lần gần nhất có số liệu mới; checked = lần kiểm tra nguồn gần nhất"
   },
@@ -81,10 +81,7 @@
     "MOODYS_NOV26": "https://theedgemalaysia.com/node/827690",
     "SP_NEWS": "https://www.hl.co.uk/news/vietnams-infrastructure-push-to-boost-growth-and-deficit-sp-ratings-says",
     "FITCH_JAN26": "https://en.baochinhphu.vn/fitch-ratings-lifts-viet-nams-credit-rating-to-bbb-111260123092954463.htm",
-    "AMRO_ACR_LIST": "https://amro-asia.org/annual-consultation-reports/",
-    "nso_20260803_0b1a54d9": "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/08/chi-so-gia-tieu-dung-chi-so-gia-vang-va-chi-so-gia-do-la-my-thang-bay-va-7-thang-nam-2026/",
-    "nso_20260903_74b0a27a": "https://www.nso.gov.vn/bai-top/2026/09/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-tam-va-8-thang-nam-2026/",
-    "adb_20261209_7970d5bf": "https://www.adb.org/sites/default/files/publication/1190496/asian-development-outlook-december-2026.pdf"
+    "AMRO_ACR_LIST": "https://amro-asia.org/annual-consultation-reports/"
   },
   "sources": {
     "nsoQ3": {
@@ -415,30 +412,6 @@
       "type": "thucap",
       "label": "Diễn đàn Doanh nghiệp (dẫn NHNN)",
       "url": "SBV_CREDIT_29_7"
-    },
-    "nso_20260803_0b1a54d9": {
-      "short": "NSO",
-      "title": "Chỉ số giá tiêu dùng tháng Bảy và 7 tháng năm 2026",
-      "date": "03/08/2026",
-      "url": "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/08/chi-so-gia-tieu-dung-chi-so-gia-vang-va-chi-so-gia-do-la-my-thang-bay-va-7-thang-nam-2026/",
-      "locator": "Đoạn mở đầu, CPI toàn quốc tháng Bảy",
-      "evidence": "CPI tháng Bảy giảm 0,12% so với tháng trước."
-    },
-    "nso_20260903_74b0a27a": {
-      "short": "NSO",
-      "title": "Báo cáo tình hình KT-XH tháng Tám và 8 tháng năm 2026",
-      "date": "03/09/2026",
-      "url": "https://www.nso.gov.vn/bai-top/2026/09/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-tam-va-8-thang-nam-2026/",
-      "locator": "Mục 2. Sản xuất công nghiệp, số liệu toàn ngành",
-      "evidence": "IIP tháng Tám ước tăng 14,4% so với cùng kỳ năm trước."
-    },
-    "adb_20261209_7970d5bf": {
-      "short": "ADB",
-      "title": "Asian Development Outlook December 2026",
-      "date": "09/12/2026",
-      "url": "https://www.adb.org/sites/default/files/publication/1190496/asian-development-outlook-december-2026.pdf",
-      "locator": "Bảng dự báo, dòng Viet Nam; đối chiếu trang https://www.adb.org/countries/viet-nam/economy và thông cáo ADB ngày 09/12/2026",
-      "evidence": "GDP 2026/2027: 9,0%/8,2%; lạm phát: 4,6%/4,2%."
     }
   },
   "indicators": {
@@ -2629,30 +2602,6 @@
       "src": "qd1123",
       "note": "Ngày hiệu lực của Quyết định 1123/QĐ-NHNN; NHNN giữ nguyên đến nay",
       "verification": "verified"
-    },
-    {
-      "code": "CPI_MOM_M",
-      "period": "07/2026",
-      "year": 2026,
-      "value": -0.12,
-      "dp": 2,
-      "status": "Chính thức",
-      "version": "v1",
-      "src": "nso_20260803_0b1a54d9",
-      "note": "Bổ sung kỳ còn khuyết, không phải số liệu của tháng 12/2026.",
-      "verification": "verified"
-    },
-    {
-      "code": "IIP_YOY_M",
-      "period": "08/2026",
-      "year": 2026,
-      "value": 14.4,
-      "dp": 1,
-      "status": "Ước tính",
-      "version": "v1",
-      "src": "nso_20260903_74b0a27a",
-      "note": "Bổ sung kỳ còn khuyết, không phải số liệu của tháng 12/2026.",
-      "verification": "verified"
     }
   ],
   "revisions": [
@@ -2983,19 +2932,6 @@
     },
     {
       "org": "ADB",
-      "short": "ADB 12/26",
-      "pub": "Asian Development Outlook December 2026",
-      "date": "09/12/2026",
-      "gdp26": 9,
-      "gdp27": 8.2,
-      "cpi26": 4.6,
-      "cpi27": 4.2,
-      "status": "Chính thức",
-      "url": "adb_20261209_7970d5bf",
-      "latest": true
-    },
-    {
-      "org": "ADB",
       "short": "ADB 09/26",
       "pub": "Asian Development Outlook 09/2026",
       "date": "23/09/2026",
@@ -3005,7 +2941,7 @@
       "cpi27": 4,
       "status": "Nguồn thứ cấp đối chiếu",
       "url": "ADB_ADO_SEP26_NEWS",
-      "latest": false
+      "latest": true
     },
     {
       "org": "AMRO",
